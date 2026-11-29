@@ -6,11 +6,14 @@ interface Props {
   label?: string;
 }
 const { command = installCommand, label = 'Copy install command' } = Astro.props;
+// Break at slashes before breaking mid-word, so a wrapped URL still reads as a
+// path. `<wbr>` carries no text, so selecting or copying is unaffected.
+const displayCommand = command.split('/').join('/<wbr />');
 ---
 
 <div class="cmd" data-cmd>
   <span class="cmd-prompt" aria-hidden="true">$</span>
-  <code class="cmd-text">{command}</code>
+  <code class="cmd-text" set:html={displayCommand} />
   <button class="cmd-copy" type="button" data-copy={command} aria-label={label}>
     <span class="icon" data-copy-icon aria-hidden="true">content_copy</span>
   </button>
@@ -23,8 +26,8 @@ const { command = installCommand, label = 'Copy install command' } = Astro.props
     align-items: center;
     gap: 0.65rem;
     min-width: 0;
-    padding: 0.55rem 0.55rem 0.55rem 0.95rem;
-    border-radius: 999px;
+    padding: 0.6rem 0.55rem 0.6rem 0.95rem;
+    border-radius: var(--r-lg);
     border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
     background: color-mix(in oklab, var(--surface-high) 46%, transparent);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -46,15 +49,18 @@ const { command = installCommand, label = 'Copy install command' } = Astro.props
     user-select: none;
   }
 
+  /* The whole command stays readable: it wraps instead of truncating, because
+     the install line is the one string on the page a visitor may want to read
+     before running. */
   .cmd-text {
     flex: 1;
     min-width: 0;
     font-family: var(--font-mono);
     font-size: 0.75rem;
+    line-height: 1.55;
     color: var(--on-surface-variant);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     letter-spacing: -0.01em;
   }
 
