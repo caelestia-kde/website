@@ -1,0 +1,728 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { links } from '../lib/site';
+
+const blocks = [
+  {
+    id: 'nexus',
+    title: 'Nexus',
+    body: 'Nexus is the settings app: appearance, panels, desktop, shortcuts and plugins each have their own page, in the same glass as the rest of the shell. Change a radius and the bar redraws under the cursor.',
+    points: ['Appearance: wallpaper, colors, fonts, slideshow', 'Panels: every bar element, dashboard, launcher', 'Shortcuts: rebind anything or add a command'],
+  },
+  {
+    id: 'launcher',
+    title: 'Meta, then anything',
+    body: 'The launcher: one surface for apps, files, calculations and quick actions. Results update as you type rather than opening a new window.',
+    points: ['Fuzzy application search', 'Inline calculator and unit conversion', 'Recent files and custom quick actions'],
+  },
+  {
+    id: 'sidebar',
+    title: 'One edge for everything transient',
+    body: 'The sidebar carries notifications, clipboard history, emoji and quick toggles in one panel that slides in from the edge and back out.',
+    points: ['Notification history with per-app grouping', 'Clipboard and emoji in the same surface', 'Quick toggles: Wi-Fi, Bluetooth, night light'],
+  },
+  {
+    id: 'schemes',
+    title: 'Schemes, derived not chosen',
+    body: 'Set a wallpaper and the shell builds a Material scheme from its dominant hue, then applies it to Qt, GTK and your terminal. Every surface on this page runs the same pipeline.',
+    points: ['Material 3 role tokens', 'Contrast-safe text on every surface', 'Applies without restarting applications'],
+  },
+  {
+    id: 'plugins',
+    title: 'Plugins and tiling',
+    body: 'Browse the plugin store or point the shell at one you built. Krohnkite brings dynamic tiling to Plasma, configured from Nexus instead of a separate settings module.',
+    points: ['Live plugin store', 'Bar widgets and panels as plugins', 'Krohnkite tiling rules, in the shell'],
+  },
+];
+
+const shellConfig = `{
+  "appearance": {
+    "wallpaper": "~/Pictures/Wallpapers/dharmx-digital/a_foggy_forest_with_trees_and_bushes.png",
+    "scheme": "dynamic",
+    "font": { "clock": "Rubik", "label": "Google Sans Flex" }
+  },
+  "bar": {
+    "position": "left",
+    "elements": ["dashboard", "launcher", "workspaces", "tray", "clock"]
+  },
+  "plugins": { "enabled": ["media", "weather"] }
+}`;
+---
+
+<Base
+  title="Features · Caelestia on KDE Plasma"
+  description="Nexus settings, the launcher, sidebar, dynamic color schemes, plugins and Krohnkite tiling in the Caelestia shell for KDE Plasma 6."
+>
+  <PageHeader
+    title="A whole desktop,<br />in pieces you can move."
+    lede="One Quickshell process draws the whole desktop: bar, dashboard, launcher, sidebar and settings."
+  />
+
+  <div class="features">
+    {
+      blocks.map((block, index) => (
+        <section class:list={['feature section', { reverse: index % 2 === 1 }]} aria-labelledby={`f-${block.id}`}>
+          <div class="shell feature-grid">
+            <div class="feature-copy">
+              <h2 class="h2 feature-title" id={`f-${block.id}`} data-reveal>
+                {block.title}
+              </h2>
+              <p class="lede" data-reveal style="--i:2">{block.body}</p>
+              <ul class="points" data-reveal style="--i:3">
+                {block.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="feature-visual" data-reveal style="--i:2">
+              {block.id === 'nexus' && (
+                <div class="mock glass">
+                  <div class="mock-nav">
+                    {['Appearance', 'Panels', 'Desktop', 'Shortcuts', 'Plugins'].map((item, i) => (
+                      <span class:list={['mock-nav-item', { 'is-on': i === 0 }]}>{item}</span>
+                    ))}
+                  </div>
+                  <div class="mock-body">
+                    <p class="mock-head">Appearance</p>
+                    <div class="mock-row">
+                      <span>Scheme</span>
+                      <span class="pill">dynamic</span>
+                    </div>
+                    <div class="mock-row">
+                      <span>Radius</span>
+                      <span class="mock-slider"><i style="width: 62%" /></span>
+                    </div>
+                    <div class="mock-row">
+                      <span>Blur</span>
+                      <span class="mock-toggle is-on" />
+                    </div>
+                    <div class="mock-row">
+                      <span>Wallpaper slideshow</span>
+                      <span class="mock-toggle" />
+                    </div>
+                    <div class="mock-dots">
+                      <i /><i /><i /><i /><i /><i />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {block.id === 'launcher' && (
+                <div class="mock glass launcher">
+                  <div class="mock-search">
+                    <span class="icon">search</span>
+                    <span class="mock-query">term</span>
+                    <span class="mock-caret" />
+                  </div>
+                  <ul class="mock-results">
+                    <li class="is-on">
+                      <span class="icon">terminal</span>
+                      <span>Kitty</span>
+                      <small>Terminal</small>
+                    </li>
+                    <li>
+                      <span class="icon">code</span>
+                      <span>Code (OSS)</span>
+                      <small>Editor</small>
+                    </li>
+                    <li>
+                      <span class="icon">calculate</span>
+                      <span>term × 12</span>
+                      <small>Calculator</small>
+                    </li>
+                  </ul>
+                </div>
+              )}
+
+              {block.id === 'sidebar' && (
+                <div class="mock glass sidebar">
+                  <p class="mock-head">Notifications</p>
+                  <article class="note">
+                    <span class="icon">download</span>
+                    <div>
+                      <strong>Update finished</strong>
+                      <small>caelestia-shell · just now</small>
+                    </div>
+                  </article>
+                  <article class="note">
+                    <span class="icon">graphic_eq</span>
+                    <div>
+                      <strong>Now playing</strong>
+                      <small>Doomsday · MF DOOM</small>
+                    </div>
+                  </article>
+                  <div class="mock-clip">
+                    <span class="icon">content_paste</span>
+                    <span class="mono">paru -S caelestia-cli</span>
+                  </div>
+                </div>
+              )}
+
+              {block.id === 'schemes' && (
+                <div class="mock glass scheme">
+                  <p class="mock-head">derived from your wallpaper</p>
+                  <div class="ramp">
+                    {[10, 22, 34, 46, 58, 70, 82, 94].map((step) => (
+                      <i style={`background: color-mix(in oklab, var(--primary) ${step}%, var(--surface-lowest))`} />
+                    ))}
+                  </div>
+                  <div class="scheme-rows">
+                    <div class="scheme-row">
+                      <span class="sw" style="background: var(--primary)" />
+                      <span class="mono">primary</span>
+                      <span class="mono faint">on-surface · 9.9:1</span>
+                    </div>
+                    <div class="scheme-row">
+                      <span class="sw" style="background: var(--tertiary)" />
+                      <span class="mono">tertiary</span>
+                      <span class="mono faint">container · 7.2:1</span>
+                    </div>
+                    <div class="scheme-row">
+                      <span class="sw" style="background: var(--surface-high)" />
+                      <span class="mono">surface-high</span>
+                      <span class="mono faint">panel fill</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {block.id === 'plugins' && (
+                <div class="mock glass plugins">
+                  <p class="mock-head">Plugin store</p>
+                  <div class="plug">
+                    <span class="icon">widgets</span>
+                    <div>
+                      <strong>Media widget</strong>
+                      <small>Bar widget · installed</small>
+                    </div>
+                    <span class="pill is-on">on</span>
+                  </div>
+                  <div class="plug">
+                    <span class="icon">cloud</span>
+                    <div>
+                      <strong>Weather</strong>
+                      <small>Panel · installed</small>
+                    </div>
+                    <span class="pill is-on">on</span>
+                  </div>
+                  <div class="plug">
+                    <span class="icon">grid_view</span>
+                    <div>
+                      <strong>Krohnkite</strong>
+                      <small>Tiling · installed</small>
+                    </div>
+                    <span class="pill">off</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="config section" aria-labelledby="config-title">
+    <div class="shell config-grid">
+      <div class="config-copy">
+        <h2 class="h2" id="config-title" data-reveal>One JSON file,<br />no restarts.</h2>
+        <p class="lede" data-reveal style="--i:2">
+          The shell reads <code class="mono">~/.config/caelestia/shell.json</code> and applies it
+          live. Everything Nexus writes lands here, so a dotfile repo and the GUI never disagree.
+        </p>
+        <a class="btn" href={links.repo} target="_blank" rel="noreferrer" data-reveal style="--i:3">
+          <span class="icon" aria-hidden="true">code</span>
+          Read the source
+        </a>
+      </div>
+
+      <div class="config-code glass" data-reveal style="--i:2">
+        <div class="code-top">
+          <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mono">shell.json</span>
+        </div>
+        <pre tabindex="0" role="region" aria-label="shell.json"><code>{shellConfig}</code></pre>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .features {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .feature {
+    padding-block: clamp(3rem, 7vw, 6rem);
+    border-bottom: 1px solid color-mix(in oklab, var(--on-surface) 6%, transparent);
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+
+  .feature-copy {
+    display: grid;
+    gap: 1.15rem;
+    justify-items: start;
+  }
+
+  .feature-title {
+    max-width: 18ch;
+  }
+
+  .points {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
+  }
+
+  .points li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+
+  .points li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 2px;
+    background: var(--primary);
+    flex: none;
+    transform: translateY(-2px);
+  }
+
+  .feature-visual {
+    min-width: 0;
+  }
+
+  /* Mock panels --------------------------------------------------- */
+  .mock {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1rem;
+    border-radius: var(--r-lg);
+    background: color-mix(in oklab, var(--surface-high) 46%, transparent);
+    max-width: 520px;
+    justify-self: start;
+    width: 100%;
+  }
+
+  .mock-head {
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--on-surface-faint);
+  }
+
+  .mock.glass {
+    padding: 1.1rem;
+  }
+
+  /* Nexus */
+  .mock-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+  }
+
+  .mock-nav-item {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    color: var(--on-surface-faint);
+  }
+
+  .mock-nav-item.is-on {
+    background: color-mix(in oklab, var(--primary) 16%, transparent);
+    color: var(--primary);
+  }
+
+  .mock-body {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .mock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.8125rem;
+    color: var(--on-surface-variant);
+  }
+
+  .pill {
+    font-size: 0.6875rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--on-surface) 14%, transparent);
+    color: var(--on-surface-variant);
+  }
+
+  .pill.is-on {
+    background: var(--primary-container);
+    border-color: transparent;
+    color: var(--on-primary-container);
+  }
+
+  .mock-slider {
+    display: block;
+    width: 120px;
+    height: 4px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--on-surface) 12%, transparent);
+    position: relative;
+  }
+
+  .mock-slider i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 999px;
+    background: var(--primary);
+  }
+
+  .mock-toggle {
+    width: 34px;
+    height: 18px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--on-surface) 14%, transparent);
+    position: relative;
+  }
+
+  .mock-toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--on-surface-variant);
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .mock-toggle.is-on {
+    background: var(--primary);
+  }
+
+  .mock-toggle.is-on::after {
+    background: var(--on-primary);
+    transform: translateX(16px);
+  }
+
+  .mock-dots {
+    display: flex;
+    gap: 6px;
+    padding-top: 0.4rem;
+  }
+
+  .mock-dots i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--primary) 80%, transparent);
+  }
+
+  .mock-dots i:nth-child(2) {
+    background: var(--tertiary);
+  }
+  .mock-dots i:nth-child(3) {
+    background: var(--secondary);
+  }
+  .mock-dots i:nth-child(4) {
+    background: color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+  .mock-dots i:nth-child(5) {
+    background: color-mix(in oklab, var(--tertiary) 55%, transparent);
+  }
+  .mock-dots i:nth-child(6) {
+    background: color-mix(in oklab, var(--on-surface) 25%, transparent);
+  }
+
+  /* Launcher */
+  .mock-search {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--surface-lowest) 55%, transparent);
+    border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+    font-size: 0.9375rem;
+  }
+
+  .mock-search .icon {
+    font-size: 1.05rem;
+    color: var(--on-surface-faint);
+  }
+
+  .mock-caret {
+    width: 1px;
+    height: 1.1em;
+    background: var(--primary);
+    animation: blink 1.2s steps(2) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .mock-results {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mock-results li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8125rem;
+    color: var(--on-surface-variant);
+  }
+
+  .mock-results li.is-on {
+    background: color-mix(in oklab, var(--primary) 14%, transparent);
+    color: var(--on-surface);
+  }
+
+  .mock-results small {
+    margin-left: auto;
+    font-size: 0.6875rem;
+    color: var(--on-surface-faint);
+  }
+
+  /* The highlighted row is tinted with the accent, so its secondary text needs
+     the next step up to keep its contrast. */
+  .mock-results li.is-on small {
+    color: var(--on-surface-variant);
+  }
+
+  /* Sidebar */
+  .note {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    padding: 0.7rem;
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--surface-lowest) 45%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+  }
+
+  .note .icon {
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+
+  .note strong {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  .note small {
+    font-size: 0.6875rem;
+    color: var(--on-surface-faint);
+  }
+
+  .mock-clip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--primary) 10%, transparent);
+    font-size: 0.75rem;
+    color: var(--on-surface-variant);
+    overflow: hidden;
+  }
+
+  .mock-clip .icon {
+    color: var(--primary);
+    font-size: 1rem;
+  }
+
+  /* Schemes */
+  .ramp {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .ramp i {
+    height: 44px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, #fff 6%, transparent);
+  }
+
+  .scheme-rows {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .scheme-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .scheme-row .sw {
+    width: 14px;
+    height: 14px;
+    border-radius: 5px;
+  }
+
+  .scheme-row .faint {
+    margin-left: auto;
+    font-size: 0.6875rem;
+  }
+
+  /* Plugins */
+  .plug {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--surface-lowest) 40%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .plug .icon {
+    color: var(--primary);
+    font-size: 1.1rem;
+  }
+
+  .plug strong {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  .plug small {
+    font-size: 0.6875rem;
+    color: var(--on-surface-faint);
+  }
+
+  .plug .pill {
+    margin-left: auto;
+  }
+
+  /* Config */
+  .config {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .config-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+
+  .config-copy {
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+  }
+
+  .config-copy code {
+    font-size: 0.8125rem;
+    color: var(--primary);
+  }
+
+  .config-code {
+    border-radius: var(--r-lg);
+    padding: 0.9rem;
+    background: color-mix(in oklab, var(--surface-lowest) 60%, transparent);
+  }
+
+  .code-top {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0 0.3rem 0.7rem;
+    font-size: 0.6875rem;
+    color: var(--on-surface-faint);
+  }
+
+  .term-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .term-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--on-surface) 18%, transparent);
+  }
+
+  .term-dots i:first-child {
+    background: color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+
+  .config-code pre {
+    margin: 0;
+    padding: 1rem;
+    border-radius: var(--r-sm);
+    background: color-mix(in oklab, var(--surface) 55%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--on-surface-variant);
+    overflow-x: auto;
+  }
+
+  .mono.faint {
+    color: var(--on-surface-faint);
+  }
+
+  @media (min-width: 900px) {
+    .feature-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .feature.reverse .feature-copy {
+      order: 2;
+    }
+
+    .feature.reverse .feature-visual {
+      order: 1;
+    }
+
+    .feature-visual {
+      justify-self: end;
+    }
+
+    .mock {
+      max-width: 100%;
+    }
+
+    .config-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+</style>

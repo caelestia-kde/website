@@ -1,0 +1,214 @@
+---
+import mark from '../assets/caelestia.svg';
+import { keybinds } from '../lib/site';
+---
+
+<section class="keys section" aria-labelledby="keys-title">
+  <div class="shell">
+    <div class="keys-head">
+      <h2 class="h2" id="keys-title" data-reveal>Everything starts at Meta.</h2>
+      <p class="lede" data-reveal style="--i:2">
+        Fourteen bindings ship by default, and every one of them can be remapped in Nexus or in a
+        plain JSON file.
+      </p>
+    </div>
+
+    <div class="keys-grid">
+      <div class="meta-visual" data-reveal>
+        <div class="meta-key squircle">
+          <img src={mark.src} alt="" width="52" height="52" />
+          <span class="meta-label mono">Meta</span>
+        </div>
+        <p class="meta-copy">
+          Press and release for the launcher. Hold it to modify another key.
+        </p>
+      </div>
+
+      <ul class="bind-list">
+        {
+          keybinds.map((bind, index) => (
+            <li class="bind" data-reveal style={`--i:${Math.min(index, 8)}`}>
+              <span class="bind-keys">
+                {bind.keys.map((key) => (
+                  <kbd class="mono">{key}</kbd>
+                ))}
+              </span>
+              <span class="bind-dots" aria-hidden="true" />
+              <span class="bind-action">{bind.action}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .keys {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .keys-head {
+    display: grid;
+    gap: 1.35rem;
+    justify-items: start;
+    max-width: 46rem;
+  }
+
+  .keys-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .meta-visual {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+    max-width: 22rem;
+  }
+
+  .meta-key {
+    position: relative;
+    display: grid;
+    place-items: center;
+    gap: 0.55rem;
+    width: 188px;
+    height: 188px;
+    border-radius: 46px;
+    background:
+      radial-gradient(
+        120% 120% at 30% 0%,
+        color-mix(in oklab, var(--primary) 26%, transparent),
+        transparent 62%
+      ),
+      color-mix(in oklab, var(--surface-container) 88%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, #fff 12%, transparent),
+      inset 0 -14px 26px -18px color-mix(in oklab, #000 70%, transparent),
+      0 22px 44px -26px rgb(0 0 0 / 0.9);
+    transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+  }
+
+  .meta-key:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, #fff 16%, transparent),
+      0 30px 60px -30px rgb(0 0 0 / 0.95);
+  }
+
+  .meta-key img {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+
+  .meta-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--on-surface-faint);
+  }
+
+  .meta-copy {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--on-surface-variant);
+  }
+
+  .bind-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bind {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.72rem 0.35rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+    transition: background-color 300ms var(--ease-out), padding-inline 300ms var(--ease-out);
+    border-radius: 10px;
+  }
+
+  .bind:first-child {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .bind:hover {
+    background: color-mix(in oklab, var(--on-surface) 4%, transparent);
+    padding-inline: 0.7rem;
+  }
+
+  .bind-keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    flex: none;
+  }
+
+  kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: var(--r-xs);
+    background: color-mix(in oklab, var(--on-surface) 8%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, #000 45%, transparent);
+    font-size: 0.6875rem;
+    color: var(--on-surface);
+    transition: border-color 300ms var(--ease-out), color 300ms var(--ease-out);
+  }
+
+  .bind:hover kbd {
+    border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+    color: var(--primary);
+  }
+
+  .bind-dots {
+    flex: 1;
+    height: 1px;
+    background-image: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--on-surface) 18%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 6px 1px;
+    background-repeat: repeat-x;
+    min-width: 1.5rem;
+  }
+
+  .bind-action {
+    font-size: 0.8125rem;
+    color: var(--on-surface-variant);
+    text-align: right;
+    flex: none;
+    max-width: 55%;
+  }
+
+  @media (min-width: 760px) {
+    .bind-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .bind:nth-child(2) {
+      border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .keys-grid {
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+  }
+</style>

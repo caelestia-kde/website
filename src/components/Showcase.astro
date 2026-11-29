@@ -1,0 +1,296 @@
+---
+import { Image } from 'astro:assets';
+import shellShot from '../assets/shots/shell.png';
+import lockscreenShot from '../assets/shots/lockscreen.png';
+import autumnShot from '../assets/shots/autumn.png';
+
+const slides = [
+  {
+    id: 'desktop',
+    label: 'Desktop',
+    caption: 'Dock · clock · live visualizer',
+    image: shellShot,
+    widths: [720, 1080, 1600],
+    alt: 'Caelestia on Plasma: a slim vertical dock of squircle icons on the left, an oversized 12:01 clock and SEPTEMBER date at bottom right, over a storm-lit canyon wallpaper.',
+  },
+  {
+    id: 'lockscreen',
+    label: 'Lock screen',
+    caption: 'Weather · media · notifications',
+    image: lockscreenShot,
+    widths: [720, 1080, 1600],
+    alt: 'The Caelestia lock screen: frosted glass cards for weather, system information, media controls and notifications around a large glass clock.',
+  },
+  {
+    id: 'media',
+    label: 'Media session',
+    caption: 'Visualizer · volume overlay · now playing',
+    image: autumnShot,
+    widths: [900, 1366],
+    alt: 'Caelestia over an illustrated autumn wallpaper: an orange maple over a sunset sea, an audio visualizer across the lower third, a track title top left and the time 01:45 top right.',
+  },
+];
+---
+
+<section class="showcase" aria-labelledby="showcase-title">
+  <div class="shell showcase-head">
+    <h2 class="display-sm showcase-title" id="showcase-title" data-reveal>
+      Three states of<br />the same desktop.
+    </h2>
+    <p class="lede" data-reveal style="--i:2">
+      Every surface is the same material: a rounded pane of glass, tinted by the scheme.
+    </p>
+  </div>
+
+  <div class="reel" data-reel>
+    <div
+      class="reel-viewport"
+      data-reel-viewport
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="Caelestia screenshots"
+      tabindex="0"
+    >
+      <ul class="reel-track" data-reel-track>
+        {
+          slides.map((slide, index) => (
+            <li
+              class="reel-slide"
+              data-index={index}
+              data-label={slide.label}
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${slides.length}: ${slide.label}`}
+            >
+              <figure class="frame glass">
+                <div class="frame-inner">
+                  <Image
+                    src={slide.image}
+                    alt={slide.alt}
+                    widths={slide.widths}
+                    sizes="(min-width: 1220px) 1080px, 86vw"
+                    format="avif"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    draggable="false"
+                  />
+                </div>
+                <figcaption>
+                  <span>{slide.caption}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="reel-ui">
+      <button class="reel-btn" type="button" data-reel-prev aria-label="Previous screenshot">
+        <span class="icon" aria-hidden="true">chevron_left</span>
+      </button>
+
+      <ol class="reel-dots" aria-label="Choose a screenshot">
+        {
+          slides.map((slide, index) => (
+            <li>
+              <button
+                class="reel-dot"
+                type="button"
+                data-reel-dot
+                aria-label={`Show ${index + 1}: ${slide.label}`}
+                aria-current={index === 0 ? 'true' : 'false'}
+              />
+            </li>
+          ))
+        }
+      </ol>
+
+      <button class="reel-btn" type="button" data-reel-next aria-label="Next screenshot">
+        <span class="icon" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+
+    <p class="reel-hint faint" aria-hidden="true">Drag, or use the arrow keys</p>
+    <p class="sr-only" data-reel-live aria-live="polite" />
+  </div>
+</section>
+
+<script>
+  import '../scripts/reel';
+</script>
+
+<style>
+  .showcase {
+    position: relative;
+    padding-top: clamp(4.5rem, 9vw, 8rem);
+    padding-bottom: clamp(4rem, 9vw, 8rem);
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+    overflow: clip;
+  }
+
+  .showcase-head {
+    display: grid;
+    gap: 1.35rem;
+    justify-items: start;
+  }
+
+  .showcase-title {
+    max-width: 22ch;
+  }
+
+  .reel {
+    margin-top: clamp(2.25rem, 4.5vw, 3.75rem);
+  }
+
+  .reel-viewport {
+    overflow: hidden;
+    padding-block: 0.35rem 0.6rem;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    outline-offset: 4px;
+  }
+
+  .reel.is-dragging .reel-viewport {
+    cursor: grabbing;
+  }
+
+  .reel-track {
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    will-change: transform;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reel-slide {
+    flex: 0 0 auto;
+    width: min(1080px, 86vw);
+  }
+
+  .frame {
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+    padding-bottom: 1rem;
+  }
+
+  .frame figcaption {
+    padding-inline: 0.95rem;
+  }
+
+  .frame-inner {
+    position: relative;
+    padding: 0.55rem;
+    border-radius: var(--r-xl);
+  }
+
+  .frame-inner :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--r-xl) - 0.55rem);
+    display: block;
+    -webkit-user-drag: none;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-inline: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--on-surface-faint);
+  }
+
+  /* Controls ------------------------------------------------------ */
+  .reel-ui {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-top: 0.6rem;
+  }
+
+  .reel-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--on-surface) 14%, transparent);
+    background: color-mix(in oklab, var(--surface-high) 48%, transparent);
+    color: var(--on-surface);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    transition:
+      border-color 300ms var(--ease-out),
+      color 300ms var(--ease-out),
+      opacity 300ms var(--ease-out);
+  }
+
+  .reel-btn:hover {
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    color: var(--primary);
+  }
+
+  .reel-btn[aria-disabled='true'] {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .reel-btn .icon {
+    font-size: 1.15rem;
+  }
+
+  .reel-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reel-dots li {
+    display: flex;
+  }
+
+  .reel-dot {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+  }
+
+  .reel-dot::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--on-surface) 26%, transparent);
+    transition:
+      width 400ms var(--ease-out),
+      background-color 400ms var(--ease-out);
+  }
+
+  .reel-dot.is-active::after {
+    width: 22px;
+    background: var(--primary);
+  }
+
+  .reel-hint {
+    margin-top: 0.85rem;
+    text-align: center;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reel-dot::after {
+      transition: background-color 200ms linear;
+    }
+  }
+</style>

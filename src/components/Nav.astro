@@ -1,0 +1,482 @@
+---
+import mark from '../assets/caelestia.svg';
+import { links, navItems } from '../lib/site';
+
+const path = Astro.url.pathname;
+const stars = await (await import('../lib/stars')).starCount();
+const isActive = (href: string) => path.startsWith(href);
+---
+
+<header class="nav" data-nav>
+  <div class="nav-inner glass">
+    <a class="brand" href="/">
+      <img class="brand-mark" src={mark.src} alt="" width="30" height="30" />
+      <span class="brand-text">
+        <span class="brand-name">caelestia</span>
+        <span class="brand-port">kde</span>
+      </span>
+      <span class="sr-only"> home</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <span class="nav-indicator" aria-hidden="true"></span>
+      {
+        navItems.map((item) => (
+          <a
+            class:list={['nav-link', { 'is-active': isActive(item.href) }]}
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <a class="stars" href={links.repo} target="_blank" rel="noreferrer">
+        <span class="icon" aria-hidden="true">star</span>
+        <span class="stars-count">{stars}</span>
+        <span class="sr-only">stars on GitHub</span>
+      </a>
+      <a class="btn btn-primary nav-cta" href="/install" data-magnetic>Install</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet">
+        <span class="icon" aria-hidden="true">menu</span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+
+    <span class="nav-progress" aria-hidden="true"><span></span></span>
+  </div>
+
+  <div class="nav-sheet" id="nav-sheet" inert>
+    {
+      navItems.map((item) => (
+        <a class="sheet-link" href={item.href}>
+          {item.label}
+          <span class="icon" aria-hidden="true">arrow_outward</span>
+        </a>
+      ))
+    }
+    <a class="sheet-link" href={links.repo} target="_blank" rel="noreferrer">
+      Source
+      <span class="icon" aria-hidden="true">arrow_outward</span>
+    </a>
+    <a class="btn btn-primary sheet-cta" href="/install">
+      <span class="icon" aria-hidden="true">download</span>
+      Install
+    </a>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const toggleIcon = toggle?.querySelector<HTMLElement>('.icon');
+  const toggleLabel = toggle?.querySelector<HTMLElement>('.sr-only');
+  const sheet = document.querySelector<HTMLElement>('#nav-sheet');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+
+  function setSheet(open: boolean) {
+    if (!toggle || !sheet) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (toggleIcon) toggleIcon.textContent = open ? 'close' : 'menu';
+    if (toggleLabel) toggleLabel.textContent = open ? 'Close menu' : 'Menu';
+    sheet.classList.toggle('is-open', open);
+    sheet.inert = !open;
+    nav?.classList.toggle('is-open', open);
+    if (open) sheet.querySelector<HTMLElement>('a')?.focus();
+  }
+
+  toggle?.addEventListener('click', () => {
+    setSheet(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  sheet?.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('a')) return;
+    setSheet(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (toggle?.getAttribute('aria-expanded') !== 'true') return;
+    setSheet(false);
+    toggle.focus();
+  });
+
+  // One pill follows the pointer through the link row and settles back on the
+  // current page, so the bar reads as a single moving surface instead of
+  // separate hover highlights. A row that is off-screen measures as zero and
+  // stays hidden until it has a box.
+  const track = document.querySelector<HTMLElement>('.nav-links');
+  const pill = document.querySelector<HTMLElement>('.nav-indicator');
+  const trackLinks = [...document.querySelectorAll<HTMLElement>('.nav-link')];
+  const currentLink = () => trackLinks.find((link) => link.classList.contains('is-active')) ?? null;
+
+  function movePillTo(link: HTMLElement | null) {
+    if (!track || !pill) return;
+    if (!link || !track.offsetWidth) {
+      pill.classList.remove('is-ready');
+      return;
+    }
+    pill.style.width = `${link.offsetWidth}px`;
+    pill.style.transform = `translateX(${link.offsetLeft}px)`;
+    pill.classList.add('is-ready');
+  }
+
+  if (track && pill) {
+    movePillTo(currentLink());
+    window.addEventListener('resize', () => movePillTo(currentLink()));
+
+    if (window.matchMedia('(hover: hover)').matches) {
+      for (const link of trackLinks) {
+        link.addEventListener('pointerenter', () => movePillTo(link));
+        link.addEventListener('focus', () => movePillTo(link));
+      }
+      track.addEventListener('pointerleave', () => movePillTo(currentLink()));
+    }
+  }
+</script>
+
+<style>
+  /* The bar reads as one piece of the shell: a tonal glass panel lit along its
+     top edge, with the palette's own accent running under it once content
+     starts passing behind. */
+  .nav {
+    position: fixed;
+    inset-inline: 0;
+    top: clamp(0.7rem, 1.5vw, 1.15rem);
+    z-index: 50;
+    padding-inline: var(--gutter);
+    pointer-events: none;
+  }
+
+  .nav::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * clamp(0.7rem, 1.5vw, 1.15rem)) 0 auto;
+    height: 8rem;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface-lowest) 78%, transparent),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 420ms var(--ease-standard);
+    pointer-events: none;
+  }
+
+  .nav.is-condensed::before {
+    opacity: 1;
+  }
+
+  .nav-inner {
+    position: relative;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    /* Edge-for-edge with the content column, so the bar sits on the page grid
+       rather than a few pixels outside it. */
+    max-width: calc(var(--shell) - 2 * var(--gutter));
+    margin-inline: auto;
+    height: 64px;
+    padding: 0 0.5rem 0 1rem;
+    border-radius: var(--r-full);
+    background: color-mix(in oklab, var(--surface-container) 82%, transparent);
+    border: 1px solid color-mix(in oklab, var(--outline-variant) 80%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
+    transition:
+      height 320ms var(--ease-standard),
+      background-color var(--tint) var(--ease-soft),
+      border-color var(--tint) var(--ease-soft);
+  }
+
+  /* Rim light: the surface catches light along its top edge. */
+  .nav-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgb(255 255 255 / 7%), transparent 42%);
+    pointer-events: none;
+  }
+
+  /* Reading position, drawn in the palette's accent along the bar's bottom
+     edge — the border itself is the track, so the bar fills as you read. A
+     wrapper carries the pill's radius so the line never pokes past the
+     silhouette at the rounded ends. */
+  .nav-progress {
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .nav-progress span {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: calc(var(--nav-progress, 0) * 100%);
+    height: 1px;
+    background: color-mix(in oklab, var(--primary) 72%, transparent);
+    box-shadow: 0 0 10px color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+
+  .nav.is-condensed .nav-inner {
+    height: 56px;
+    background: color-mix(in oklab, var(--surface-container) 94%, transparent);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--r-sm);
+    transition: transform 700ms var(--ease-out);
+  }
+
+  .brand:hover .brand-mark {
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  .brand-text {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-name {
+    font-weight: 500;
+  }
+
+  .brand-port {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--on-surface-faint);
+    padding: 2px 6px;
+    border-radius: var(--r-xs);
+    border: 1px solid var(--outline-variant);
+  }
+
+  /* No container chrome: the only surface in the row is the pill, so a page
+     with nothing selected reads as two quiet labels instead of a segmented
+     control that lost its selection. Pinned to the true center of the bar so
+     the two side clusters cannot pull it off-axis. */
+  .nav-links {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    display: none;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.25rem;
+  }
+
+  .nav-indicator {
+    position: absolute;
+    top: 0.25rem;
+    left: 0;
+    height: calc(100% - 0.5rem);
+    border-radius: var(--r-full);
+    background: color-mix(in oklab, var(--primary) 15%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 34%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 420ms var(--ease-standard),
+      width 420ms var(--ease-standard),
+      opacity 220ms var(--ease-standard);
+  }
+
+  .nav-indicator.is-ready {
+    opacity: 1;
+  }
+
+  .nav-link {
+    position: relative;
+    z-index: 1;
+    padding: 0.42rem 0.9rem;
+    border-radius: var(--r-full);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.006em;
+    color: var(--on-surface-variant);
+    transition: color 260ms var(--ease-standard);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--on-surface);
+  }
+
+  .nav-link.is-active {
+    color: var(--primary);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 32px;
+    padding: 0 0.7rem;
+    border-radius: var(--r-full);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.006em;
+    color: var(--on-surface-variant);
+    box-shadow: inset 0 0 0 1px var(--outline-variant);
+    transition: color 200ms var(--ease-standard);
+  }
+
+  .stars .icon {
+    font-size: 1rem;
+    color: var(--tertiary);
+  }
+
+  .stars:hover {
+    color: var(--on-surface);
+  }
+
+  .nav-cta {
+    min-height: 40px;
+    padding: 0 1.25rem;
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-full);
+    box-shadow: inset 0 0 0 1px var(--outline-variant);
+    transition: background-color 150ms var(--ease-standard);
+  }
+
+  .menu-toggle:hover {
+    background: color-mix(in oklab, var(--on-surface) 8%, transparent);
+  }
+
+  .nav-sheet {
+    pointer-events: auto;
+    position: absolute;
+    inset-inline: var(--gutter);
+    top: calc(100% + 0.5rem);
+    max-width: calc(var(--shell) - 2 * var(--gutter));
+    margin-inline: auto;
+    padding: 0.5rem 0.5rem 0.65rem;
+    border-radius: var(--r-xl);
+    display: grid;
+    gap: 2px;
+    /* A menu sits over live content, so it is opaque: no ghost text behind
+       the labels, and no blur to composite for. */
+    background: var(--surface-high);
+    box-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.9);
+    /* Materialize: the sheet rises and fades as one, and the same path plays
+       in reverse on the way out. */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.985);
+    transition:
+      opacity 220ms var(--ease-out),
+      transform 260ms var(--ease-out),
+      visibility 0s linear 260ms;
+  }
+
+  .nav-sheet.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-sheet {
+      transform: none;
+      transition:
+        opacity 150ms linear,
+        visibility 0s linear 150ms;
+    }
+
+    .nav-sheet.is-open {
+      transition: opacity 150ms linear;
+    }
+
+    .nav-indicator {
+      transition: opacity 120ms linear;
+    }
+  }
+
+  .sheet-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    border-radius: var(--r-sm);
+    font-size: 1rem;
+    color: var(--on-surface);
+  }
+
+  .sheet-link:hover {
+    background: color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .sheet-link .icon {
+    color: var(--on-surface-faint);
+  }
+
+  .sheet-cta {
+    margin-top: 0.4rem;
+    min-height: 44px;
+  }
+
+  /* Below the breakpoint there is no centered link row to do the pushing, so the
+     actions take the free space themselves. */
+  @media (max-width: 879.98px) {
+    .nav-actions {
+      margin-left: auto;
+    }
+  }
+
+  /* The primary action stays in the bar from tablet up; below that the sheet
+     carries it, where there is room to label it in full. Only ever one. */
+  @media (min-width: 600px) {
+    .nav-cta {
+      display: inline-flex;
+    }
+
+    .sheet-cta {
+      display: none;
+    }
+  }
+
+  @media (min-width: 880px) {
+    .nav-links {
+      display: flex;
+    }
+
+    .menu-toggle,
+    .nav-sheet {
+      display: none !important;
+    }
+  }
+</style>

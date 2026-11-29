@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.cache/
+__pycache__/
+
+# Working notes for the design tooling, kept out of the published repo.
+DESIGN.md
+PRODUCT.md
+.impeccable/

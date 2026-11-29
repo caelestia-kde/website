@@ -1,0 +1,147 @@
+---
+import Terminal from './Terminal.astro';
+import { links } from '../lib/site';
+
+const steps = [
+  {
+    title: 'Check the requirements',
+    body: 'KDE Plasma 6 on Wayland with Qt 6.9 or newer, on Arch, Fedora or Debian/Ubuntu.',
+  },
+  {
+    title: 'Run the installer',
+    body: 'The command detects your distro, installs the packages and copies the shell into place. A TUI walks you through the options.',
+  },
+  {
+    title: 'Pick a wallpaper',
+    body: 'Set it in Nexus → Appearance. The scheme follows, and open windows pick up the new colors.',
+  },
+];
+---
+
+<section class="install section" id="install" aria-labelledby="install-title">
+  <div class="aurora band-aurora" aria-hidden="true"></div>
+
+  <div class="shell install-grid">
+    <div class="install-copy">
+      <h2 class="display-sm install-title" id="install-title" data-reveal>
+        Install it in one command.
+      </h2>
+
+      <ol class="steps">
+        {
+          steps.map((step, index) => (
+            <li class="step" data-reveal style={`--i:${index + 2}`}>
+              <span class="step-index mono">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="step-title">{step.title}</h3>
+                <p class="step-body">{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="install-actions" data-reveal style="--i:5">
+        <a class="btn btn-primary" href="/install" data-magnetic>
+          <span class="icon" aria-hidden="true">menu_book</span>
+          Full install guide
+        </a>
+        <a class="btn" href={links.discord} target="_blank" rel="noreferrer">
+          <span class="icon" aria-hidden="true">forum</span>
+          Ask on Discord
+        </a>
+      </div>
+    </div>
+
+    <div class="terminal-wrap" data-reveal style="--i:2">
+      <Terminal />
+    </div>
+  </div>
+</section>
+
+<style>
+  .install {
+    position: relative;
+    isolation: isolate;
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+    overflow: clip;
+  }
+
+  .band-aurora {
+    opacity: 0.5;
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%);
+    mask-image: linear-gradient(180deg, transparent, #000 16%);
+  }
+
+  .install-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .install-copy {
+    display: grid;
+    gap: 1.35rem;
+    justify-items: start;
+  }
+
+  .install-title {
+    max-width: 16ch;
+  }
+
+  .steps {
+    display: grid;
+    gap: 1.15rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .step-index {
+    font-size: 0.6875rem;
+    color: var(--primary);
+    padding-top: 0.35rem;
+    letter-spacing: 0.1em;
+  }
+
+  .step-title {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .step-body {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--on-surface-variant);
+    max-width: 44ch;
+  }
+
+  .install-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+  }
+
+  @media (min-width: 900px) {
+    .install-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .terminal-wrap {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+</style>

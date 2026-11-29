@@ -1,0 +1,173 @@
+---
+---
+
+<section class="motion section" aria-labelledby="motion-title">
+  <div class="shell">
+    <div class="motion-head">
+      <h2 class="h2 motion-title" id="motion-title" data-reveal>
+        Watch it morph.
+      </h2>
+      <p class="lede" data-reveal style="--i:2">
+        Panels resize into place instead of snapping. The visualizer tracks the audio.
+      </p>
+    </div>
+
+    <figure class="reel glass" data-demo data-reveal style="--i:2">
+      <video
+        class="reel-video"
+        src="/media/caelestia-demo.mp4"
+        poster="/media/poster.jpg"
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-label="The Caelestia shell: dock, media visualizer and clock over an autumn wallpaper."
+      ></video>
+
+      <button class="reel-toggle" type="button" data-demo-toggle aria-label="Play the demo">
+        <span class="icon" data-demo-icon aria-hidden="true">play_arrow</span>
+      </button>
+
+      <figcaption class="reel-caption">
+        <span>Dock, visualizer, clock, dynamic scheme</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const reel = document.querySelector<HTMLElement>('[data-demo]');
+  const video = reel?.querySelector<HTMLVideoElement>('video');
+  const toggle = reel?.querySelector<HTMLButtonElement>('[data-demo-toggle]');
+  const icon = toggle?.querySelector<HTMLElement>('[data-demo-icon]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setState(playing: boolean) {
+    if (!video || !toggle) return;
+    // The label names the next action, so no pressed state is needed.
+    toggle.setAttribute('aria-label', playing ? 'Pause the demo' : 'Play the demo');
+    if (icon) icon.textContent = playing ? 'pause' : 'play_arrow';
+    reel?.classList.toggle('is-playing', playing);
+  }
+
+  if (video && toggle) {
+    /* The button mirrors the element's own events, so it can never claim a
+       state the playback engine is not in. */
+    let userPaused = reduce;
+
+    const start = () => {
+      void video.play().catch(() => setState(false));
+    };
+
+    toggle.addEventListener('click', () => {
+      if (video.paused) {
+        userPaused = false;
+        start();
+      } else {
+        userPaused = true;
+        video.pause();
+      }
+    });
+
+    video.addEventListener('play', () => setState(true));
+    video.addEventListener('playing', () => setState(true));
+    video.addEventListener('pause', () => setState(false));
+    video.addEventListener('ended', () => setState(false));
+
+    setState(false);
+
+    // Play once the demo is on screen; leaving the section frees the decoder.
+    // A reader who paused it stays paused.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !userPaused) start();
+          else if (!entry.isIntersecting) video.pause();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(video);
+  }
+</script>
+
+<style>
+  .motion {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .motion-head {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    max-width: 44rem;
+  }
+
+  .motion-title {
+    max-width: 18ch;
+  }
+
+  .reel {
+    position: relative;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0.55rem;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+  }
+
+  .reel-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: calc(var(--r-xl) - 0.55rem);
+    background: var(--surface-lowest);
+  }
+
+  .reel-toggle {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 3.2rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--surface-high) 60%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 16%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    color: var(--on-surface);
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 300ms var(--ease-out),
+      transform 300ms var(--ease-out),
+      background-color 300ms var(--ease-out);
+  }
+
+  .reel:hover .reel-toggle,
+  .reel-toggle:focus-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reel-toggle:hover {
+    background: color-mix(in oklab, var(--primary) 80%, transparent);
+    color: var(--on-primary);
+  }
+
+  .reel-toggle .icon {
+    font-size: 1.25rem;
+  }
+
+  .reel-caption {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.85rem;
+    padding: 0.7rem 0.85rem 0.9rem;
+    font-size: 0.75rem;
+    color: var(--on-surface-faint);
+  }
+</style>

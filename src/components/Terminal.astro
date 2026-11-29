@@ -1,0 +1,155 @@
+---
+import { installCommand } from '../lib/site';
+
+interface Props {
+  command?: string;
+  file?: string;
+  note?: string;
+  chips?: string[];
+}
+const {
+  command = installCommand,
+  file = 'install.sh',
+  note = 'Shell settings live in ~/.config/caelestia/shell.json and survive updates.',
+  chips = ['Arch', 'Fedora', 'Debian · Ubuntu'],
+} = Astro.props;
+---
+
+<div class="terminal glass" data-cmd>
+  <div class="term-top">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="mono term-file">{file}</span>
+  </div>
+
+  <pre class="term-body"><code><span class="term-prompt">$</span> {command}</code></pre>
+
+  <div class="term-foot">
+    <div class="term-tags">
+      {chips.map((chip) => <span class="chip">{chip}</span>)}
+    </div>
+    <button class="term-copy" type="button" data-copy={command}>
+      <span class="icon" data-copy-icon aria-hidden="true">content_copy</span>
+      <span>Copy</span>
+    </button>
+    <span class="mono term-feedback" data-copy-feedback aria-live="polite"></span>
+  </div>
+
+  {note && <p class="term-note">{note}</p>}
+</div>
+
+<style>
+  .terminal {
+    display: grid;
+    gap: 0.9rem;
+    padding: 0.9rem;
+    border-radius: var(--r-lg);
+    background: color-mix(in oklab, var(--surface-lowest) 74%, transparent);
+  }
+
+  .term-top {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-inline: 0.3rem;
+  }
+
+  .term-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .term-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--on-surface) 18%, transparent);
+  }
+
+  .term-dots i:first-child {
+    background: color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+
+  .term-file {
+    font-size: 0.6875rem;
+    color: var(--on-surface-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .term-body {
+    margin: 0;
+    padding: 0.95rem 1rem;
+    border-radius: var(--r-sm);
+    background: color-mix(in oklab, var(--surface) 60%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.7;
+    color: var(--on-surface-variant);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .term-prompt {
+    color: var(--primary);
+    user-select: none;
+  }
+
+  .term-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+  }
+
+  .term-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-right: auto;
+  }
+
+  .term-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 34px;
+    padding-inline: 0.85rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+    font-size: 0.75rem;
+    transition: border-color 300ms var(--ease-out), color 300ms var(--ease-out);
+  }
+
+  .term-copy:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .term-copy .icon {
+    font-size: 0.95rem;
+  }
+
+  .term-feedback {
+    position: absolute;
+    right: 0;
+    top: -1.4rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    opacity: 0;
+    transition: opacity 220ms var(--ease-out);
+  }
+
+  .term-feedback.is-visible {
+    opacity: 1;
+  }
+
+  .term-note {
+    font-size: 0.75rem;
+    color: var(--on-surface-faint);
+    padding-inline: 0.3rem;
+  }
+</style>

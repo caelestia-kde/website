@@ -1,0 +1,114 @@
+---
+import { installCommand } from '../lib/site';
+
+interface Props {
+  command?: string;
+  label?: string;
+}
+const { command = installCommand, label = 'Copy install command' } = Astro.props;
+---
+
+<div class="cmd" data-cmd>
+  <span class="cmd-prompt" aria-hidden="true">$</span>
+  <code class="cmd-text">{command}</code>
+  <button class="cmd-copy" type="button" data-copy={command} aria-label={label}>
+    <span class="icon" data-copy-icon aria-hidden="true">content_copy</span>
+  </button>
+  <span class="cmd-feedback mono" data-copy-feedback aria-live="polite"></span>
+</div>
+
+<style>
+  .cmd {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+    padding: 0.55rem 0.55rem 0.55rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+    background: color-mix(in oklab, var(--surface-high) 46%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+    position: relative;
+    transition:
+      border-color 400ms var(--ease-out),
+      background-color var(--tint) var(--ease-soft);
+  }
+
+  .cmd:hover {
+    border-color: color-mix(in oklab, var(--primary) 38%, transparent);
+  }
+
+  .cmd-prompt {
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    user-select: none;
+  }
+
+  .cmd-text {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--on-surface-variant);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.01em;
+  }
+
+  .cmd-copy {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--on-surface) 8%, transparent);
+    color: var(--on-surface);
+    transition:
+      background-color 300ms var(--ease-out),
+      color 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
+  }
+
+  .cmd-copy:hover {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .cmd-copy:active {
+    transform: scale(0.94);
+  }
+
+  .cmd-copy .icon {
+    font-size: 1rem;
+  }
+
+  .cmd-feedback {
+    position: absolute;
+    right: 3.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    opacity: 0;
+    transition: opacity 250ms var(--ease-out);
+    pointer-events: none;
+    background: inherit;
+    padding-inline: 0.4rem;
+  }
+
+  .cmd-feedback.is-visible {
+    opacity: 1;
+  }
+
+  @media (max-width: 560px) {
+    .cmd-text {
+      font-size: 0.6875rem;
+    }
+  }
+</style>

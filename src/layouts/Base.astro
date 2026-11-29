@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { defaultWallpaper, heroStyle, palettePayload } from '../lib/palettes';
+import { site } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  bare?: boolean;
+}
+
+const { title = site.title, description = site.description, bare = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:4321');
+const ogImage = new URL('/wallpapers/forest.webp', canonical).href;
+---
+
+<!doctype html>
+<html lang="en" data-wallpaper={defaultWallpaper.id} style={heroStyle(defaultWallpaper)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content={defaultWallpaper.tokens['surface-lowest']} />
+    <meta name="color-scheme" content="dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta
+      property="og:image:alt"
+      content="The Caelestia desktop over a foggy forest wallpaper, with a vertical dock, an oversized clock and an audio visualizer."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+
+    <noscript>
+      <style>
+        /* Ingress is scripted; without it every revealed block would stay at
+           opacity zero. */
+        .reveal {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      </style>
+    </noscript>
+
+    <script type="application/json" id="palette-data" set:html={palettePayload()} />
+
+    <script is:inline>
+      // Restores the wallpaper picked in the scheme lab. Tokens already arrive
+      // on <html style> for the default wallpaper, so this only has to run when
+      // a different one was saved.
+      (() => {
+        try {
+          const node = document.getElementById('palette-data');
+          const payload = node ? JSON.parse(node.textContent || '{}') : {};
+          const saved = localStorage.getItem('caelestia:wallpaper');
+          const entry = saved ? payload[saved] : null;
+          if (!entry) return;
+
+          const root = document.documentElement;
+          for (const [key, value] of Object.entries(entry.tokens || {})) {
+            root.style.setProperty(`--${key}`, value);
+          }
+          root.style.setProperty('--hero-wallpaper', `url(${entry.hero})`);
+          root.dataset.wallpaper = saved;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', entry.tokens['surface-lowest']);
+        } catch {
+          /* storage blocked — the server-rendered palette stands */
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+    <Nav />
+    <main id="main" class="main">
+      <slot />
+    </main>
+    {!bare && <Footer />}
+
+    <script>
+      import '../scripts/motion';
+      import '../scripts/copy';
+    </script>
+
+    <style>
+      .main {
+        position: relative;
+        isolation: isolate;
+      }
+
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -100px;
+        z-index: 100;
+        padding: 0.75rem 1.1rem;
+        border-radius: 999px;
+        background: var(--primary);
+        color: var(--on-primary);
+        font-size: 0.875rem;
+        transition: top 200ms var(--ease-out);
+      }
+
+      .skip:focus-visible {
+        top: 1rem;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </body>
+</html>

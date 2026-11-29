@@ -1,0 +1,505 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Terminal from '../components/Terminal.astro';
+import { installCommand, keybinds, links } from '../lib/site';
+
+const requirements = [
+  { icon: 'desktop_windows', label: 'KDE Plasma 6', note: 'on a Wayland session' },
+  { icon: 'memory', label: 'Qt 6.9+', note: 'base and declarative modules' },
+  { icon: 'inventory_2', label: 'Quickshell', note: 'installed with the shell' },
+  { icon: 'folder_open', label: 'Arch · Fedora · Debian', note: 'Ubuntu included' },
+];
+
+const updates = [
+  { title: 'Installer TUI', body: 'Run the installer again and choose Update.', code: null },
+  { title: 'Nexus', body: 'Open the Updates page, pick a branch and install.', code: null },
+  { title: 'CLI', body: 'Choose stable or bleeding edge.', code: 'bash update.sh' },
+];
+
+const troubleshooting = [
+  {
+    problem: 'Widgets not appearing',
+    fix: 'Log out and back in, or run:',
+    code: 'caelestia shell -d',
+  },
+  {
+    problem: 'Colors not applying',
+    fix: 'Re-apply the scheme, or force a wallpaper:',
+    code: 'caelestia scheme set -n dynamic',
+  },
+  {
+    problem: 'Install failed mid-way',
+    fix: 'Re-run the setup step:',
+    code: 'bash ./scripts/setup.sh',
+  },
+  {
+    problem: 'Anything else',
+    fix: 'Enable Debug Mode in Nexus → About → Advanced, then read the log:',
+    code: 'caelestia shell -l',
+  },
+];
+---
+
+<Base
+  title="Install · Caelestia on KDE Plasma"
+  description="Install the Caelestia shell on KDE Plasma 6: requirements, the one-line installer, updating, uninstalling and troubleshooting."
+>
+  <PageHeader
+    title="From nothing to<br />a new shell."
+    lede="The installer detects your distro, installs the packages and copies the shell into place. It asks before it changes anything."
+  >
+    <div class="head-meta">
+      <span class="chip"><span class="icon" aria-hidden="true">verified</span> Stable channel</span>
+      <span class="chip"><span class="icon" aria-hidden="true">system_update</span> Settings preserved</span>
+      <span class="chip"><span class="icon" aria-hidden="true">undo</span> Clean uninstall</span>
+    </div>
+  </PageHeader>
+
+  <section class="section req" aria-labelledby="req-title">
+    <div class="shell">
+      <h2 class="h2 sr-title" id="req-title" data-reveal>What you need</h2>
+      <ul class="req-grid">
+        {
+          requirements.map((requirement, index) => (
+            <li class="req-item glass-soft" data-reveal style={`--i:${index}`}>
+              <span class="icon" aria-hidden="true">{requirement.icon}</span>
+              <strong>{requirement.label}</strong>
+              <small>{requirement.note}</small>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section run" aria-labelledby="run-title">
+    <div class="shell run-grid">
+      <div class="run-copy">
+        <h2 class="h2" id="run-title" data-reveal>One command.</h2>
+        <p class="lede" data-reveal style="--i:2">
+          Paste it into a terminal. The TUI lists the components, shows what it will install and
+          asks before it touches a config file.
+        </p>
+        <p class="faint small" data-reveal style="--i:3">
+          The script is
+          <a class="link" href={`${links.repo}/blob/main/install.sh`} target="_blank" rel="noreferrer">in the repository</a>
+          if you want to read it first.
+        </p>
+      </div>
+      <div class="run-terminal" data-reveal style="--i:2">
+        <Terminal note="Shell settings live in ~/.config/caelestia/shell.json." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section update" aria-labelledby="update-title">
+    <div class="shell">
+      <div class="update-head">
+        <h2 class="h2" id="update-title" data-reveal>Updates keep your settings.</h2>
+        <p class="lede" data-reveal style="--i:2">
+          There are three ways to update.
+        </p>
+      </div>
+
+      <div class="update-grid">
+        {
+          updates.map((update, index) => (
+            <article class="update-card glass" data-sheen data-reveal style={`--i:${index}`}>
+              <h3 class="h3">{update.title}</h3>
+              <p>{update.body}</p>
+              {update.code ? (
+                <code class="mono update-code">{update.code}</code>
+              ) : (
+                <span class="mono update-code faint">no terminal required</span>
+              )}
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="uninstall" data-reveal>
+        <div>
+          <h3 class="h3">Uninstalling</h3>
+          <p class="muted">
+            Settings → About → <em>Uninstall Caelestia</em>, or run the uninstaller directly. It
+            asks for confirmation, then removes what it added.
+          </p>
+        </div>
+        <code class="mono">bash ./uninstall.sh</code>
+      </div>
+    </div>
+  </section>
+
+  <section class="section trouble" aria-labelledby="trouble-title">
+    <div class="shell">
+      <div class="trouble-head">
+        <h2 class="h2" id="trouble-title" data-reveal>When it misbehaves.</h2>
+      </div>
+
+      <dl class="trouble-list">
+        {
+          troubleshooting.map((row, index) => (
+            <div class="trouble-row" data-reveal style={`--i:${index}`}>
+              <dt>{row.problem}</dt>
+              <dd>
+                <span>{row.fix}</span>
+                <code class="mono">{row.code}</code>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p class="faint small" data-reveal>
+        Longer guide:
+        <a
+          class="link"
+          href={`${links.repo}/blob/main/docs/TROUBLESHOOTING.md`}
+          target="_blank"
+          rel="noreferrer">TROUBLESHOOTING.md</a
+        >
+        · Bugs go to the
+        <a class="link" href={links.issues} target="_blank" rel="noreferrer">issue tracker</a>, not upstream.
+      </p>
+    </div>
+  </section>
+
+  <section class="section shortcuts" aria-labelledby="shortcuts-title">
+    <div class="shell">
+      <div class="trouble-head">
+        <h2 class="h2" id="shortcuts-title" data-reveal>Default shortcuts.</h2>
+      </div>
+      <ul class="shortcut-grid">
+        {
+          keybinds.map((bind, index) => (
+            <li class="shortcut" data-reveal style={`--i:${Math.min(index, 8)}`}>
+              <span class="shortcut-keys">
+                {bind.keys.map((key) => (
+                  <kbd class="mono">{key}</kbd>
+                ))}
+              </span>
+              <span>{bind.action}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section cta" aria-labelledby="cta-title">
+    <div class="shell cta-inner">
+      <div class="aurora" aria-hidden="true" />
+      <h2 class="display-sm" id="cta-title" data-reveal>Stuck during install?</h2>
+      <p class="lede" data-reveal style="--i:1">
+        Other people are running the same setup on Discord. Bring the log line you are stuck on.
+      </p>
+      <div class="cta-actions" data-reveal style="--i:2">
+        <a class="btn btn-primary" href={links.discord} target="_blank" rel="noreferrer" data-magnetic>
+          <span class="icon" aria-hidden="true">forum</span> Join the Discord
+        </a>
+        <a class="btn" href={links.issues} target="_blank" rel="noreferrer">
+          <span class="icon" aria-hidden="true">bug_report</span> Open an issue
+        </a>
+      </div>
+      <p class="mono faint command-echo" data-reveal style="--i:3">$ {installCommand}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.75rem;
+  }
+
+  .head-meta .icon {
+    font-size: 0.95rem;
+    color: var(--primary);
+  }
+
+  .req {
+    padding-top: 0;
+  }
+
+  .sr-title {
+    font-size: 0;
+    line-height: 0;
+  }
+
+  .req-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .req-item {
+    display: grid;
+    gap: 0.15rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--r-md);
+  }
+
+  .req-item .icon {
+    font-size: 1.15rem;
+    color: var(--primary);
+    margin-bottom: 0.35rem;
+  }
+
+  .req-item strong {
+    font-size: 0.9375rem;
+    font-weight: 400;
+  }
+
+  .req-item small {
+    font-size: 0.75rem;
+    color: var(--on-surface-faint);
+  }
+
+  .run {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .run-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .run-copy {
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+  }
+
+  .small {
+    font-size: 0.8125rem;
+  }
+
+  .update {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .update-head {
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+    max-width: 46rem;
+  }
+
+  .update-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .update-card {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding: 1.2rem;
+    border-radius: var(--r-lg);
+  }
+
+  .update-card p {
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
+  }
+
+  .update-code {
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--primary);
+    padding: 0.35rem 0.6rem;
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--primary) 8%, transparent);
+    justify-self: start;
+  }
+
+  .update-code.faint {
+    color: var(--on-surface-faint);
+    background: color-mix(in oklab, var(--on-surface) 5%, transparent);
+  }
+
+  .uninstall {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding: 1.35rem;
+    border-radius: var(--r-lg);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 9%, transparent);
+  }
+
+  .uninstall p {
+    font-size: 0.875rem;
+    max-width: 52ch;
+    margin-top: 0.35rem;
+  }
+
+  .uninstall code {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--on-surface) 6%, transparent);
+  }
+
+  .trouble {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .trouble-head {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .trouble-list {
+    display: grid;
+    margin: clamp(2rem, 4vw, 3rem) 0 1.5rem;
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+  }
+
+  .trouble-row {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem 0.25rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+  }
+
+  .trouble-row dt {
+    font-size: 0.9375rem;
+  }
+
+  .trouble-row dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
+  }
+
+  .trouble-row code {
+    font-size: 0.75rem;
+    color: var(--primary);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--primary) 9%, transparent);
+  }
+
+  .shortcuts {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+  }
+
+  .shortcut {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.25rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+    font-size: 0.8125rem;
+    color: var(--on-surface-variant);
+  }
+
+  .shortcut-keys {
+    display: inline-flex;
+    gap: 0.28rem;
+    flex: none;
+    min-width: 9rem;
+  }
+
+  kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: var(--r-xs);
+    background: color-mix(in oklab, var(--on-surface) 8%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, #000 45%, transparent);
+    font-size: 0.6875rem;
+    color: var(--on-surface);
+  }
+
+  .cta {
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .cta-inner {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .cta .aurora {
+    opacity: 0.5;
+    z-index: -1;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.5rem;
+  }
+
+  .command-echo {
+    margin-top: 1.5rem;
+    font-size: 0.6875rem;
+    color: var(--on-surface-faint);
+    word-break: break-all;
+  }
+
+  @media (min-width: 700px) {
+    .req-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .update-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .shortcut-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .run-grid {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+
+    .trouble-row {
+      grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: baseline;
+    }
+  }
+</style>

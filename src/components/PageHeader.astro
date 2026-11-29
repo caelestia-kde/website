@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  lede?: string;
+}
+const { title, lede } = Astro.props;
+---
+
+<header class="page-head">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="shell">
+    <h1 class="display-sm page-title" set:html={title} />
+    {lede && <p class="lede page-lede">{lede}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-head {
+    position: relative;
+    padding-top: clamp(8rem, 14vw, 11rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .page-head .aurora {
+    opacity: 0.55;
+    z-index: -1;
+  }
+
+  .page-title {
+    max-width: 20ch;
+  }
+
+  .page-lede {
+    margin-top: 1.35rem;
+  }
+</style>

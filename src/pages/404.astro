@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found · Caelestia" description="That page does not exist.">
+  <section class="missing">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="shell missing-inner">
+      <p class="mono missing-code">404</p>
+      <h1 class="display">Gone<br /><span class="soft">into the sky.</span></h1>
+      <p class="lede">
+      That page is not here. Head back to the start, or take a look at the gallery.
+      </p>
+      <div class="missing-actions">
+        <a class="btn btn-primary" href="/">
+          <span class="icon" aria-hidden="true">home</span> Back home
+        </a>
+        <a class="btn" href="/gallery">
+          <span class="icon" aria-hidden="true">photo_library</span> Gallery
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .missing {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 88svh;
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .missing .aurora {
+    opacity: 0.5;
+    z-index: -1;
+  }
+
+  .missing-inner {
+    display: grid;
+    gap: 1.35rem;
+    justify-items: start;
+    padding-block: 8rem 4rem;
+  }
+
+  .soft {
+    color: var(--on-surface-variant);
+  }
+
+  .missing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.5rem;
+  }
+</style>
