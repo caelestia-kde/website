@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/paths';
 ---
 
 <Base title="Not found · Caelestia" description="That page does not exist.">
@@ -12,10 +13,10 @@ import Base from '../layouts/Base.astro';
       That page is not here. Head back to the start, or take a look at the gallery.
       </p>
       <div class="missing-actions">
-        <a class="btn btn-primary" href="/">
+        <a class="btn btn-primary" href={withBase('/')}>
           <span class="icon" aria-hidden="true">home</span> Back home
         </a>
-        <a class="btn" href="/gallery">
+        <a class="btn" href={withBase('/gallery')}>
           <span class="icon" aria-hidden="true">photo_library</span> Gallery
         </a>
       </div>

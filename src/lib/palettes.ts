@@ -1,4 +1,5 @@
 import generated from './palettes.generated.json';
+import { withBase } from './paths';
 
 export type Wallpaper = {
   id: string;
@@ -13,7 +14,12 @@ export type Wallpaper = {
   tokens: Record<string, string>;
 };
 
-export const wallpapers = generated.wallpapers as Wallpaper[];
+export const wallpapers: Wallpaper[] = generated.wallpapers.map((wallpaper) => ({
+  ...wallpaper,
+  src: withBase(wallpaper.src),
+  fallback: withBase(wallpaper.fallback),
+  thumb: withBase(wallpaper.thumb),
+})) as Wallpaper[];
 
 export const defaultWallpaper =
   wallpapers.find((wallpaper) => wallpaper.id === generated.defaultWallpaper) ?? wallpapers[0];

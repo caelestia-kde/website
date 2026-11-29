@@ -1,5 +1,6 @@
 ---
 import CopyCommand from '../components/CopyCommand.astro';
+import { withBase } from '../lib/paths';
 import { links } from '../lib/site';
 ---
 
@@ -29,11 +30,11 @@ import { links } from '../lib/site';
         <div class="hero-actions">
           <CopyCommand />
           <div class="hero-buttons">
-            <a class="btn btn-primary" href="/install" data-magnetic>
+            <a class="btn btn-primary" href={withBase('/install')} data-magnetic>
               <span class="icon" aria-hidden="true">download</span>
               Install guide
             </a>
-            <a class="btn" href="/gallery">
+            <a class="btn" href={withBase('/gallery')}>
               <span class="icon" aria-hidden="true">photo_library</span>
               Gallery
             </a>

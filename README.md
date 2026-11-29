@@ -21,17 +21,25 @@ panels, text, accents, the hero backdrop and the browser theme color.
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321
+npm run dev       # http://localhost:4321/website/
 npm run build     # static output in dist/
-npm run preview   # serve the build
+npm run preview   # serve the build at the same prefix
 npm run check     # astro check (types, a11y hints)
 npm run palette   # regenerate wallpapers, crops and color tokens
 ```
 
 Node 22.23.4 or newer, which is Astro 7's floor.
 
-Local development only. No deployment target is wired up yet, and `site` in `astro.config.mjs`
-is a placeholder.
+## Deployment
+
+Pushes to `main` publish the site to GitHub Pages. `.github/workflows/deploy.yml` runs
+`npm ci`, `npm run check` and `npm run build`, then hands `dist` to `actions/deploy-pages`.
+Live at <https://caelestia-kde.github.io/website/>.
+
+The site is a project page, so `astro.config.mjs` pairs `site` with `base: '/website/'` and every
+internal path runs through `withBase()` in `src/lib/paths.ts`. Dev and preview serve that same
+prefix, so a missing base shows up before it ships. Moving to a custom domain means editing those
+two values in `astro.config.mjs`.
 
 ## How the color pipeline works
 

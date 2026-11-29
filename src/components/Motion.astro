@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/paths';
 ---
 
 <section class="motion section" aria-labelledby="motion-title">
@@ -15,8 +16,8 @@
     <figure class="reel glass" data-demo data-reveal style="--i:2">
       <video
         class="reel-video"
-        src="/media/caelestia-demo.mp4"
-        poster="/media/poster.jpg"
+        src={withBase('/media/caelestia-demo.mp4')}
+        poster={withBase('/media/poster.jpg')}
         muted
         loop
         playsinline

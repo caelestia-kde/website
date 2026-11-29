@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/paths';
 import { links, site } from '../lib/site';
 
 const year = new Date().getFullYear();
@@ -20,9 +21,9 @@ const year = new Date().getFullYear();
 
       <nav class="footer-col" aria-label="Project">
         <p class="footer-head">Project</p>
-        <a class="link" href="/features">Features</a>
-        <a class="link" href="/gallery">Gallery</a>
-        <a class="link" href="/install">Install</a>
+        <a class="link" href={withBase('/features')}>Features</a>
+        <a class="link" href={withBase('/gallery')}>Gallery</a>
+        <a class="link" href={withBase('/install')}>Install</a>
         <a class="link" href={links.issues} target="_blank" rel="noreferrer">Issues</a>
       </nav>
 

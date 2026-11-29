@@ -1,5 +1,6 @@
 ---
 import Terminal from './Terminal.astro';
+import { withBase } from '../lib/paths';
 import { links } from '../lib/site';
 
 const steps = [
@@ -42,7 +43,7 @@ const steps = [
       </ol>
 
       <div class="install-actions" data-reveal style="--i:5">
-        <a class="btn btn-primary" href="/install" data-magnetic>
+        <a class="btn btn-primary" href={withBase('/install')} data-magnetic>
           <span class="icon" aria-hidden="true">menu_book</span>
           Full install guide
         </a>

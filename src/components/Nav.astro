@@ -1,15 +1,16 @@
 ---
 import mark from '../assets/caelestia.svg';
+import { stripBase, withBase } from '../lib/paths';
 import { links, navItems } from '../lib/site';
 
-const path = Astro.url.pathname;
+const path = stripBase(Astro.url.pathname);
 const stars = await (await import('../lib/stars')).starCount();
 const isActive = (href: string) => path.startsWith(href);
 ---
 
 <header class="nav" data-nav>
   <div class="nav-inner glass">
-    <a class="brand" href="/">
+    <a class="brand" href={withBase('/')}>
       <img class="brand-mark" src={mark.src} alt="" width="30" height="30" />
       <span class="brand-text">
         <span class="brand-name">caelestia</span>
@@ -24,7 +25,7 @@ const isActive = (href: string) => path.startsWith(href);
         navItems.map((item) => (
           <a
             class:list={['nav-link', { 'is-active': isActive(item.href) }]}
-            href={item.href}
+            href={withBase(item.href)}
             aria-current={isActive(item.href) ? 'page' : undefined}
           >
             {item.label}
@@ -39,7 +40,7 @@ const isActive = (href: string) => path.startsWith(href);
         <span class="stars-count">{stars}</span>
         <span class="sr-only">stars on GitHub</span>
       </a>
-      <a class="btn btn-primary nav-cta" href="/install" data-magnetic>Install</a>
+      <a class="btn btn-primary nav-cta" href={withBase('/install')} data-magnetic>Install</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet">
         <span class="icon" aria-hidden="true">menu</span>
         <span class="sr-only">Menu</span>
@@ -52,7 +53,7 @@ const isActive = (href: string) => path.startsWith(href);
   <div class="nav-sheet" id="nav-sheet" inert>
     {
       navItems.map((item) => (
-        <a class="sheet-link" href={item.href}>
+        <a class="sheet-link" href={withBase(item.href)}>
           {item.label}
           <span class="icon" aria-hidden="true">arrow_outward</span>
         </a>
@@ -62,7 +63,7 @@ const isActive = (href: string) => path.startsWith(href);
       Source
       <span class="icon" aria-hidden="true">arrow_outward</span>
     </a>
-    <a class="btn btn-primary sheet-cta" href="/install">
+    <a class="btn btn-primary sheet-cta" href={withBase('/install')}>
       <span class="icon" aria-hidden="true">download</span>
       Install
     </a>

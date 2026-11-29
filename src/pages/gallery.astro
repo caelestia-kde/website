@@ -2,6 +2,7 @@
 import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { withBase } from '../lib/paths';
 import shellShot from '../assets/shots/shell.png';
 import lockscreenShot from '../assets/shots/lockscreen.png';
 import autumnShot from '../assets/shots/autumn.png';
@@ -94,7 +95,7 @@ const details = [
             <figure class="detail" data-reveal style={`--i:${index}`}>
               <div class="detail-frame">
                 <img
-                  src={`/shots/${detail.id}.avif`}
+                  src={withBase(`/shots/${detail.id}.avif`)}
                   alt=""
                   width={detail.w}
                   height={detail.h}
