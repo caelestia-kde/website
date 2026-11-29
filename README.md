@@ -9,7 +9,7 @@ panels, text, accents, the hero backdrop and the browser theme color.
 
 ## Stack
 
-- Astro 5, static output
+- Astro 7, static output
 - Tailwind v4 (via `@tailwindcss/vite`) plus a hand-written design system in
   `src/styles/global.css`
 - Lenis for smooth scroll; reveals, pointer specular, the spring-driven drag reel and the clock are
@@ -27,6 +27,8 @@ npm run preview   # serve the build
 npm run check     # astro check (types, a11y hints)
 npm run palette   # regenerate wallpapers, crops and color tokens
 ```
+
+Node 22.23.4 or newer, which is Astro 7's floor.
 
 Local development only. No deployment target is wired up yet, and `site` in `astro.config.mjs`
 is a placeholder.

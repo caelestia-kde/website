@@ -152,15 +152,17 @@ async function renderWallpaper({ source, id }) {
     .png()
     .toBuffer();
 
+  // libvips 8.18 encodes AVIF at roughly the fidelity of the old encoder one step
+  // higher, so these qualities keep the byte budget while raising PSNR.
   await sharp(full)
-    .avif({ quality: 58, effort: 6 })
+    .avif({ quality: 48, effort: 6 })
     .toFile(path.join(outDir, `${id}.avif`));
   await sharp(full)
     .webp({ quality: 80 })
     .toFile(path.join(outDir, `${id}.webp`));
   await sharp(full)
     .resize(420, 236, { fit: 'cover' })
-    .avif({ quality: 45, effort: 6 })
+    .avif({ quality: 38, effort: 6 })
     .toFile(path.join(outDir, `${id}-thumb.avif`));
 
   const lqip = await sharp(full)
@@ -226,7 +228,7 @@ for (const crop of CROPS) {
   const source = path.join(root, 'src/assets/shots', crop.file);
   await sharp(source)
     .extract(crop.region)
-    .avif({ quality: 72, effort: 5 })
+    .avif({ quality: 65, effort: 5 })
     .toFile(path.join(root, 'public', 'shots', `${crop.id}.avif`));
 }
 console.log(`Wrote ${CROPS.length} gallery crops`);
