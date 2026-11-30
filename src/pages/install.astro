@@ -21,9 +21,9 @@ const shortcutGroups = keybinds.reduce<{ group: string; binds: typeof keybinds }
 }, []);
 
 const updates = [
-  { title: 'Installer TUI', body: 'Run the installer again and choose Update.', code: null },
-  { title: 'Nexus', body: 'Open the Updates page, pick a branch and install.', code: null },
-  { title: 'CLI', body: 'Choose stable or bleeding edge.', code: 'bash update.sh' },
+  { title: 'Installer', body: 'Run the installer again and choose Update.', code: null },
+  { title: 'Nexus', body: 'Open the Updates page and install the new version.', code: null },
+  { title: 'Terminal', body: 'Run this in a terminal.', code: 'bash update.sh' },
 ];
 
 const troubleshooting = [
@@ -59,7 +59,6 @@ const troubleshooting = [
     lede="The installer detects your distro, installs the packages and copies the shell into place. It asks before it changes anything."
   >
     <div class="head-meta">
-      <span class="chip"><span class="icon" aria-hidden="true">verified</span> Stable channel</span>
       <span class="chip"><span class="icon" aria-hidden="true">system_update</span> Settings preserved</span>
       <span class="chip"><span class="icon" aria-hidden="true">undo</span> Clean uninstall</span>
     </div>
@@ -91,8 +90,8 @@ const troubleshooting = [
       <div class="run-copy">
         <h2 class="h2" id="run-title" data-reveal>One command.</h2>
         <p class="lede" data-reveal style="--i:2">
-          Paste it into a terminal. The TUI lists the components, shows what it will install and
-          asks before it touches a config file.
+          Paste it into a terminal. It lists the pieces it will install and asks before it changes
+          anything on your system.
         </p>
         <p class="faint small" data-reveal style="--i:3">
           It is a plain shell script in the{' '}
