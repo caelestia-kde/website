@@ -52,9 +52,7 @@ import { features } from '../lib/site';
     </div>
 
     <p class="caps-more" data-reveal>
-      <a class="link" href={withBase('/features')}>
-        The full feature tour <span class="icon" aria-hidden="true">arrow_forward</span>
-      </a>
+      <a class="link" href={withBase('/features')}>The full feature tour</a>
     </p>
   </div>
 </section>
@@ -82,7 +80,7 @@ import { features } from '../lib/site';
     margin-top: clamp(2.5rem, 5vw, 4rem);
   }
 
-  @media (min-width: 600px) {
+  @media (min-width: 600px) and (max-width: 899px) {
     .bento {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -90,6 +88,7 @@ import { features } from '../lib/site';
     /* Seven cards on a two-column grid leave a hole; the odd one takes the row. */
     .bento > :last-child {
       grid-column: 1 / -1;
+      min-height: 0;
     }
   }
 
