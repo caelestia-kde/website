@@ -14,20 +14,22 @@ import { withBase } from '../lib/paths';
     </div>
 
     <figure class="reel glass" data-demo data-reveal style="--i:2">
-      <video
-        class="reel-video"
-        src={withBase('/media/caelestia-demo.mp4')}
-        poster={withBase('/media/poster.jpg')}
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        aria-label="The Caelestia shell: dock, media visualizer and clock over an autumn wallpaper."
-      ></video>
+      <div class="reel-stage">
+        <video
+          class="reel-video"
+          src={withBase('/media/caelestia-demo.mp4')}
+          poster={withBase('/media/poster.jpg')}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label="The Caelestia shell: dock, media visualizer and clock over an autumn wallpaper."
+        ></video>
 
-      <button class="reel-toggle" type="button" data-demo-toggle aria-label="Play the demo">
-        <span class="icon" data-demo-icon aria-hidden="true">play_arrow</span>
-      </button>
+        <button class="reel-toggle" type="button" data-demo-toggle aria-label="Play the demo">
+          <span class="icon" data-demo-icon aria-hidden="true">play_arrow</span>
+        </button>
+      </div>
 
       <figcaption class="reel-caption">
         <span>Dock, visualizer, clock, dynamic scheme</span>
@@ -41,7 +43,6 @@ import { withBase } from '../lib/paths';
   const video = reel?.querySelector<HTMLVideoElement>('video');
   const toggle = reel?.querySelector<HTMLButtonElement>('[data-demo-toggle]');
   const icon = toggle?.querySelector<HTMLElement>('[data-demo-icon]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function setState(playing: boolean) {
     if (!video || !toggle) return;
@@ -53,21 +54,20 @@ import { withBase } from '../lib/paths';
 
   if (video && toggle) {
     /* The button mirrors the element's own events, so it can never claim a
-       state the playback engine is not in. */
-    let userPaused = reduce;
-
+       state the playback engine is not in. Nothing plays until the visitor
+       asks, so the decoder and the file transfer wait for the click. */
     const start = () => {
       void video.play().catch(() => setState(false));
     };
 
     toggle.addEventListener('click', () => {
-      if (video.paused) {
-        userPaused = false;
-        start();
-      } else {
-        userPaused = true;
-        video.pause();
-      }
+      if (video.paused) start();
+      else video.pause();
+    });
+
+    video.addEventListener('click', () => {
+      if (video.paused) start();
+      else video.pause();
     });
 
     video.addEventListener('play', () => setState(true));
@@ -77,13 +77,12 @@ import { withBase } from '../lib/paths';
 
     setState(false);
 
-    // Play once the demo is on screen; leaving the section frees the decoder.
-    // A reader who paused it stays paused.
+    // Leaving the section pauses playback and frees the decoder; coming back
+    // does not restart it.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && !userPaused) start();
-          else if (!entry.isIntersecting) video.pause();
+          if (!entry.isIntersecting) video.pause();
         }
       },
       { threshold: 0.35 },
@@ -125,10 +124,16 @@ import { withBase } from '../lib/paths';
     background: var(--surface-lowest);
   }
 
+  /* The control centres on the video, not on the figure's caption. */
+  .reel-stage {
+    position: relative;
+    display: block;
+  }
+
   .reel-toggle {
     position: absolute;
-    right: 1.4rem;
-    bottom: 3.2rem;
+    right: 1rem;
+    bottom: 1rem;
     display: grid;
     place-items: center;
     width: 44px;
@@ -143,7 +148,11 @@ import { withBase } from '../lib/paths';
     transform: translateY(6px);
     transition:
       opacity 300ms var(--ease-out),
-      transform 300ms var(--ease-out),
+      transform 420ms var(--ease-soft),
+      right 420ms var(--ease-soft),
+      bottom 420ms var(--ease-soft),
+      width 420ms var(--ease-soft),
+      height 420ms var(--ease-soft),
       background-color 300ms var(--ease-out);
   }
 
@@ -151,6 +160,28 @@ import { withBase } from '../lib/paths';
   .reel-toggle:focus-visible {
     opacity: 1;
     transform: none;
+  }
+
+  /* Nothing plays on its own, so the control is the poster's call to action
+     until the visitor presses it: centred, at rest, and large enough to read
+     as the thing to do. */
+  .reel:not(.is-playing) .reel-toggle {
+    right: 50%;
+    bottom: 50%;
+    width: 64px;
+    height: 64px;
+    opacity: 1;
+    transform: translate(50%, 50%);
+    background: color-mix(in oklab, var(--surface-high) 78%, transparent);
+    box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.9);
+  }
+
+  .reel:not(.is-playing) .reel-toggle .icon {
+    font-size: 1.75rem;
+  }
+
+  .reel:not(.is-playing) .reel-video {
+    cursor: pointer;
   }
 
   .reel-toggle:hover {
