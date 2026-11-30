@@ -11,6 +11,14 @@ const requirements = [
   { icon: 'folder_open', label: 'Arch · Fedora · Debian', note: 'Ubuntu included' },
 ];
 
+// One command, and the distro's own package manager does the installing. Each
+// card answers "will this work on mine?" without a second command to choose.
+const distros = [
+  { name: 'Arch', manager: 'pacman' },
+  { name: 'Fedora', manager: 'dnf' },
+  { name: 'Debian · Ubuntu', manager: 'apt' },
+];
+
 const updates = [
   { title: 'Installer', body: 'Run the installer again and choose Update.', code: null },
   { title: 'Nexus', body: 'Open the Updates page and install the new version.', code: null },
@@ -61,6 +69,12 @@ const updates = [
           Paste it into a terminal. It lists the pieces it will install and asks before it changes
           anything on your system.
         </p>
+        <p class="run-compat faint small" data-reveal style="--i:3">
+          Plasma 6 on Wayland · Qt 6.9 or newer ·{' '}
+          <a class="link" href={links.upstream} target="_blank" rel="noreferrer"
+            >tracks upstream<span class="sr-only"> (opens in a new tab)</span></a
+          >
+        </p>
         <p class="faint small" data-reveal style="--i:3">
           It is a plain shell script in the{' '}
           <a class="link" href={`${links.repo}/blob/main/install.sh`} target="_blank" rel="noreferrer"
@@ -69,7 +83,17 @@ const updates = [
         </p>
       </div>
       <div class="run-terminal" data-reveal style="--i:2">
-        <Terminal note="Shell settings live in ~/.config/caelestia/shell.json." />
+        <Terminal note="Shell settings live in ~/.config/caelestia/shell.json." chips={[]} />
+        <ul class="distros" aria-label="Supported distributions">
+          {
+            distros.map((distro) => (
+              <li class="distro glass-soft">
+                <strong>{distro.name}</strong>
+                <span class="mono">{distro.manager}</span>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </section>
@@ -207,6 +231,44 @@ const updates = [
     display: grid;
     gap: 1.2rem;
     justify-items: start;
+  }
+
+  .run-compat {
+    margin-top: -0.45rem;
+  }
+
+  .run-terminal {
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+  }
+
+  /* One command for every distro; these name the package manager each one
+     brings, so "will this work on mine?" is answered without a second command. */
+  .distros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .distro {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--r-md);
+  }
+
+  .distro strong {
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  .distro span {
+    font-size: 0.6875rem;
+    color: var(--on-surface-faint);
   }
 
   .small {

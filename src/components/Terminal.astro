@@ -23,15 +23,21 @@ const {
 
   <pre class="term-body"><code><span class="term-prompt">$</span> {command}</code></pre>
 
-  <div class="term-foot">
-    <div class="term-tags">
-      {chips.map((chip) => <span class="chip">{chip}</span>)}
-    </div>
+  <div class:list={['term-foot', { 'is-bare': chips.length === 0 }]}>
+    {
+      chips.length > 0 && (
+        <div class="term-tags">
+          {chips.map((chip) => (
+            <span class="chip">{chip}</span>
+          ))}
+        </div>
+      )
+    }
     <button class="term-copy" type="button" data-copy={command}>
       <span class="icon" data-copy-icon aria-hidden="true">content_copy</span>
-      <span>Copy</span>
+      <span data-copy-text>Copy</span>
     </button>
-    <span class="mono term-feedback" data-copy-feedback aria-live="polite"></span>
+    <span class="mono term-feedback" data-copy-feedback aria-live="polite" />
   </div>
 
   {note && <p class="term-note">{note}</p>}
@@ -101,6 +107,12 @@ const {
     align-items: center;
     gap: 0.5rem;
     position: relative;
+  }
+
+  /* With no distro chips the row holds one control, so it sits under the
+     command instead of drifting to the far edge. */
+  .term-foot.is-bare {
+    justify-content: flex-start;
   }
 
   .term-tags {

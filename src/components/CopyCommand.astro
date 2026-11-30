@@ -16,6 +16,7 @@ const displayCommand = command.split('/').join('/<wbr />');
   <code class="cmd-text" set:html={displayCommand} />
   <button class="cmd-copy" type="button" data-copy={command} aria-label={label}>
     <span class="icon" data-copy-icon aria-hidden="true">content_copy</span>
+    <span class="copy-text" data-copy-text aria-hidden="true"></span>
   </button>
   <span class="cmd-feedback mono" data-copy-feedback aria-live="polite"></span>
 </div>
@@ -67,11 +68,14 @@ const displayCommand = command.split('/').join('/<wbr />');
 
   .cmd-copy {
     position: relative;
-    display: grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
     align-self: center;
-    width: 34px;
+    min-width: 34px;
     height: 34px;
+    padding-inline: 8px;
     flex: none;
     border-radius: 999px;
     background: color-mix(in oklab, var(--on-surface) 8%, transparent);
@@ -79,7 +83,25 @@ const displayCommand = command.split('/').join('/<wbr />');
     transition:
       background-color 300ms var(--ease-out),
       color 300ms var(--ease-out),
+      padding-inline 220ms var(--ease-out),
       transform 300ms var(--ease-out);
+  }
+
+  /* The confirmation happens on the button: a 34px circle becomes a short pill
+     that says "Copied" and shows a check, then goes back. */
+  .cmd-copy .copy-text {
+    display: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.006em;
+  }
+
+  .cmd-copy.is-copied {
+    padding-inline: 0.7rem;
+    background: color-mix(in oklab, var(--on-surface) 14%, transparent);
+  }
+
+  .cmd-copy.is-copied .copy-text {
+    display: inline;
   }
 
   /* 34px of paint inside a 44px tap target. */

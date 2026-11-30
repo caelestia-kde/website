@@ -24,6 +24,7 @@ export const installCommand =
 export const navItems = [
   { href: '/features', label: 'Features' },
   { href: '/gallery', label: 'Gallery' },
+  { href: '/palette', label: 'Palette' },
 ];
 
 export const keybinds = [

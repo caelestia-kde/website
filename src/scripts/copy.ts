@@ -19,30 +19,40 @@ async function copy(text: string) {
   if (!copied) throw new Error('Copy failed');
 }
 
+const RESET_MS = 1600;
+
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+  const shell = button.closest('[data-cmd]');
+  const feedback = shell?.querySelector<HTMLElement>('[data-copy-feedback]');
+  const icon = button.querySelector<HTMLElement>('[data-copy-icon]');
+  const label = button.querySelector<HTMLElement>('[data-copy-text]');
+  const labelText = label?.textContent ?? '';
+  let timer: number | undefined;
+
   button.addEventListener('click', async () => {
-    const value = button.dataset.copy ?? '';
-    const shell = button.closest('[data-cmd]');
-    const feedback = shell?.querySelector<HTMLElement>('[data-copy-feedback]');
-    const icon = button.querySelector<HTMLElement>('[data-copy-icon]');
     try {
-      await copy(value);
+      await copy(button.dataset.copy ?? '');
+      // The confirmation lands on the button itself. The live region still gets
+      // the word so a screen reader hears it, without a second visible "Copied".
       if (feedback) {
         feedback.textContent = 'Copied';
-        feedback.classList.add('is-visible');
-        setTimeout(() => feedback.classList.remove('is-visible'), 1600);
+        feedback.classList.remove('is-visible');
       }
-      if (icon) {
-        icon.textContent = 'check';
-        setTimeout(() => {
-          icon.textContent = 'content_copy';
-        }, 1600);
-      }
+      button.classList.add('is-copied');
+      if (icon) icon.textContent = 'check';
+      if (label) label.textContent = 'Copied';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.classList.remove('is-copied');
+        if (icon) icon.textContent = 'content_copy';
+        if (label) label.textContent = labelText;
+      }, RESET_MS);
     } catch {
       if (feedback) {
         feedback.textContent = 'Copy failed. Select the text.';
         feedback.classList.add('is-visible');
-        setTimeout(() => feedback.classList.remove('is-visible'), 2400);
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => feedback.classList.remove('is-visible'), 2400);
       }
     }
   });

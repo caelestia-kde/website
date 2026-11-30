@@ -1,0 +1,137 @@
+---
+import { links } from '../lib/site';
+---
+
+<section class="port section" aria-labelledby="port-title">
+  <div class="shell port-grid">
+    <div class="port-copy">
+      <h2 class="h2" id="port-title" data-reveal>Caelestia, on Plasma.</h2>
+      <p class="lede" data-reveal style="--i:2">
+        Upstream Caelestia is a Quickshell shell for Hyprland. This is the community port: that
+        shell and its wallpaper-derived colors, moved onto KDE Plasma 6 and KWin. Your existing
+        Plasma apps keep working underneath it.
+      </p>
+    </div>
+
+    <div class="port-compare" data-reveal style="--i:2">
+      <table>
+        <caption class="sr-only">
+          What the Plasma port changes, compared with upstream Caelestia
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Part of the desktop</span></th>
+            <th scope="col">Upstream</th>
+            <th scope="col">This port</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Window manager</th>
+            <td>Hyprland</td>
+            <td>KDE Plasma 6 (KWin)</td>
+          </tr>
+          <tr>
+            <th scope="row">Tiling</th>
+            <td>Hyprland's own</td>
+            <td>Krohnkite</td>
+          </tr>
+          <tr>
+            <th scope="row">Your apps</th>
+            <td>Hyprland's ecosystem</td>
+            <td>The Plasma apps you already have</td>
+          </tr>
+          <tr>
+            <th scope="row">The shell</th>
+            <td>Quickshell, one shell.json, colors from your wallpaper</td>
+            <td>Unchanged</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="faint small port-note" data-reveal style="--i:3">
+        The port is community-run and not affiliated with upstream. Bugs go to this{' '}
+        <a class="link" href={links.issues} target="_blank" rel="noreferrer"
+          >project's tracker<span class="sr-only"> (opens in a new tab)</span></a
+        >.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .port {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .port-grid {
+    display: grid;
+    gap: clamp(2.25rem, 4.5vw, 3.75rem);
+    align-items: start;
+  }
+
+  .port-copy {
+    display: grid;
+    gap: 1.35rem;
+    justify-items: start;
+    max-width: 34rem;
+  }
+
+  .port-compare {
+    display: grid;
+    gap: 1.15rem;
+    min-width: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  thead th {
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--on-surface-faint);
+    text-align: left;
+  }
+
+  tbody th,
+  tbody td {
+    padding: 0.7rem 0.75rem 0.7rem 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+    vertical-align: top;
+    text-align: left;
+  }
+
+  tbody th {
+    width: 30%;
+    font-weight: 400;
+    color: var(--on-surface);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    color: var(--on-surface-faint);
+  }
+
+  /* The right column is the answer to the question, so it carries the weight. */
+  tbody td:last-child {
+    color: var(--on-surface-variant);
+    padding-right: 0;
+  }
+
+  .port-note {
+    max-width: 52ch;
+  }
+
+  @media (min-width: 900px) {
+    .port-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+</style>
