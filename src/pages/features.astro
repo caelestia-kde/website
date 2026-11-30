@@ -14,13 +14,13 @@ const blocks = [
   {
     id: 'launcher',
     title: 'Meta, then anything',
-    body: 'One surface resolves apps, files, arithmetic and quick actions from the same keystrokes. Results refill in place as you type, so the window never closes and reopens in between.',
+    body: 'One surface handles apps, files, arithmetic and quick actions. Results refill in place as you type, so the window never closes and reopens in between.',
     points: ['Fuzzy application search', 'Inline calculator and unit conversion', 'Recent files and custom quick actions'],
   },
   {
     id: 'sidebar',
     title: 'One edge for everything transient',
-    body: 'History is the point. Notifications you missed, the last few clipboard entries and the emoji you used yesterday all sit one keystroke from the edge, grouped so the most recent is the one under the pointer.',
+    body: 'Notifications you missed, the last few clipboard entries and the emoji you used yesterday all sit one keystroke from the edge, grouped newest first.',
     points: ['Notification history with per-app grouping', 'Clipboard and emoji in the same surface', 'Quick toggles: Wi-Fi, Bluetooth, night light'],
   },
   {
@@ -32,7 +32,7 @@ const blocks = [
   {
     id: 'plugins',
     title: 'Plugins and tiling',
-    body: 'A plugin is a file the shell loads at runtime: a bar widget, a panel or a behaviour. The store lists what other people published, and a path in shell.json does the same job for one you wrote.',
+    body: 'A plugin is a file the shell loads at runtime: a bar widget, a panel or a behavior. The store lists what other people published, and a path in shell.json does the same job for one you wrote.',
     points: ['Live plugin store', 'Bar widgets and panels as plugins', 'Krohnkite, a KWin tiling script, configured in the shell'],
   },
 ];
@@ -253,8 +253,7 @@ const shellConfig = `{
     <div class="shell closer-inner">
       <h2 class="display-sm" id="closer-title" data-reveal>That is the tour.</h2>
       <p class="lede" data-reveal style="--i:1">
-        The whole shell is one Quickshell process reading one JSON file, and it installs with a
-        single command.
+        One command installs it, and it uninstalls cleanly if you change your mind.
       </p>
       <div class="closer-actions" data-reveal style="--i:2">
         <a class="btn btn-primary" href={withBase('/install')} data-magnetic>

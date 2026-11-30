@@ -30,12 +30,12 @@ import { links } from '../lib/site';
         <div class="hero-actions">
           <CopyCommand />
           <p class="hero-trust">
-            The script is public —{' '}
+            The script is public.{' '}
             <a
               class="link"
               href={`${links.repo}/blob/main/install.sh`}
               target="_blank"
-              rel="noreferrer">read it before you run it</a
+              rel="noreferrer">Read it before you run it</a
             >.
           </p>
           <div class="hero-buttons">
@@ -268,8 +268,7 @@ import { links } from '../lib/site';
     width: 100%;
   }
 
-  /* The install line is a pipe-to-shell; one line of plain language next to it
-     is what turns it from a leap of faith into a choice. */
+  /* The install line is a pipe-to-shell, so the reassurance sits under it. */
   .hero-trust {
     font-size: 0.8125rem;
     line-height: 1.5;
