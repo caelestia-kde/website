@@ -29,6 +29,15 @@ import { links } from '../lib/site';
 
         <div class="hero-actions">
           <CopyCommand />
+          <p class="hero-trust">
+            The script is public —{' '}
+            <a
+              class="link"
+              href={`${links.repo}/blob/main/install.sh`}
+              target="_blank"
+              rel="noreferrer">read it before you run it</a
+            >.
+          </p>
           <div class="hero-buttons">
             <a class="btn btn-primary" href={withBase('/install')} data-magnetic>
               <span class="icon" aria-hidden="true">download</span>
@@ -42,8 +51,8 @@ import { links } from '../lib/site';
         </div>
 
         <ul class="hero-meta">
-          <li><span class="icon" aria-hidden="true">desktop_windows</span> Plasma 6 · Wayland</li>
-          <li><span class="icon" aria-hidden="true">memory</span> Qt 6.9+</li>
+          <li><span class="icon" aria-hidden="true">desktop_windows</span> KDE Plasma 6 on Wayland</li>
+          <li><span class="icon" aria-hidden="true">memory</span> Qt 6.9 or newer</li>
           <li><span class="icon" aria-hidden="true">monitor</span> Arch · Fedora · Debian</li>
           <li>
             <a class="link" href={links.discord} target="_blank" rel="noreferrer">
@@ -71,17 +80,17 @@ import { links } from '../lib/site';
       </div>
 
       <div class="tiles">
-        <div class="tile glass-soft">
+        <div class="tile glass-soft" style="--i:0">
           <span class="icon">partly_cloudy_day</span>
           <strong>23°</strong>
           <small>Light rain</small>
         </div>
-        <div class="tile glass-soft">
+        <div class="tile glass-soft" style="--i:1">
           <span class="icon">graphic_eq</span>
           <strong>Doomsday</strong>
           <small>MF DOOM</small>
         </div>
-        <div class="tile glass-soft">
+        <div class="tile glass-soft" style="--i:2">
           <span class="icon">notifications</span>
           <strong>3 new</strong>
           <small>Notifications</small>
@@ -115,8 +124,15 @@ import { links } from '../lib/site';
   if (stage && fine && !reduce) {
     const hero = document.querySelector<HTMLElement>('.hero');
     let queued = false;
+    // The cluster staggers in over ~1.4s. Parallax waits for it to land so the
+    // pointer never fights the entrance.
+    let armed = false;
+    window.setTimeout(() => {
+      armed = true;
+    }, 1400);
+
     hero?.addEventListener('pointermove', (event) => {
-      if (queued) return;
+      if (!armed || queued) return;
       queued = true;
       requestAnimationFrame(() => {
         const rect = hero.getBoundingClientRect();
@@ -252,6 +268,15 @@ import { links } from '../lib/site';
     width: 100%;
   }
 
+  /* The install line is a pipe-to-shell; one line of plain language next to it
+     is what turns it from a leap of faith into a choice. */
+  .hero-trust {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--on-surface-faint);
+    margin-top: -0.15rem;
+  }
+
   .hero-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -300,15 +325,17 @@ import { links } from '../lib/site';
     align-content: end;
     transition: transform 800ms var(--ease-out);
     will-change: transform;
-    animation: fade-in 1100ms var(--ease-out) 520ms both;
   }
 
+  /* One object at a time: the clock lands, then the tiles, then the caption.
+     The cluster reads as being set down rather than switched on as a block. */
   .clock {
     display: grid;
     gap: 0.1rem;
     padding: 1rem 1.35rem 1.05rem;
     border-radius: var(--r-lg);
     background: color-mix(in oklab, var(--surface-high) 66%, transparent);
+    animation: fade-in 900ms var(--ease-out) 520ms both;
   }
 
   .clock-time {
@@ -365,6 +392,7 @@ import { links } from '../lib/site';
     padding: 0.7rem 0.8rem;
     align-content: start;
     border-radius: var(--r-md);
+    animation: fade-in 900ms var(--ease-out) calc(620ms + var(--i, 0) * 70ms) both;
   }
 
   .tile .icon {
@@ -396,6 +424,7 @@ import { links } from '../lib/site';
     gap: 0.45rem;
     font-size: 0.6875rem;
     color: var(--on-surface-faint);
+    animation: fade-in 900ms var(--ease-out) 900ms both;
   }
 
   .panel-note .dot {
@@ -474,7 +503,9 @@ import { links } from '../lib/site';
   @media (prefers-reduced-motion: reduce) {
     .hero-title .line > span,
     .hero-copy,
-    .hero-panel {
+    .clock,
+    .tile,
+    .panel-note {
       animation: none;
     }
 

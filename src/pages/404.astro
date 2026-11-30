@@ -5,12 +5,16 @@ import { withBase } from '../lib/paths';
 
 <Base title="Not found · Caelestia" description="That page does not exist.">
   <section class="missing">
-    <div class="aurora" aria-hidden="true"></div>
+    <div class="missing-field" aria-hidden="true">
+      <div class="missing-wallpaper"></div>
+      <div class="aurora"></div>
+      <div class="missing-scrim"></div>
+    </div>
     <div class="shell missing-inner">
       <p class="mono missing-code">404</p>
       <h1 class="display">Gone<br /><span class="soft">into the sky.</span></h1>
       <p class="lede">
-      That page is not here. Head back to the start, or take a look at the gallery.
+        That page is not here. Head back to the start, or take a look at the gallery.
       </p>
       <div class="missing-actions">
         <a class="btn btn-primary" href={withBase('/')}>
@@ -20,6 +24,10 @@ import { withBase } from '../lib/paths';
           <span class="icon" aria-hidden="true">photo_library</span> Gallery
         </a>
       </div>
+      <p class="missing-more">
+        Or go to <a class="link" href={withBase('/features')}>features</a>, or{' '}
+        <a class="link" href={withBase('/install')}>install Caelestia</a>.
+      </p>
     </div>
   </section>
 </Base>
@@ -34,9 +42,36 @@ import { withBase } from '../lib/paths';
     isolation: isolate;
   }
 
-  .missing .aurora {
-    opacity: 0.5;
+  /* The one thing every other route proves: the scheme comes from the
+     wallpaper. A dead end is still the same product. */
+  .missing-field {
+    position: absolute;
+    inset: 0;
     z-index: -1;
+    overflow: clip;
+  }
+
+  .missing-wallpaper {
+    position: absolute;
+    inset: -10% -5%;
+    background-image: var(--hero-wallpaper, none);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.34;
+    filter: saturate(112%);
+    transition: opacity 900ms var(--ease-soft);
+  }
+
+  .aurora {
+    opacity: 0.5;
+  }
+
+  .missing-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, var(--surface-lowest) 0%, transparent 34%),
+      radial-gradient(120% 80% at 50% 42%, transparent 12%, var(--surface-lowest) 74%);
   }
 
   .missing-inner {
@@ -55,5 +90,10 @@ import { withBase } from '../lib/paths';
     flex-wrap: wrap;
     gap: 0.55rem;
     margin-top: 0.5rem;
+  }
+
+  .missing-more {
+    font-size: 0.875rem;
+    color: var(--on-surface-faint);
   }
 </style>

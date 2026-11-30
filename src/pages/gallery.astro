@@ -12,10 +12,38 @@ const lockFull = await getImage({ src: lockscreenShot, width: 1920, format: 'avi
 const autumnFull = await getImage({ src: autumnShot, width: 1366, format: 'avif' });
 
 const details = [
-  { id: 'clock', title: 'Clock and date', note: 'Rubik Light, tabular figures, no chrome', w: 640, h: 427 },
-  { id: 'fetch', title: 'caelestiafetch', note: 'System info, rendered as a panel', w: 390, h: 260 },
-  { id: 'notifications', title: 'Notification center', note: 'The dino game, on an empty list', w: 390, h: 260 },
-  { id: 'media', title: 'Media card', note: 'Artwork and transport controls', w: 390, h: 260 },
+  {
+    id: 'clock',
+    title: 'Clock and date',
+    note: 'Rubik Light, tabular figures, no chrome',
+    w: 640,
+    h: 427,
+    alt: 'The Caelestia clock panel: a large, light-weight time above the date, with no window chrome around it.',
+  },
+  {
+    id: 'fetch',
+    title: 'caelestiafetch',
+    note: 'System info, rendered as a panel',
+    w: 390,
+    h: 260,
+    alt: 'The caelestiafetch panel: system information listed the way a fastfetch readout would be, styled as a glass panel.',
+  },
+  {
+    id: 'notifications',
+    title: 'Notification center',
+    note: 'The dino game, on an empty list',
+    w: 390,
+    h: 260,
+    alt: 'The Caelestia notification center with an empty list, showing a playable dinosaur game in place of the missing notifications.',
+  },
+  {
+    id: 'media',
+    title: 'Media card',
+    note: 'Artwork and transport controls',
+    w: 390,
+    h: 260,
+    alt: 'The Caelestia media card: album artwork with track title and playback controls.',
+  },
 ];
 ---
 
@@ -29,57 +57,75 @@ const details = [
   />
 
   <section class="gallery section" aria-label="Screenshots">
-    <div class="shell stack">
-      <figure class="shot">
-        <button class="shot-frame glass" type="button" data-zoom={shellFull.src}>
-          <Image
-            src={shellShot}
-            alt="The Caelestia desktop on Plasma with a vertical dock, oversized clock and a bottom visualizer over a canyon wallpaper."
-            widths={[900, 1320, 1920]}
-            sizes="(min-width: 1100px) 1140px, 92vw"
-            format="avif"
-            loading="eager"
-          />
-        </button>
-        <figcaption>
-          <span class="cap-title">Desktop</span>
-          <span class="cap-note">Dock · clock · visualizer · wallpaper-derived scheme</span>
-        </figcaption>
-      </figure>
+    <div class="shell">
+      <p class="gallery-hint faint" data-reveal>
+        Select any screenshot to open it full size.
+      </p>
 
-      <figure class="shot">
-        <button class="shot-frame glass" type="button" data-zoom={lockFull.src}>
-          <Image
-            src={lockscreenShot}
-            alt="The Caelestia lock screen with frosted cards for weather, system information, media and notifications around a large clock."
-            widths={[900, 1320, 1920]}
-            sizes="(min-width: 1100px) 1140px, 92vw"
-            format="avif"
-            loading="lazy"
-          />
-        </button>
-        <figcaption>
-          <span class="cap-title">Lock screen</span>
-          <span class="cap-note">Weather · system · media · notifications</span>
-        </figcaption>
-      </figure>
+      <div class="stack">
+        {/* Above the fold on purpose: these are the page's first impression and
+            must not wait on an intersection observer. The panel grid below
+            staggers in, because it is met while scrolling. */}
+        <figure class="shot">
+          <button class="shot-frame glass" type="button" data-zoom={shellFull.src}>
+            <Image
+              src={shellShot}
+              alt="The Caelestia desktop on Plasma with a vertical dock, oversized clock and a bottom visualizer over a canyon wallpaper."
+              widths={[900, 1320, 1920]}
+              sizes="(min-width: 1100px) 1140px, 92vw"
+              format="avif"
+              loading="eager"
+            />
+            <span class="shot-zoom" aria-hidden="true">
+              <span class="icon">zoom_in</span>
+            </span>
+          </button>
+          <figcaption>
+            <span class="cap-title">Desktop</span>
+            <span class="cap-note">Dock · clock · visualizer · wallpaper-derived scheme</span>
+          </figcaption>
+        </figure>
 
-      <figure class="shot">
-        <button class="shot-frame glass" type="button" data-zoom={autumnFull.src}>
-          <Image
-            src={autumnShot}
-            alt="Caelestia over an autumn wallpaper with a maple tree at sunset, an audio visualizer across the lower third and a media widget in the corner."
-            widths={[900, 1366]}
-            sizes="(min-width: 1100px) 1140px, 92vw"
-            format="avif"
-            loading="lazy"
-          />
-        </button>
-        <figcaption>
-          <span class="cap-title">Media session</span>
-          <span class="cap-note">Visualizer · volume overlay · now playing · clock</span>
-        </figcaption>
-      </figure>
+        <figure class="shot">
+          <button class="shot-frame glass" type="button" data-zoom={lockFull.src}>
+            <Image
+              src={lockscreenShot}
+              alt="The Caelestia lock screen with frosted cards for weather, system information, media and notifications around a large clock."
+              widths={[900, 1320, 1920]}
+              sizes="(min-width: 1100px) 1140px, 92vw"
+              format="avif"
+              loading="lazy"
+            />
+            <span class="shot-zoom" aria-hidden="true">
+              <span class="icon">zoom_in</span>
+            </span>
+          </button>
+          <figcaption>
+            <span class="cap-title">Lock screen</span>
+            <span class="cap-note">Weather · system · media · notifications</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <button class="shot-frame glass" type="button" data-zoom={autumnFull.src}>
+            <Image
+              src={autumnShot}
+              alt="Caelestia over an autumn wallpaper with a maple tree at sunset, an audio visualizer across the lower third and a media widget in the corner."
+              widths={[900, 1366]}
+              sizes="(min-width: 1100px) 1140px, 92vw"
+              format="avif"
+              loading="lazy"
+            />
+            <span class="shot-zoom" aria-hidden="true">
+              <span class="icon">zoom_in</span>
+            </span>
+          </button>
+          <figcaption>
+            <span class="cap-title">Media session</span>
+            <span class="cap-note">Visualizer · volume overlay · now playing · clock</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -93,15 +139,23 @@ const details = [
         {
           details.map((detail, index) => (
             <figure class="detail" data-reveal style={`--i:${index}`}>
-              <div class="detail-frame">
+              <button
+                class="detail-frame"
+                type="button"
+                data-zoom={withBase(`/shots/${detail.id}.avif`)}
+                aria-label={`Open ${detail.title} full size`}
+              >
                 <img
                   src={withBase(`/shots/${detail.id}.avif`)}
-                  alt=""
+                  alt={detail.alt}
                   width={detail.w}
                   height={detail.h}
                   loading="lazy"
                 />
-              </div>
+                <span class="shot-zoom" aria-hidden="true">
+                  <span class="icon">zoom_in</span>
+                </span>
+              </button>
               <figcaption>
                 <strong>{detail.title}</strong>
                 <small>{detail.note}</small>
@@ -113,18 +167,20 @@ const details = [
 
       <p class="faint small gallery-note">
         Wallpaper art belongs to its original authors. See the{' '}
-        <a class="link" href="https://github.com/caelestia-kde/wallpaper-collection" target="_blank" rel="noreferrer">wallpaper collection</a>.
+        <a class="link" href="https://github.com/caelestia-kde/wallpaper-collection" target="_blank" rel="noreferrer">
+          wallpaper collection<span class="sr-only"> (opens in a new tab)</span></a
+        >.
+      </p>
+
+      <p class="gallery-next">
+        Every state above comes from one Quickshell process and one config file.{' '}
+        <a class="link" href={withBase('/features')}>See how it works</a>, or{' '}
+        <a class="link" href={withBase('/install')}>install it</a>.
       </p>
     </div>
   </section>
 
   <dialog class="lightbox" id="lightbox" aria-label="Image preview">
-    <img
-      src={shellFull.src}
-      alt="The Caelestia desktop on Plasma, full size."
-      width="1920"
-      height="1080"
-    />
     <button class="lightbox-close" type="button" aria-label="Close">
       <span class="icon" aria-hidden="true">close</span>
     </button>
@@ -133,16 +189,47 @@ const details = [
 
 <script>
   const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
-  const img = dialog?.querySelector('img');
   let opener: HTMLElement | null = null;
 
+  // The preview image is created on first open rather than sitting in the
+  // markup with no src: nothing downloads until someone asks for it.
+  function preview(): HTMLImageElement | null {
+    if (!dialog) return null;
+    let img = dialog.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      img.alt = '';
+      dialog.prepend(img);
+    }
+    return img;
+  }
+
+  const warmed = new Set<string>();
+  function warm(url: string) {
+    if (warmed.has(url)) return;
+    warmed.add(url);
+    // Assigning src starts the download; the element itself is throwaway.
+    new Image().src = url;
+  }
+
   for (const trigger of document.querySelectorAll<HTMLElement>('[data-zoom]')) {
+    const zoom = trigger.dataset.zoom;
+    if (!zoom) continue;
+
+    // Warm the file on intent so opening it is not a cold fetch into a dialog
+    // that is already on screen.
+    trigger.addEventListener('pointerenter', () => warm(zoom));
+    trigger.addEventListener('focus', () => warm(zoom));
+
     trigger.addEventListener('click', () => {
-      const zoom = trigger.dataset.zoom;
-      if (!dialog || !img || !zoom) return;
+      const img = preview();
+      if (!dialog || !img) return;
+      const inline = trigger.querySelector('img');
       opener = trigger;
       img.src = zoom;
-      img.alt = trigger.querySelector('img')?.alt ?? 'Caelestia screenshot';
+      img.alt = inline?.alt || 'Caelestia screenshot';
+      img.width = inline?.naturalWidth || 1920;
+      img.height = inline?.naturalHeight || 1080;
       dialog.showModal();
     });
   }
@@ -166,6 +253,13 @@ const details = [
     padding-top: clamp(2rem, 3.5vw, 3rem);
   }
 
+  /* The zoom layer is only honest if it is visible: say it once, plainly,
+     above the shots. */
+  .gallery-hint {
+    font-size: 0.8125rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
   .stack {
     display: grid;
     gap: clamp(2rem, 4vw, 3rem);
@@ -178,6 +272,7 @@ const details = [
   }
 
   .shot-frame {
+    position: relative;
     display: block;
     width: 100%;
     padding: 0.55rem;
@@ -198,6 +293,44 @@ const details = [
     height: auto;
     border-radius: calc(var(--r-xl) - 0.55rem);
     display: block;
+  }
+
+  /* The affordance: a small glass chip that says what the pointer already
+     knows. Revealed on hover and focus, always on where hover is not a thing. */
+  .shot-zoom {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--surface-high) 78%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 16%, transparent);
+    color: var(--on-surface);
+    font-size: 1.05rem;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 260ms var(--ease-out),
+      transform 260ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  .shot-frame:hover .shot-zoom,
+  .shot-frame:focus-visible .shot-zoom,
+  .detail-frame:hover .shot-zoom,
+  .detail-frame:focus-visible .shot-zoom {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (hover: none) {
+    .shot-zoom {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   figcaption {
@@ -240,10 +373,24 @@ const details = [
   }
 
   .detail-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
     border-radius: var(--r-md);
     overflow: hidden;
     border: 1px solid color-mix(in oklab, var(--on-surface) 9%, transparent);
     background: color-mix(in oklab, var(--surface-container) 50%, transparent);
+    cursor: zoom-in;
+    transition: border-color 300ms var(--ease-out);
+  }
+
+  .detail-frame:hover {
+    border-color: color-mix(in oklab, var(--primary) 38%, transparent);
+  }
+
+  .detail-frame:focus-visible {
+    outline-offset: 4px;
   }
 
   .detail-frame img {
@@ -276,6 +423,16 @@ const details = [
 
   .small {
     font-size: 0.75rem;
+  }
+
+  /* The last beat on the page should be intent, not fine print. */
+  .gallery-next {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: clamp(1.5rem, 3vw, 2rem);
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+    font-size: 0.9375rem;
+    color: var(--on-surface-variant);
+    max-width: 62ch;
   }
 
   .lightbox {

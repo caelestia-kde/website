@@ -6,6 +6,13 @@ const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matc
 if (!reduceMotion) {
   const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 1 });
 
+  // The mobile nav sheet locks the page while it is open.
+  document.addEventListener('caelestia:nav-sheet', (event) => {
+    const open = (event as CustomEvent<{ open: boolean }>).detail?.open;
+    if (open) lenis.stop();
+    else lenis.start();
+  });
+
   const frame = (time: number) => {
     lenis.raf(time);
     requestAnimationFrame(frame);

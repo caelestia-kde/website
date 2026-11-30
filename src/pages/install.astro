@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Terminal from '../components/Terminal.astro';
-import { installCommand, keybinds, links } from '../lib/site';
+import { keybinds, links } from '../lib/site';
 
 const requirements = [
   { icon: 'desktop_windows', label: 'KDE Plasma 6', note: 'on a Wayland session' },
@@ -10,6 +10,15 @@ const requirements = [
   { icon: 'inventory_2', label: 'Quickshell', note: 'installed with the shell' },
   { icon: 'folder_open', label: 'Arch · Fedora · Debian', note: 'Ubuntu included' },
 ];
+
+// Grouped so the list can be scanned by what a shortcut is for, not read top to
+// bottom. The order in site.ts is the order here.
+const shortcutGroups = keybinds.reduce<{ group: string; binds: typeof keybinds }[]>((all, bind) => {
+  const last = all[all.length - 1];
+  if (last?.group === bind.group) last.binds.push(bind);
+  else all.push({ group: bind.group, binds: [bind] });
+  return all;
+}, []);
 
 const updates = [
   { title: 'Installer TUI', body: 'Run the installer again and choose Update.', code: null },
@@ -58,7 +67,7 @@ const troubleshooting = [
 
   <section class="section req" aria-labelledby="req-title">
     <div class="shell">
-      <h2 class="h2 sr-title" id="req-title" data-reveal>What you need</h2>
+      <h2 class="h2 sr-only" id="req-title">What you need</h2>
       <ul class="req-grid">
         {
           requirements.map((requirement, index) => (
@@ -70,6 +79,10 @@ const troubleshooting = [
           ))
         }
       </ul>
+      <p class="faint small req-check" data-reveal style="--i:4">
+        Not sure what you have? <code class="mono">qmake6 --version</code> prints your Qt version,
+        and <code class="mono">echo $XDG_SESSION_TYPE</code> prints <em>wayland</em> or <em>x11</em>.
+      </p>
     </div>
   </section>
 
@@ -82,9 +95,10 @@ const troubleshooting = [
           asks before it touches a config file.
         </p>
         <p class="faint small" data-reveal style="--i:3">
-          The script is{' '}
-          <a class="link" href={`${links.repo}/blob/main/install.sh`} target="_blank" rel="noreferrer">in the repository</a>{' '}
-          if you want to read it first.
+          It is a plain shell script in the{' '}
+          <a class="link" href={`${links.repo}/blob/main/install.sh`} target="_blank" rel="noreferrer"
+            >repository<span class="sr-only"> (opens in a new tab)</span></a
+          >, if you would rather read it before you run it.
         </p>
       </div>
       <div class="run-terminal" data-reveal style="--i:2">
@@ -170,20 +184,29 @@ const troubleshooting = [
       <div class="trouble-head">
         <h2 class="h2" id="shortcuts-title" data-reveal>Default shortcuts.</h2>
       </div>
-      <ul class="shortcut-grid">
+      <div class="shortcut-groups">
         {
-          keybinds.map((bind, index) => (
-            <li class="shortcut" data-reveal style={`--i:${Math.min(index, 8)}`}>
-              <span class="shortcut-keys">
-                {bind.keys.map((key) => (
-                  <kbd class="mono">{key}</kbd>
+          shortcutGroups.map((group) => (
+            <section class="shortcut-group" aria-labelledby={`keys-${group.group.toLowerCase()}`} data-reveal>
+              <h3 class="shortcut-group-title" id={`keys-${group.group.toLowerCase()}`}>
+                {group.group}
+              </h3>
+              <ul class="shortcut-grid">
+                {group.binds.map((bind) => (
+                  <li class="shortcut">
+                    <span class="shortcut-keys">
+                      {bind.keys.map((key) => (
+                        <kbd class="mono">{key}</kbd>
+                      ))}
+                    </span>
+                    <span>{bind.action}</span>
+                  </li>
                 ))}
-              </span>
-              <span>{bind.action}</span>
-            </li>
+              </ul>
+            </section>
           ))
         }
-      </ul>
+      </div>
     </div>
   </section>
 
@@ -202,7 +225,6 @@ const troubleshooting = [
           <span class="icon" aria-hidden="true">bug_report</span> Open an issue
         </a>
       </div>
-      <code class="mono faint command-echo" data-reveal style="--i:3">$ {installCommand}</code>
     </div>
   </section>
 </Base>
@@ -224,9 +246,16 @@ const troubleshooting = [
     padding-top: 0;
   }
 
-  .sr-title {
-    font-size: 0;
-    line-height: 0;
+  .req-check {
+    margin-top: 1.15rem;
+    max-width: 70ch;
+  }
+
+  .req-check code {
+    color: var(--on-surface-variant);
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    background: color-mix(in oklab, var(--on-surface) 6%, transparent);
   }
 
   .req-grid {
@@ -348,9 +377,11 @@ const troubleshooting = [
 
   .uninstall code {
     font-size: 0.75rem;
-    padding: 0.5rem 0.8rem;
+    padding: 0.45rem 0.7rem;
     border-radius: 8px;
-    background: color-mix(in oklab, var(--on-surface) 6%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 10%, transparent);
+    background: transparent;
+    color: var(--on-surface-variant);
   }
 
   .trouble {
@@ -402,11 +433,25 @@ const troubleshooting = [
     border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
   }
 
+  .shortcut-groups {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .shortcut-group-title {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--on-surface-faint);
+    margin-bottom: 0.45rem;
+  }
+
   .shortcut-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     border-top: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
@@ -469,14 +514,6 @@ const troubleshooting = [
     margin-top: 0.5rem;
   }
 
-  .command-echo {
-    display: block;
-    margin-top: 1.5rem;
-    font-size: 0.6875rem;
-    color: var(--on-surface-faint);
-    word-break: break-all;
-  }
-
   @media (min-width: 700px) {
     .req-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -486,9 +523,15 @@ const troubleshooting = [
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .shortcut-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .shortcut-groups {
+      display: block;
+      columns: 2;
       column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .shortcut-group {
+      break-inside: avoid;
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
     }
   }
 

@@ -27,20 +27,20 @@ export const navItems = [
 ];
 
 export const keybinds = [
-  { keys: ['Meta'], action: 'App launcher' },
-  { keys: ['Meta', '/'], action: 'Keybind cheatsheet' },
-  { keys: ['Meta', 'X'], action: 'Wallpaper switcher' },
-  { keys: ['Meta', 'Enter'], action: 'Terminal' },
-  { keys: ['Meta', 'Tab'], action: 'Overview' },
-  { keys: ['Meta', '1-5'], action: 'Switch workspace' },
-  { keys: ['Meta', 'B'], action: 'Notification sidebar' },
-  { keys: ['Meta', 'V'], action: 'Clipboard history' },
-  { keys: ['Meta', 'Shift', 'S'], action: 'Screenshot' },
-  { keys: ['Meta', 'Shift', 'A'], action: 'Google Lens' },
-  { keys: ['Meta', 'Shift', 'D'], action: 'Text recognition' },
-  { keys: ['Meta', 'Ctrl', 'S'], action: 'Screen recorder' },
-  { keys: ['Meta', 'Shift', 'C'], action: 'Color picker' },
-  { keys: ['Meta', 'Shift', 'V'], action: 'Emoji selector' },
+  { group: 'Launch', keys: ['Meta'], action: 'App launcher' },
+  { group: 'Launch', keys: ['Meta', 'Enter'], action: 'Terminal' },
+  { group: 'Windows', keys: ['Meta', 'Tab'], action: 'Overview' },
+  { group: 'Windows', keys: ['Meta', '1-5'], action: 'Switch workspace' },
+  { group: 'Panels', keys: ['Meta', 'B'], action: 'Notification sidebar' },
+  { group: 'Panels', keys: ['Meta', 'V'], action: 'Clipboard history' },
+  { group: 'Panels', keys: ['Meta', 'Shift', 'V'], action: 'Emoji selector' },
+  { group: 'Desktop', keys: ['Meta', 'X'], action: 'Wallpaper switcher' },
+  { group: 'Desktop', keys: ['Meta', 'Shift', 'C'], action: 'Color picker' },
+  { group: 'Capture', keys: ['Meta', 'Shift', 'S'], action: 'Screenshot' },
+  { group: 'Capture', keys: ['Meta', 'Shift', 'D'], action: 'Text recognition' },
+  { group: 'Capture', keys: ['Meta', 'Ctrl', 'S'], action: 'Screen recorder' },
+  { group: 'Capture', keys: ['Meta', 'Shift', 'A'], action: 'Google Lens' },
+  { group: 'Help', keys: ['Meta', '/'], action: 'Keybind cheatsheet' },
 ];
 
 export const features = [
@@ -56,7 +56,7 @@ export const features = [
     icon: 'palette',
     title: 'Adaptive schemes',
     body: 'Every window on the desktop takes its colors from the same wallpaper.',
-    span: 'tall',
+    span: 'wide',
   },
   {
     id: 'dashboard',
@@ -90,7 +90,7 @@ export const features = [
     id: 'tiling',
     icon: 'grid_view',
     title: 'Krohnkite',
-    body: 'Dynamic tiling rules built into the desktop, configured from the shell instead of a separate settings module.',
+    body: 'Dynamic tiling comes from Krohnkite, a KWin script bundled with the desktop and configured from the shell instead of a separate settings module.',
     span: 'normal',
   },
 ];

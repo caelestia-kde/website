@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { links } from '../lib/site';
+import { withBase } from '../lib/paths';
 
 const blocks = [
   {
@@ -13,13 +14,13 @@ const blocks = [
   {
     id: 'launcher',
     title: 'Meta, then anything',
-    body: 'The launcher: one surface for apps, files, calculations and quick actions. Results update as you type rather than opening a new window.',
+    body: 'One surface resolves apps, files, arithmetic and quick actions from the same keystrokes. Results refill in place as you type, so the window never closes and reopens in between.',
     points: ['Fuzzy application search', 'Inline calculator and unit conversion', 'Recent files and custom quick actions'],
   },
   {
     id: 'sidebar',
     title: 'One edge for everything transient',
-    body: 'The sidebar carries notifications, clipboard history, emoji and quick toggles in one panel that slides in from the edge and back out.',
+    body: 'History is the point. Notifications you missed, the last few clipboard entries and the emoji you used yesterday all sit one keystroke from the edge, grouped so the most recent is the one under the pointer.',
     points: ['Notification history with per-app grouping', 'Clipboard and emoji in the same surface', 'Quick toggles: Wi-Fi, Bluetooth, night light'],
   },
   {
@@ -31,8 +32,8 @@ const blocks = [
   {
     id: 'plugins',
     title: 'Plugins and tiling',
-    body: 'Browse the plugin store or point the shell at one you built. Krohnkite brings dynamic tiling to Plasma, configured from Nexus instead of a separate settings module.',
-    points: ['Live plugin store', 'Bar widgets and panels as plugins', 'Krohnkite tiling rules, in the shell'],
+    body: 'A plugin is a file the shell loads at runtime: a bar widget, a panel or a behaviour. The store lists what other people published, and a path in shell.json does the same job for one you wrote.',
+    points: ['Live plugin store', 'Bar widgets and panels as plugins', 'Krohnkite, a KWin tiling script, configured in the shell'],
   },
 ];
 
@@ -78,7 +79,7 @@ const shellConfig = `{
 
             <div class="feature-visual" data-reveal style="--i:2">
               {block.id === 'nexus' && (
-                <div class="mock glass">
+                <div class="mock glass" aria-hidden="true">
                   <div class="mock-nav">
                     {['Appearance', 'Panels', 'Desktop', 'Shortcuts', 'Plugins'].map((item, i) => (
                       <span class:list={['mock-nav-item', { 'is-on': i === 0 }]}>{item}</span>
@@ -110,7 +111,7 @@ const shellConfig = `{
               )}
 
               {block.id === 'launcher' && (
-                <div class="mock glass launcher">
+                <div class="mock glass launcher" aria-hidden="true">
                   <div class="mock-search">
                     <span class="icon">search</span>
                     <span class="mock-query">term</span>
@@ -137,7 +138,7 @@ const shellConfig = `{
               )}
 
               {block.id === 'sidebar' && (
-                <div class="mock glass sidebar">
+                <div class="mock glass sidebar" aria-hidden="true">
                   <p class="mock-head">Notifications</p>
                   <article class="note">
                     <span class="icon">download</span>
@@ -161,7 +162,7 @@ const shellConfig = `{
               )}
 
               {block.id === 'schemes' && (
-                <div class="mock glass scheme">
+                <div class="mock glass scheme" aria-hidden="true">
                   <p class="mock-head">derived from your wallpaper</p>
                   <div class="ramp">
                     {[10, 22, 34, 46, 58, 70, 82, 94].map((step) => (
@@ -189,7 +190,7 @@ const shellConfig = `{
               )}
 
               {block.id === 'plugins' && (
-                <div class="mock glass plugins">
+                <div class="mock glass plugins" aria-hidden="true">
                   <p class="mock-head">Plugin store</p>
                   <div class="plug">
                     <span class="icon">widgets</span>
@@ -247,11 +248,46 @@ const shellConfig = `{
       </div>
     </div>
   </section>
+
+  <section class="section closer" aria-labelledby="closer-title">
+    <div class="shell closer-inner">
+      <h2 class="display-sm" id="closer-title" data-reveal>That is the tour.</h2>
+      <p class="lede" data-reveal style="--i:1">
+        The whole shell is one Quickshell process reading one JSON file, and it installs with a
+        single command.
+      </p>
+      <div class="closer-actions" data-reveal style="--i:2">
+        <a class="btn btn-primary" href={withBase('/install')} data-magnetic>
+          <span class="icon" aria-hidden="true">download</span> Install guide
+        </a>
+        <a class="btn" href={withBase('/gallery')}>
+          <span class="icon" aria-hidden="true">photo_library</span> See it in action
+        </a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
   .features {
     border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .closer {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+  }
+
+  .closer-inner {
+    display: grid;
+    gap: 1.35rem;
+    justify-items: start;
+  }
+
+  .closer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
   }
 
   .feature {
@@ -567,7 +603,7 @@ const shellConfig = `{
   .ramp i {
     height: 44px;
     border-radius: 8px;
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, #fff 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--on-surface) 8%, transparent);
   }
 
   .scheme-rows {

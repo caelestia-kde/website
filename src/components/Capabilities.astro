@@ -1,6 +1,16 @@
 ---
 import { withBase } from '../lib/paths';
 import { features } from '../lib/site';
+
+// Seven capabilities is more than a visitor will scan in one pass, so they are
+// split into two named sets rather than one wall of equal cards.
+const groups = [
+  { title: 'Settings and surfaces', ids: ['nexus', 'dashboard', 'schemes', 'launcher'] },
+  { title: 'Panels and extensions', ids: ['sidebar', 'plugins', 'tiling'] },
+].map((group) => ({
+  ...group,
+  items: group.ids.flatMap((id) => features.filter((feature) => feature.id === id)),
+}));
 ---
 
 <section class="caps section" aria-labelledby="caps-title">
@@ -15,41 +25,37 @@ import { features } from '../lib/site';
       </p>
     </div>
 
-    <div class="bento">
-      {
-        features.map((feature, index) => (
-          <article
-            class:list={['card glass', `span-${feature.span}`]}
-            data-sheen
-            data-reveal
-            style={`--i:${index}`}
-          >
-            <div class="card-top">
-              <span class="card-icon icon" aria-hidden="true">
-                {feature.icon}
-              </span>
-            </div>
-            <h3 class="h3">{feature.title}</h3>
-            <p class="card-body">{feature.body}</p>
-
-            {feature.id === 'schemes' && (
-              <div class="tone-ramp" aria-hidden="true">
-                <p class="ramp-label mono">primary · tonal ramp</p>
-                <div class="ramp-track">
-                  {[8, 20, 32, 44, 56, 68, 80, 92].map((step) => (
-                    <i style={`background: color-mix(in oklab, var(--primary) ${step}%, var(--surface-lowest))`} />
-                  ))}
+    {
+      groups.map((group) => (
+        <div class="bento-group">
+          <h3 class="bento-title" data-reveal>
+            {group.title}
+          </h3>
+          <div class="bento">
+            {group.items.map((feature, index) => (
+              <article
+                class:list={['card glass', `span-${feature.span}`]}
+                data-sheen
+                data-reveal
+                style={`--i:${index}`}
+              >
+                <div class="card-top">
+                  <span class="card-icon icon" aria-hidden="true">
+                    {feature.icon}
+                  </span>
                 </div>
-              </div>
-            )}
+                <h4 class="card-title">{feature.title}</h4>
+                <p class="card-body">{feature.body}</p>
 
-            <span class="card-mark icon" aria-hidden="true">
-              {feature.icon}
-            </span>
-          </article>
-        ))
-      }
-    </div>
+                <span class="card-mark icon" aria-hidden="true">
+                  {feature.icon}
+                </span>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
 
     <p class="caps-more" data-reveal>
       <a class="link" href={withBase('/features')}>The full feature tour</a>
@@ -73,11 +79,26 @@ import { features } from '../lib/site';
     max-width: 20ch;
   }
 
+  .bento-group {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .bento-group + .bento-group {
+    margin-top: clamp(2.75rem, 5.5vw, 4.5rem);
+  }
+
+  .bento-title {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--on-surface-variant);
+    margin-bottom: 1rem;
+  }
+
   .bento {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.7rem;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
   }
 
   @media (min-width: 600px) and (max-width: 899px) {
@@ -85,8 +106,9 @@ import { features } from '../lib/site';
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* Seven cards on a two-column grid leave a hole; the odd one takes the row. */
-    .bento > :last-child {
+    /* An odd card count on a two-column grid leaves a hole; the last one takes
+       the row instead. */
+    .bento > :last-child:nth-child(odd) {
       grid-column: 1 / -1;
       min-height: 0;
     }
@@ -128,6 +150,13 @@ import { features } from '../lib/site';
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 18%, transparent);
   }
 
+  .card-title {
+    font-size: 1.375rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.27;
+  }
+
   .card-body {
     font-size: 0.875rem;
     line-height: 1.55;
@@ -146,40 +175,6 @@ import { features } from '../lib/site';
     transition:
       color 600ms var(--ease-soft),
       transform 900ms var(--ease-out);
-  }
-
-  .tone-ramp {
-    display: grid;
-    gap: 0.55rem;
-    margin-top: auto;
-    padding-top: 1.25rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .ramp-label {
-    font-size: 0.625rem;
-    letter-spacing: 0.06em;
-    color: var(--on-surface-faint);
-  }
-
-  .ramp-track {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 3px;
-  }
-
-  .ramp-track i {
-    height: 46px;
-    border-radius: 9px;
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, #fff 7%, transparent);
-    transition: background-color var(--tint) var(--ease-soft);
-  }
-
-  .span-tall {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
   }
 
   .card:hover .card-mark {
@@ -215,11 +210,6 @@ import { features } from '../lib/site';
 
     .span-wide {
       grid-column: span 4;
-    }
-
-    .span-tall {
-      grid-column: span 2;
-      grid-row: span 2;
     }
 
     .span-normal {

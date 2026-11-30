@@ -66,6 +66,7 @@ const displayCommand = command.split('/').join('/<wbr />');
   }
 
   .cmd-copy {
+    position: relative;
     display: grid;
     place-items: center;
     align-self: center;
@@ -79,6 +80,13 @@ const displayCommand = command.split('/').join('/<wbr />');
       background-color 300ms var(--ease-out),
       color 300ms var(--ease-out),
       transform 300ms var(--ease-out);
+  }
+
+  /* 34px of paint inside a 44px tap target. */
+  .cmd-copy::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
   }
 
   .cmd-copy:hover {

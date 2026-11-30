@@ -1,6 +1,15 @@
 ---
 import mark from '../assets/caelestia.svg';
 import { keybinds } from '../lib/site';
+
+// Keep the data flat and group it here, so the order in site.ts is the order on
+// the page and the list never drifts from the source of truth.
+const groups = keybinds.reduce<{ group: string; binds: typeof keybinds }[]>((all, bind) => {
+  const last = all[all.length - 1];
+  if (last?.group === bind.group) last.binds.push(bind);
+  else all.push({ group: bind.group, binds: [bind] });
+  return all;
+}, []);
 ---
 
 <section class="keys section" aria-labelledby="keys-title">
@@ -24,21 +33,30 @@ import { keybinds } from '../lib/site';
         </p>
       </div>
 
-      <ul class="bind-list">
+      <div class="bind-groups">
         {
-          keybinds.map((bind, index) => (
-            <li class="bind" data-reveal style={`--i:${Math.min(index, 8)}`}>
-              <span class="bind-keys">
-                {bind.keys.map((key) => (
-                  <kbd class="mono">{key}</kbd>
+          groups.map((group) => (
+            <section class="bind-group" aria-labelledby={`bind-${group.group.toLowerCase()}`} data-reveal>
+              <h3 class="bind-group-title" id={`bind-${group.group.toLowerCase()}`}>
+                {group.group}
+              </h3>
+              <ul class="bind-list">
+                {group.binds.map((bind) => (
+                  <li class="bind">
+                    <span class="bind-keys">
+                      {bind.keys.map((key) => (
+                        <kbd class="mono">{key}</kbd>
+                      ))}
+                    </span>
+                    <span class="bind-dots" aria-hidden="true" />
+                    <span class="bind-action">{bind.action}</span>
+                  </li>
                 ))}
-              </span>
-              <span class="bind-dots" aria-hidden="true" />
-              <span class="bind-action">{bind.action}</span>
-            </li>
+              </ul>
+            </section>
           ))
         }
-      </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -119,6 +137,19 @@ import { keybinds } from '../lib/site';
     color: var(--on-surface-variant);
   }
 
+  .bind-groups {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .bind-group-title {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--on-surface-faint);
+    margin-bottom: 0.45rem;
+  }
+
   .bind-list {
     display: grid;
     gap: 0;
@@ -195,13 +226,17 @@ import { keybinds } from '../lib/site';
   }
 
   @media (min-width: 760px) {
-    .bind-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Reference lists pack tighter in columns than in a grid: every group keeps
+       its heading, and no row is stretched by its tallest neighbour. */
+    .bind-groups {
+      display: block;
+      columns: 2;
       column-gap: clamp(1.5rem, 3vw, 3rem);
     }
 
-    .bind:nth-child(2) {
-      border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+    .bind-group {
+      break-inside: avoid;
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
     }
   }
 

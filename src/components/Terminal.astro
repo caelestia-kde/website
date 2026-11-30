@@ -111,6 +111,7 @@ const {
   }
 
   .term-copy {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -120,6 +121,13 @@ const {
     border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
     font-size: 0.75rem;
     transition: border-color 300ms var(--ease-out), color 300ms var(--ease-out);
+  }
+
+  /* The labelled button keeps its 34px paint and gains a 44px target. */
+  .term-copy::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
   }
 
   .term-copy:hover {
