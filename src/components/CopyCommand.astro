@@ -23,7 +23,7 @@ const displayCommand = command.split('/').join('/<wbr />');
 <style>
   .cmd {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.65rem;
     min-width: 0;
     padding: 0.6rem 0.55rem 0.6rem 0.95rem;
@@ -46,6 +46,7 @@ const displayCommand = command.split('/').join('/<wbr />');
     color: var(--primary);
     font-family: var(--font-mono);
     font-size: 0.8125rem;
+    line-height: 1.45;
     user-select: none;
   }
 
@@ -67,6 +68,7 @@ const displayCommand = command.split('/').join('/<wbr />');
   .cmd-copy {
     display: grid;
     place-items: center;
+    align-self: center;
     width: 34px;
     height: 34px;
     flex: none;

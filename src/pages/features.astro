@@ -38,7 +38,7 @@ const blocks = [
 
 const shellConfig = `{
   "appearance": {
-    "wallpaper": "~/Pictures/Wallpapers/dharmx-digital/a_foggy_forest_with_trees_and_bushes.png",
+    "wallpaper": "~/Pictures/Wallpapers/forest.png",
     "scheme": "dynamic",
     "font": { "clock": "Rubik", "label": "Google Sans Flex" }
   },
@@ -692,7 +692,8 @@ const shellConfig = `{
     font-size: 0.75rem;
     line-height: 1.7;
     color: var(--on-surface-variant);
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .mono.faint {

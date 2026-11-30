@@ -82,8 +82,8 @@ const troubleshooting = [
           asks before it touches a config file.
         </p>
         <p class="faint small" data-reveal style="--i:3">
-          The script is
-          <a class="link" href={`${links.repo}/blob/main/install.sh`} target="_blank" rel="noreferrer">in the repository</a>
+          The script is{' '}
+          <a class="link" href={`${links.repo}/blob/main/install.sh`} target="_blank" rel="noreferrer">in the repository</a>{' '}
           if you want to read it first.
         </p>
       </div>
@@ -152,14 +152,14 @@ const troubleshooting = [
       </dl>
 
       <p class="faint small" data-reveal>
-        Longer guide:
+        Longer guide:{' '}
         <a
           class="link"
           href={`${links.repo}/blob/main/docs/TROUBLESHOOTING.md`}
           target="_blank"
           rel="noreferrer">TROUBLESHOOTING.md</a
-        >
-        · Bugs go to the
+        >{' '}
+        · Bugs go to the{' '}
         <a class="link" href={links.issues} target="_blank" rel="noreferrer">issue tracker</a>, not upstream.
       </p>
     </div>
@@ -460,6 +460,9 @@ const troubleshooting = [
   .cta .aurora {
     opacity: 0.5;
     z-index: -1;
+    /* Fade before the container edges, or the glow's cut edge reads as a panel. */
+    -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, #000 45%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, #000 45%, transparent 100%);
   }
 
   .cta-actions {
