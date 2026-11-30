@@ -31,14 +31,9 @@ const updates = [
   description="Install the Caelestia shell on KDE Plasma 6: requirements, the one-line installer, updating and uninstalling."
 >
   <PageHeader
-    title="From nothing to<br />a new shell."
+    title="From nothing to a new shell."
     lede="The installer detects your distro, installs the packages and copies the shell into place. It asks before it changes anything."
-  >
-    <div class="head-meta">
-      <span class="chip"><span class="icon" aria-hidden="true">system_update</span> Settings preserved</span>
-      <span class="chip"><span class="icon" aria-hidden="true">undo</span> Clean uninstall</span>
-    </div>
-  </PageHeader>
+  />
 
   <section class="section req" aria-labelledby="req-title">
     <div class="shell">
@@ -83,7 +78,7 @@ const updates = [
         </p>
       </div>
       <div class="run-terminal" data-reveal style="--i:2">
-        <Terminal note="Shell settings live in ~/.config/caelestia/shell.json." chips={[]} />
+        <Terminal note="Shell settings live in ~/.config/caelestia/shell.json." distros={[]} />
         <ul class="distros" aria-label="Supported distributions">
           {
             distros.map((distro) => (
@@ -139,7 +134,7 @@ const updates = [
   <section class="section cta" aria-labelledby="cta-title">
     <div class="shell cta-inner">
       <div class="aurora" aria-hidden="true" />
-      <h2 class="display-sm" id="cta-title" data-reveal>Stuck during install?</h2>
+      <h2 class="h2" id="cta-title" data-reveal>Stuck during install?</h2>
       <p class="lede" data-reveal style="--i:1">
         Other people are running the same setup on Discord. Bring the log line you are stuck on.
       </p>
@@ -156,18 +151,6 @@ const updates = [
 </Base>
 
 <style>
-  .head-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 1.75rem;
-  }
-
-  .head-meta .icon {
-    font-size: 1rem;
-    color: var(--primary);
-  }
-
   .req {
     padding-top: 0;
   }
@@ -207,12 +190,12 @@ const updates = [
   }
 
   .req-item strong {
-    font-size: 0.9375rem;
+    font-size: var(--text-sm);
     font-weight: 400;
   }
 
   .req-item small {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-faint);
   }
 
@@ -262,17 +245,17 @@ const updates = [
   }
 
   .distro strong {
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     font-weight: 400;
   }
 
   .distro span {
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-faint);
   }
 
   .small {
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
   }
 
   .update {
@@ -302,13 +285,14 @@ const updates = [
   }
 
   .update-card p {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
+    line-height: 1.6;
     color: var(--on-surface-variant);
   }
 
   .update-code {
     margin-top: 0.35rem;
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--primary);
     padding: 0.35rem 0.6rem;
     border-radius: 8px;
@@ -334,13 +318,14 @@ const updates = [
   }
 
   .uninstall p {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
+    line-height: 1.6;
     max-width: 52ch;
     margin-top: 0.35rem;
   }
 
   .uninstall code {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     padding: 0.45rem 0.7rem;
     border-radius: 8px;
     border: 1px solid color-mix(in oklab, var(--on-surface) 10%, transparent);

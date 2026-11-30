@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import KeybindBoard from '../components/KeybindBoard.astro';
 import { links } from '../lib/site';
 import { withBase } from '../lib/paths';
 
@@ -56,7 +57,7 @@ const shellConfig = `{
   description="Nexus settings, the launcher, sidebar, dynamic color schemes, plugins and Krohnkite tiling in the Caelestia shell for KDE Plasma 6."
 >
   <PageHeader
-    title="A whole desktop,<br />in pieces you can move."
+    title="A whole desktop, in pieces you can move."
     lede="One Quickshell process draws the whole desktop: bar, dashboard, launcher, sidebar and settings."
   />
 
@@ -228,7 +229,7 @@ const shellConfig = `{
   <section class="config section" aria-labelledby="config-title">
     <div class="shell config-grid">
       <div class="config-copy">
-        <h2 class="h2" id="config-title" data-reveal>One JSON file,<br />no restarts.</h2>
+        <h2 class="h2" id="config-title" data-reveal>One JSON file, no restarts.</h2>
         <p class="lede" data-reveal style="--i:2">
           The shell reads <code class="mono">~/.config/caelestia/shell.json</code> and applies it
           live. Everything Nexus writes lands here, so a dotfile repo and the GUI never disagree.
@@ -249,9 +250,11 @@ const shellConfig = `{
     </div>
   </section>
 
+  <KeybindBoard />
+
   <section class="section closer" aria-labelledby="closer-title">
     <div class="shell closer-inner">
-      <h2 class="display-sm" id="closer-title" data-reveal>That is the tour.</h2>
+      <h2 class="h2" id="closer-title" data-reveal>That is the tour.</h2>
       <p class="lede" data-reveal style="--i:1">
         One command installs it, and it uninstalls cleanly if you change your mind.
       </p>
@@ -317,7 +320,8 @@ const shellConfig = `{
     margin: 0.25rem 0 0;
     padding: 0;
     list-style: none;
-    font-size: 0.875rem;
+    font-size: var(--text-body);
+    line-height: 1.6;
     color: var(--on-surface-variant);
   }
 
@@ -354,9 +358,7 @@ const shellConfig = `{
   }
 
   .mock-head {
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: var(--text-xs);
     color: var(--on-surface-faint);
   }
 
@@ -374,7 +376,7 @@ const shellConfig = `{
   }
 
   .mock-nav-item {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     padding: 0.3rem 0.65rem;
     border-radius: 999px;
     color: var(--on-surface-faint);
@@ -395,12 +397,12 @@ const shellConfig = `{
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-variant);
   }
 
   .pill {
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     padding: 0.15rem 0.55rem;
     border-radius: 999px;
     border: 1px solid color-mix(in oklab, var(--on-surface) 14%, transparent);
@@ -496,7 +498,7 @@ const shellConfig = `{
     border-radius: 999px;
     background: color-mix(in oklab, var(--surface-lowest) 55%, transparent);
     border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
-    font-size: 0.9375rem;
+    font-size: var(--text-sm);
   }
 
   .mock-search .icon {
@@ -524,7 +526,7 @@ const shellConfig = `{
     gap: 0.65rem;
     padding: 0.55rem 0.7rem;
     border-radius: 12px;
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-variant);
   }
 
@@ -535,7 +537,7 @@ const shellConfig = `{
 
   .mock-results small {
     margin-left: auto;
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-faint);
   }
 
@@ -566,12 +568,12 @@ const shellConfig = `{
 
   .note strong {
     display: block;
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
     font-weight: 400;
   }
 
   .note small {
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-faint);
   }
 
@@ -582,7 +584,7 @@ const shellConfig = `{
     padding: 0.65rem 0.8rem;
     border-radius: 12px;
     background: color-mix(in oklab, var(--primary) 10%, transparent);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-variant);
     overflow: hidden;
   }
@@ -614,7 +616,7 @@ const shellConfig = `{
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
   }
 
   .scheme-row .sw {
@@ -625,7 +627,7 @@ const shellConfig = `{
 
   .scheme-row .faint {
     margin-left: auto;
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
   }
 
   /* Plugins */
@@ -649,12 +651,12 @@ const shellConfig = `{
 
   .plug strong {
     display: block;
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
     font-weight: 400;
   }
 
   .plug small {
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-faint);
   }
 
@@ -681,7 +683,7 @@ const shellConfig = `{
   }
 
   .config-copy code {
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
     color: var(--primary);
   }
 
@@ -696,7 +698,7 @@ const shellConfig = `{
     align-items: center;
     gap: 0.7rem;
     padding: 0 0.3rem 0.7rem;
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-faint);
   }
 
@@ -723,7 +725,7 @@ const shellConfig = `{
     background: color-mix(in oklab, var(--surface) 55%, transparent);
     border: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     line-height: 1.7;
     color: var(--on-surface-variant);
     white-space: pre-wrap;

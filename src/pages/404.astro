@@ -11,8 +11,7 @@ import { withBase } from '../lib/paths';
       <div class="missing-scrim"></div>
     </div>
     <div class="shell missing-inner">
-      <p class="mono missing-code">404</p>
-      <h1 class="display">Gone<br /><span class="soft">into the sky.</span></h1>
+      <h1 class="display">Gone into the sky.</h1>
       <p class="lede">
         That page is not here. The link is old, or the address has a typo.
       </p>
@@ -20,12 +19,10 @@ import { withBase } from '../lib/paths';
         <a class="btn btn-primary" href={withBase('/')}>
           <span class="icon" aria-hidden="true">home</span> Back home
         </a>
-        <a class="btn" href={withBase('/gallery')}>
-          <span class="icon" aria-hidden="true">photo_library</span> Gallery
-        </a>
       </div>
       <p class="missing-more">
-        New here? Read the <a class="link" href={withBase('/features')}>feature tour</a> or the{' '}
+        New here? Browse the <a class="link" href={withBase('/gallery')}>gallery</a>, read the{' '}
+        <a class="link" href={withBase('/features')}>feature tour</a> or the{' '}
         <a class="link" href={withBase('/install')}>install guide</a>.
       </p>
     </div>
@@ -81,10 +78,6 @@ import { withBase } from '../lib/paths';
     padding-block: 8rem 4rem;
   }
 
-  .soft {
-    color: var(--on-surface-variant);
-  }
-
   .missing-actions {
     display: flex;
     flex-wrap: wrap;
@@ -93,7 +86,9 @@ import { withBase } from '../lib/paths';
   }
 
   .missing-more {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
+    line-height: 1.6;
     color: var(--on-surface-faint);
+    max-width: 46ch;
   }
 </style>

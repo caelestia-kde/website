@@ -24,7 +24,7 @@ const steps = [
 
   <div class="shell install-grid">
     <div class="install-copy">
-      <h2 class="display-sm install-title" id="install-title" data-reveal>
+      <h2 class="h2 install-title" id="install-title" data-reveal>
         Install it in one command.
       </h2>
 
@@ -79,7 +79,7 @@ const steps = [
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(2.5rem, 5vw, 4rem);
-    align-items: start;
+    align-items: center;
   }
 
   .install-copy {
@@ -108,21 +108,21 @@ const steps = [
   }
 
   .step-index {
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     color: var(--primary);
     padding-top: 0.35rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0;
   }
 
   .step-title {
-    font-size: 0.9375rem;
-    font-weight: 400;
+    font-size: var(--text-body);
+    font-weight: 500;
     letter-spacing: -0.01em;
   }
 
   .step-body {
-    font-size: 0.875rem;
-    line-height: 1.55;
+    font-size: var(--text-body);
+    line-height: 1.6;
     color: var(--on-surface-variant);
     max-width: 44ch;
   }

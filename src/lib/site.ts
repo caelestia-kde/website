@@ -13,7 +13,7 @@ export const links = {
   upstream: 'https://github.com/caelestia-dots/caelestia',
   shell: 'https://github.com/caelestia-dots/shell',
   cli: 'https://github.com/caelestia-dots/cli',
-  wallpapers: 'https://github.com/ladybug-me/wallpaper-collection',
+  wallpapers: 'https://github.com/dharmx/walls',
   discord: 'https://discord.gg/qTkpHrHp5H',
   license: 'https://github.com/caelestia-kde/caelestia/blob/main/LICENSE',
 };

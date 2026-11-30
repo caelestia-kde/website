@@ -52,6 +52,13 @@
   --gutter: clamp(1.25rem, 4vw, 4.5rem);
   --shell: 1320px;
 
+  /* Body type: three steps below the hero, and nothing smaller. Prose is
+     always --text-body, controls and labels take --text-sm, captions and
+     metadata take --text-xs. Headings and the mono face are exempt. */
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-decelerate: cubic-bezier(0, 0, 0, 1);
@@ -180,7 +187,7 @@
  * Palette transitions — the whole page cross-fades its scheme when a
  * wallpaper is chosen.
  * ------------------------------------------------------------------ */
-:where(body, .glass, .btn, .chip, .rule, .muted, .link,
+:where(body, .glass, .btn, .rule, .muted, .link,
   h1, h2, h3, h4, p, span, li, dd, dt, code, kbd, svg, .swatch) {
   transition:
     background-color var(--tint) var(--ease-soft),
@@ -240,17 +247,17 @@
 }
 
 .lede {
-  font-size: clamp(1.0625rem, 1.2vw, 1.125rem);
-  line-height: 1.55;
+  font-size: var(--text-body);
+  line-height: 1.6;
   font-weight: 400;
   color: var(--on-surface-variant);
   letter-spacing: 0;
-  max-width: 46ch;
+  max-width: 58ch;
 }
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--text-xs);
   letter-spacing: -0.01em;
   font-variant-ligatures: none;
 }
@@ -279,7 +286,7 @@
 
 .section {
   position: relative;
-  padding-block: clamp(5rem, 11vw, 10rem);
+  padding-block: clamp(3.25rem, 6vw, 5.5rem);
 }
 
 .rule {
@@ -356,12 +363,12 @@
   border: 1px solid var(--outline);
   background: transparent;
   color: var(--primary);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.006em;
   transition:
-    transform 300ms var(--ease-standard),
-    border-color 200ms var(--ease-standard),
+    transform 180ms var(--ease-standard),
+    border-color 160ms var(--ease-standard),
     background-color var(--tint) var(--ease-soft);
 }
 
@@ -403,29 +410,12 @@
   border-color: transparent;
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  height: 32px;
-  padding: 0 0.75rem;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--outline-variant);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.006em;
-  color: var(--on-surface-variant);
-  background: transparent;
-  white-space: nowrap;
-}
-
 /* Feedback lands on pointer-down, not release. The `scale` property is
    independent of `transform`, so it composes with the magnetic buttons and
    the parallax frames instead of overwriting them. */
 :is(
     .btn,
     .pick,
-    .chip,
     .nav-link,
     .sheet-link,
     .bind,
@@ -570,7 +560,6 @@
   .glass,
   .glass-soft,
   .btn,
-  .chip,
   .cmd,
   .terminal,
   .device,
@@ -593,7 +582,6 @@
   .glass-soft,
   .cmd,
   .btn,
-  .chip,
   .nav-inner {
     background: color-mix(in oklab, var(--surface-high) 92%, transparent) !important;
   }
@@ -613,7 +601,6 @@
   .glass,
   .glass-soft,
   .btn,
-  .chip,
   .cmd,
   .terminal,
   .nav-inner {

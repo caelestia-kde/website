@@ -79,29 +79,19 @@ if (finePointer) {
   }
 }
 
-/* Condensing nav + scroll meters -------------------------------------- */
+/* Condensing nav ------------------------------------------------------ */
 const nav = document.querySelector<HTMLElement>('[data-nav]');
-const heroMeter = document.querySelector<HTMLElement>('[data-hero-meter]');
-const hero = document.querySelector<HTMLElement>('.hero');
 
-if (nav || heroMeter) {
+if (nav) {
   const update = () => {
     const y = window.scrollY;
 
-    if (nav) {
-      nav.classList.toggle('is-condensed', y > 32);
+    nav.classList.toggle('is-condensed', y > 32);
 
-      // The accent line under the bar doubles as reading position.
-      const span = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = span > 0 ? Math.min(y / span, 1) : 0;
-      nav.style.setProperty('--nav-progress', progress.toFixed(4));
-    }
-
-    // The hero meter measures the first screen, then scrolls out of the way.
-    if (heroMeter && hero) {
-      const height = hero.offsetHeight || 1;
-      heroMeter.style.setProperty('--scroll-progress', Math.min(Math.max(y / height, 0), 1).toFixed(4));
-    }
+    // The accent line under the bar doubles as reading position.
+    const span = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = span > 0 ? Math.min(y / span, 1) : 0;
+    nav.style.setProperty('--nav-progress', progress.toFixed(4));
   };
 
   update();

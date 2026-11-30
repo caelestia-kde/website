@@ -52,8 +52,7 @@ const year = new Date().getFullYear();
         GPL-3.0-or-later · © {year} {site.name} contributors
       </p>
       <p class="faint small">
-        Community KDE port, not affiliated with upstream
-        <br />
+        Community KDE port, not affiliated with upstream{' '}
         <a class="link" href={links.upstream} target="_blank" rel="noreferrer">caelestia-dots</a>
       </p>
     </div>
@@ -84,7 +83,7 @@ const year = new Date().getFullYear();
 
   .footer-note {
     color: var(--on-surface-variant);
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
     line-height: 1.6;
   }
 
@@ -92,19 +91,19 @@ const year = new Date().getFullYear();
     display: grid;
     gap: 0.55rem;
     align-content: start;
-    font-size: 0.9375rem;
+    font-size: var(--text-sm);
   }
 
   .footer-head {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     font-weight: 500;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
     color: var(--on-surface-variant);
     margin-bottom: 0.25rem;
   }
 
   .small {
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
     line-height: 1.5;
   }
 
@@ -141,8 +140,8 @@ const year = new Date().getFullYear();
     max-width: 52ch;
   }
 
-  /* The upstream credit link sits alone on its line, so it needs its own tap
-     area rather than the tighter inline-link spacing. */
+  /* The upstream credit link sits inside a sentence, so its tap target grows
+     with padding rather than pushing the line apart. */
   .footer-base .link {
     display: inline-block;
     padding-block: 0.3rem;

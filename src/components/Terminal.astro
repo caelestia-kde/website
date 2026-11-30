@@ -5,13 +5,13 @@ interface Props {
   command?: string;
   file?: string;
   note?: string;
-  chips?: string[];
+  distros?: string[];
 }
 const {
   command = installCommand,
   file = 'install.sh',
   note = 'Shell settings live in ~/.config/caelestia/shell.json and survive updates.',
-  chips = ['Arch', 'Fedora', 'Debian · Ubuntu'],
+  distros = ['Arch', 'Fedora', 'Debian', 'Ubuntu'],
 } = Astro.props;
 ---
 
@@ -23,16 +23,8 @@ const {
 
   <pre class="term-body"><code><span class="term-prompt">$</span> {command}</code></pre>
 
-  <div class:list={['term-foot', { 'is-bare': chips.length === 0 }]}>
-    {
-      chips.length > 0 && (
-        <div class="term-tags">
-          {chips.map((chip) => (
-            <span class="chip">{chip}</span>
-          ))}
-        </div>
-      )
-    }
+  <div class="term-foot">
+    {distros.length > 0 && <p class="term-distros">{distros.join(' · ')}</p>}
     <button class="term-copy" type="button" data-copy={command}>
       <span class="icon" data-copy-icon aria-hidden="true">content_copy</span>
       <span data-copy-text>Copy</span>
@@ -76,7 +68,7 @@ const {
   }
 
   .term-file {
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-faint);
     letter-spacing: 0.04em;
   }
@@ -88,7 +80,7 @@ const {
     background: color-mix(in oklab, var(--surface) 60%, transparent);
     border: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     line-height: 1.7;
     color: var(--on-surface-variant);
     overflow-x: auto;
@@ -109,17 +101,10 @@ const {
     position: relative;
   }
 
-  /* With no distro chips the row holds one control, so it sits under the
-     command instead of drifting to the far edge. */
-  .term-foot.is-bare {
-    justify-content: flex-start;
-  }
-
-  .term-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
+  .term-distros {
     margin-right: auto;
+    font-size: var(--text-xs);
+    color: var(--on-surface-faint);
   }
 
   .term-copy {
@@ -131,7 +116,7 @@ const {
     padding-inline: 0.85rem;
     border-radius: 999px;
     border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     transition: border-color 300ms var(--ease-out), color 300ms var(--ease-out);
   }
 
@@ -155,9 +140,7 @@ const {
     position: absolute;
     right: 0;
     top: -1.4rem;
-    font-size: 0.625rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: var(--text-xs);
     color: var(--primary);
     opacity: 0;
     transition: opacity 220ms var(--ease-out);
@@ -168,7 +151,7 @@ const {
   }
 
   .term-note {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--on-surface-faint);
     padding-inline: 0.3rem;
   }
