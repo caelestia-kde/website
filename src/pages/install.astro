@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Terminal from '../components/Terminal.astro';
-import { keybinds, links } from '../lib/site';
+import { links } from '../lib/site';
 
 const requirements = [
   { icon: 'desktop_windows', label: 'KDE Plasma 6', note: 'on a Wayland session' },
@@ -11,48 +11,16 @@ const requirements = [
   { icon: 'folder_open', label: 'Arch · Fedora · Debian', note: 'Ubuntu included' },
 ];
 
-// Grouped so the list can be scanned by what a shortcut is for, not read top to
-// bottom. The order in site.ts is the order here.
-const shortcutGroups = keybinds.reduce<{ group: string; binds: typeof keybinds }[]>((all, bind) => {
-  const last = all[all.length - 1];
-  if (last?.group === bind.group) last.binds.push(bind);
-  else all.push({ group: bind.group, binds: [bind] });
-  return all;
-}, []);
-
 const updates = [
   { title: 'Installer', body: 'Run the installer again and choose Update.', code: null },
   { title: 'Nexus', body: 'Open the Updates page and install the new version.', code: null },
   { title: 'Terminal', body: 'Run this in a terminal.', code: 'bash update.sh' },
 ];
-
-const troubleshooting = [
-  {
-    problem: 'Widgets not appearing',
-    fix: 'Log out and back in, or run:',
-    code: 'caelestia shell -d',
-  },
-  {
-    problem: 'Colors not applying',
-    fix: 'Re-apply the scheme, or force a wallpaper:',
-    code: 'caelestia scheme set -n dynamic',
-  },
-  {
-    problem: 'Install failed mid-way',
-    fix: 'Re-run the setup step:',
-    code: 'bash ./scripts/setup.sh',
-  },
-  {
-    problem: 'Anything else',
-    fix: 'Turn on Debug Mode in Nexus (About, Advanced), then read the log:',
-    code: 'caelestia shell -l',
-  },
-];
 ---
 
 <Base
   title="Install · Caelestia on KDE Plasma"
-  description="Install the Caelestia shell on KDE Plasma 6: requirements, the one-line installer, updating, uninstalling and troubleshooting."
+  description="Install the Caelestia shell on KDE Plasma 6: requirements, the one-line installer, updating and uninstalling."
 >
   <PageHeader
     title="From nothing to<br />a new shell."
@@ -140,71 +108,6 @@ const troubleshooting = [
           </p>
         </div>
         <code class="mono">bash ./uninstall.sh</code>
-      </div>
-    </div>
-  </section>
-
-  <section class="section trouble" aria-labelledby="trouble-title">
-    <div class="shell">
-      <div class="trouble-head">
-        <h2 class="h2" id="trouble-title" data-reveal>When it misbehaves.</h2>
-      </div>
-
-      <dl class="trouble-list">
-        {
-          troubleshooting.map((row, index) => (
-            <div class="trouble-row" data-reveal style={`--i:${index}`}>
-              <dt>{row.problem}</dt>
-              <dd>
-                <span>{row.fix}</span>
-                <code class="mono">{row.code}</code>
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-
-      <p class="faint small" data-reveal>
-        Longer guide:{' '}
-        <a
-          class="link"
-          href={`${links.repo}/blob/main/docs/TROUBLESHOOTING.md`}
-          target="_blank"
-          rel="noreferrer">TROUBLESHOOTING.md</a
-        >{' '}
-        · Bugs go to the{' '}
-        <a class="link" href={links.issues} target="_blank" rel="noreferrer">issue tracker</a>, not upstream.
-      </p>
-    </div>
-  </section>
-
-  <section class="section shortcuts" aria-labelledby="shortcuts-title">
-    <div class="shell">
-      <div class="trouble-head">
-        <h2 class="h2" id="shortcuts-title" data-reveal>Default shortcuts.</h2>
-      </div>
-      <div class="shortcut-groups">
-        {
-          shortcutGroups.map((group) => (
-            <section class="shortcut-group" aria-labelledby={`keys-${group.group.toLowerCase()}`} data-reveal>
-              <h3 class="shortcut-group-title" id={`keys-${group.group.toLowerCase()}`}>
-                {group.group}
-              </h3>
-              <ul class="shortcut-grid">
-                {group.binds.map((bind) => (
-                  <li class="shortcut">
-                    <span class="shortcut-keys">
-                      {bind.keys.map((key) => (
-                        <kbd class="mono">{key}</kbd>
-                      ))}
-                    </span>
-                    <span>{bind.action}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))
-        }
       </div>
     </div>
   </section>
@@ -383,110 +286,6 @@ const troubleshooting = [
     color: var(--on-surface-variant);
   }
 
-  .trouble {
-    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
-  }
-
-  .trouble-head {
-    display: grid;
-    gap: 1rem;
-    justify-items: start;
-  }
-
-  .trouble-list {
-    display: grid;
-    margin: clamp(2rem, 4vw, 3rem) 0 1.5rem;
-    border-top: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
-  }
-
-  .trouble-row {
-    display: grid;
-    gap: 0.35rem;
-    padding: 1.1rem 0.25rem;
-    border-bottom: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
-  }
-
-  .trouble-row dt {
-    font-size: 0.9375rem;
-  }
-
-  .trouble-row dd {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.75rem;
-    margin: 0;
-    font-size: 0.875rem;
-    color: var(--on-surface-variant);
-  }
-
-  .trouble-row code {
-    font-size: 0.75rem;
-    color: var(--primary);
-    padding: 0.2rem 0.5rem;
-    border-radius: 6px;
-    background: color-mix(in oklab, var(--primary) 9%, transparent);
-  }
-
-  .shortcuts {
-    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
-  }
-
-  .shortcut-groups {
-    display: grid;
-    gap: clamp(1.5rem, 3vw, 2.25rem);
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  }
-
-  .shortcut-group-title {
-    font-size: 0.8125rem;
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    color: var(--on-surface-faint);
-    margin-bottom: 0.45rem;
-  }
-
-  .shortcut-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
-  }
-
-  .shortcut {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.7rem 0.25rem;
-    border-bottom: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
-    font-size: 0.8125rem;
-    color: var(--on-surface-variant);
-  }
-
-  .shortcut-keys {
-    display: inline-flex;
-    gap: 0.28rem;
-    flex: none;
-    min-width: 9rem;
-  }
-
-  kbd {
-    display: inline-grid;
-    place-items: center;
-    min-width: 26px;
-    height: 26px;
-    padding: 0 7px;
-    border-radius: var(--r-xs);
-    background: color-mix(in oklab, var(--on-surface) 8%, transparent);
-    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
-    box-shadow: inset 0 -1px 0 color-mix(in oklab, #000 45%, transparent);
-    font-size: 0.6875rem;
-    color: var(--on-surface);
-  }
-
   .cta {
     position: relative;
     overflow: clip;
@@ -521,28 +320,11 @@ const troubleshooting = [
     .update-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
-    .shortcut-groups {
-      display: block;
-      columns: 2;
-      column-gap: clamp(1.5rem, 3vw, 3rem);
-    }
-
-    .shortcut-group {
-      break-inside: avoid;
-      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-    }
   }
 
   @media (min-width: 900px) {
     .run-grid {
       grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    }
-
-    .trouble-row {
-      grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr);
-      gap: 1.5rem;
-      align-items: baseline;
     }
   }
 </style>
