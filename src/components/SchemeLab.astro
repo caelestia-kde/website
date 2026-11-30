@@ -82,7 +82,7 @@ const tokenKeys = ['primary', 'tertiary', 'glow', 'surface-low', 'on-surface-var
         {
           wallpapers.map((wallpaper) => (
             <button
-              class="pick"
+              class:list={['pick', { 'is-active': wallpaper.id === defaultWallpaper.id }]}
               type="button"
               data-wallpaper-id={wallpaper.id}
               data-wallpaper-label={wallpaper.label}
@@ -245,7 +245,7 @@ const tokenKeys = ['primary', 'tertiary', 'glow', 'surface-low', 'on-surface-var
     width: 26px;
     height: 26px;
     border-radius: 9px;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--on-surface-variant);
     background: color-mix(in oklab, var(--on-surface) 6%, transparent);
   }
@@ -322,7 +322,7 @@ const tokenKeys = ['primary', 'tertiary', 'glow', 'surface-low', 'on-surface-var
   }
 
   .preview-mood {
-    letter-spacing: 0.12em;
+    letter-spacing: 0;
     opacity: 0.6;
     text-transform: none;
     font-size: 0.625rem;

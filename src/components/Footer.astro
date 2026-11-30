@@ -141,6 +141,13 @@ const year = new Date().getFullYear();
     max-width: 52ch;
   }
 
+  /* The upstream credit link sits alone on its line, so it needs its own tap
+     area rather than the tighter inline-link spacing. */
+  .footer-base .link {
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+
   @media (max-width: 880px) {
     .footer-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));

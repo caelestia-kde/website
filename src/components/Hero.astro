@@ -276,6 +276,13 @@ import { links } from '../lib/site';
     color: var(--on-surface-faint);
   }
 
+  /* Keeps the one link in this row a 24px tap target without changing the rhythm. */
+  .hero-meta .link {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.15rem;
+  }
+
   .hero-meta li {
     display: inline-flex;
     align-items: center;
@@ -397,13 +404,6 @@ import { links } from '../lib/site';
     border-radius: 50%;
     background: var(--primary);
     box-shadow: 0 0 10px var(--primary);
-    animation: pulse 3.2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    50% {
-      opacity: 0.3;
-    }
   }
 
   /* Scroll meter -------------------------------------------------- */

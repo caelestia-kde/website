@@ -473,13 +473,6 @@ const shellConfig = `{
     width: 1px;
     height: 1.1em;
     background: var(--primary);
-    animation: blink 1.2s steps(2) infinite;
-  }
-
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
   }
 
   .mock-results {
@@ -522,10 +515,13 @@ const shellConfig = `{
     display: flex;
     gap: 0.7rem;
     align-items: flex-start;
-    padding: 0.7rem;
-    border-radius: 14px;
-    background: color-mix(in oklab, var(--surface-lowest) 45%, transparent);
-    border: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+    padding: 0.7rem 0;
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+  }
+
+  .note:first-child {
+    border-top: 0;
+    padding-top: 0.35rem;
   }
 
   .note .icon {
@@ -602,10 +598,13 @@ const shellConfig = `{
     display: flex;
     align-items: center;
     gap: 0.7rem;
-    padding: 0.7rem 0.8rem;
-    border-radius: 14px;
-    background: color-mix(in oklab, var(--surface-lowest) 40%, transparent);
-    border: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+    padding: 0.7rem 0;
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .plug:first-child {
+    border-top: 0;
+    padding-top: 0.35rem;
   }
 
   .plug .icon {

@@ -37,9 +37,6 @@ import { withBase } from '../lib/paths';
   .missing .aurora {
     opacity: 0.5;
     z-index: -1;
-    /* Fade before the container edges, or the glow's cut edge reads as a panel. */
-    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 60% 45%, #000 40%, transparent 100%);
-    mask-image: radial-gradient(ellipse 85% 85% at 60% 45%, #000 40%, transparent 100%);
   }
 
   .missing-inner {

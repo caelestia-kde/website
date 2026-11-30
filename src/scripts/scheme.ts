@@ -23,6 +23,14 @@ if (dataNode?.textContent) {
     front = (front + 1) % layers.length;
   }
 
+  function markActive(id: string) {
+    for (const button of buttons) {
+      const active = button.dataset.wallpaperId === id;
+      button.setAttribute('aria-pressed', String(active));
+      button.classList.toggle('is-active', active);
+    }
+  }
+
   function apply(id: string, remember = true) {
     const entry = payload[id];
     if (!entry) return;
@@ -34,11 +42,7 @@ if (dataNode?.textContent) {
     root.dataset.wallpaper = id;
     meta?.setAttribute('content', entry.tokens['surface-lowest']);
 
-    for (const button of buttons) {
-      const active = button.dataset.wallpaperId === id;
-      button.setAttribute('aria-pressed', String(active));
-      button.classList.toggle('is-active', active);
-    }
+    markActive(id);
 
     const activeButton = buttons.find((button) => button.dataset.wallpaperId === id);
     if (labelNode && activeButton?.dataset.wallpaperLabel) {
@@ -81,6 +85,7 @@ if (dataNode?.textContent) {
   const currentId = root.dataset.wallpaper ?? '';
   const current = payload[currentId];
   if (current) {
+    markActive(currentId);
     const first = layers[0];
     if (first) {
       first.style.backgroundImage = `url(${current.hero})`;
