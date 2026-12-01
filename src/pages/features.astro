@@ -258,9 +258,10 @@ const shellConfig = `{
       <p class="lede" data-reveal style="--i:1">
         One command installs it, and it uninstalls cleanly if you change your mind.
       </p>
-      <div class="closer-actions" data-reveal style="--i:2">
-        <a class="btn btn-primary" href={withBase('/install')} data-magnetic>
-          <span class="icon" aria-hidden="true">download</span> Install guide
+      <div class="action-row closer-actions" data-reveal style="--i:2">
+        <a class="btn btn-tonal" href={withBase('/install')} data-magnetic>
+          Install guide
+          <span class="icon btn-arrow" aria-hidden="true">arrow_forward</span>
         </a>
         <a class="btn" href={withBase('/gallery')}>
           <span class="icon" aria-hidden="true">photo_library</span> See it in action
@@ -286,9 +287,6 @@ const shellConfig = `{
   }
 
   .closer-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
     margin-top: 0.35rem;
   }
 
@@ -378,7 +376,7 @@ const shellConfig = `{
   .mock-nav-item {
     font-size: var(--text-xs);
     padding: 0.3rem 0.65rem;
-    border-radius: 999px;
+    border-radius: var(--r-full);
     color: var(--on-surface-faint);
   }
 
@@ -404,7 +402,7 @@ const shellConfig = `{
   .pill {
     font-size: var(--text-xs);
     padding: 0.15rem 0.55rem;
-    border-radius: 999px;
+    border-radius: var(--r-full);
     border: 1px solid color-mix(in oklab, var(--on-surface) 14%, transparent);
     color: var(--on-surface-variant);
   }
@@ -419,7 +417,7 @@ const shellConfig = `{
     display: block;
     width: 120px;
     height: 4px;
-    border-radius: 999px;
+    border-radius: var(--r-full);
     background: color-mix(in oklab, var(--on-surface) 12%, transparent);
     position: relative;
   }
@@ -427,14 +425,14 @@ const shellConfig = `{
   .mock-slider i {
     position: absolute;
     inset: 0 auto 0 0;
-    border-radius: 999px;
+    border-radius: var(--r-full);
     background: var(--primary);
   }
 
   .mock-toggle {
     width: 34px;
     height: 18px;
-    border-radius: 999px;
+    border-radius: var(--r-full);
     background: color-mix(in oklab, var(--on-surface) 14%, transparent);
     position: relative;
   }
@@ -495,7 +493,7 @@ const shellConfig = `{
     align-items: center;
     gap: 0.6rem;
     padding: 0.7rem 0.9rem;
-    border-radius: 999px;
+    border-radius: var(--r-full);
     background: color-mix(in oklab, var(--surface-lowest) 55%, transparent);
     border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
     font-size: var(--text-sm);

@@ -106,7 +106,7 @@
     background: color-mix(in oklab, var(--on-surface) 16%, transparent);
     background-clip: content-box;
     border: 3px solid transparent;
-    border-radius: 999px;
+    border-radius: var(--r-full);
   }
 
   ::-webkit-scrollbar-thumb:hover {
@@ -348,8 +348,8 @@
 }
 
 /* ------------------------------------------------------------------ *
- * Controls — Material 3 anatomy: filled and outlined buttons at 40dp,
- * label-large, full shape, state layer in the label's own color.
+ * Controls — Material 3 anatomy at 44dp: filled, tonal and outlined
+ * buttons on the card radius, state layer in the label's own color.
  * ------------------------------------------------------------------ */
 .btn {
   position: relative;
@@ -357,9 +357,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 40px;
-  padding: 0 1.5rem;
-  border-radius: var(--r-full);
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: var(--r-md);
   border: 1px solid var(--outline);
   background: transparent;
   color: var(--primary);
@@ -408,6 +408,54 @@
 
 .btn-primary:hover {
   border-color: transparent;
+}
+
+/* Tonal: the secondary path, a tint of the accent over the surface it sits
+   on. The label stays foreground-colored so it never competes with the one
+   filled action on the page. */
+.btn-tonal {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--primary) 21%, var(--surface-container));
+  color: var(--on-surface);
+}
+
+.btn-tonal .icon {
+  color: var(--primary);
+}
+
+.btn-tonal:hover {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--primary) 29%, var(--surface-container));
+}
+
+/* A trailing arrow carries the direction instead of a second accent. */
+.btn-arrow {
+  margin-inline-start: 0.1rem;
+  transition: transform 220ms var(--ease-out);
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Action rows stack on phones, where two side-by-side buttons crowd their
+   labels and shrink the tap target. */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+@media (max-width: 599px) {
+  .action-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-row > .btn {
+    width: 100%;
+  }
 }
 
 /* Feedback lands on pointer-down, not release. The `scale` property is
@@ -595,9 +643,14 @@
     background: var(--surface-high) !important;
   }
 
-  /* Filled controls are not materials, so they keep their fill. */
+  /* Filled controls are not materials, so they keep their fill; the tonal
+     button keeps its tint, opaque instead of composited. */
   .btn-primary {
     background: var(--primary) !important;
+  }
+
+  .btn-tonal {
+    background: color-mix(in oklab, var(--primary) 24%, var(--surface-container)) !important;
   }
 }
 

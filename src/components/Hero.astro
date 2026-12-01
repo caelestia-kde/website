@@ -29,23 +29,22 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
       <p class="lede">Caelestia, ported to Plasma.</p>
 
       <div class="hero-actions">
-        <div class="hero-command">
-          <CopyCommand />
-          <p class="hero-trust">
-            The script is public.{' '}
-            <a
-              class="link"
-              href={`${links.repo}/blob/main/install.sh`}
-              target="_blank"
-              rel="noreferrer">Read it before you run it</a
-            >.
-          </p>
-        </div>
-        <a class="btn" href={withBase('/install')} data-magnetic>
-          <span class="icon" aria-hidden="true">download</span>
+        <CopyCommand />
+        <a class="btn btn-tonal hero-cta" href={withBase('/install')} data-magnetic>
           Install guide
+          <span class="icon btn-arrow" aria-hidden="true">arrow_forward</span>
         </a>
       </div>
+
+      <p class="hero-trust">
+        The script is public.{' '}
+        <a
+          class="link"
+          href={`${links.repo}/blob/main/install.sh`}
+          target="_blank"
+          rel="noreferrer">Read it before you run it</a
+        >.
+      </p>
     </div>
 
     <div class="hero-picker">
@@ -172,23 +171,24 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
     animation: fade-in 1000ms var(--ease-out) 320ms both;
   }
 
+  /* The command and the guide are one install unit: the field leads, the
+     tonal button takes the same height, and the reassurance sits under both. */
   .hero-actions {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0.75rem;
+    align-items: stretch;
+    gap: 0.6rem;
     width: 100%;
   }
 
-  .hero-command {
-    display: grid;
-    gap: 0.6rem;
-    flex: 1 1 20rem;
+  .hero-actions :global(.cmd) {
+    flex: 1 1 18rem;
     min-width: 0;
   }
 
-  .hero-command :global(.cmd) {
-    width: 100%;
+  .hero-cta {
+    flex: 0 0 auto;
+    border-radius: var(--r-lg);
+    padding-inline: 1.25rem 1.1rem;
   }
 
   /* The install line is a pipe-to-shell, so the reassurance sits under it. */
@@ -196,7 +196,7 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
     font-size: var(--text-xs);
     line-height: 1.5;
     color: var(--on-surface-faint);
-    margin-top: -0.25rem;
+    margin-top: -0.55rem;
   }
 
   /* The palette control is the hero's stage: the page behind it is the
@@ -304,6 +304,22 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
 
   .tokens .token-value {
     color: var(--on-surface-variant);
+  }
+
+  @media (max-width: 719px) {
+    .hero-actions {
+      flex-direction: column;
+    }
+
+    /* In a column the flex basis would become a height, so the field takes
+       its own. */
+    .hero-actions :global(.cmd) {
+      flex: 0 0 auto;
+    }
+
+    .hero-cta {
+      width: 100%;
+    }
   }
 
   @media (min-width: 760px) {

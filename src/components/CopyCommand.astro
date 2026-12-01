@@ -77,7 +77,7 @@ const displayCommand = command.split('/').join('/<wbr />');
     height: 34px;
     padding-inline: 8px;
     flex: none;
-    border-radius: 999px;
+    border-radius: var(--r-sm);
     background: color-mix(in oklab, var(--on-surface) 8%, transparent);
     color: var(--on-surface);
     transition:
@@ -87,8 +87,8 @@ const displayCommand = command.split('/').join('/<wbr />');
       transform 300ms var(--ease-out);
   }
 
-  /* The confirmation happens on the button: a 34px circle becomes a short pill
-     that says "Copied" and shows a check, then goes back. */
+  /* The confirmation happens on the button: the 34px square widens to say
+     "Copied" beside a check, then goes back. */
   .cmd-copy .copy-text {
     display: none;
     font-size: var(--text-xs);
