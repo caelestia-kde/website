@@ -1,6 +1,16 @@
 type Entry = { tokens: Record<string, string>; accent: string; hero: string };
 type Payload = Record<string, Entry>;
 
+// Ids and token names come from generated data, but they travel through
+// localStorage and DOM attributes, so both are checked before they reach CSS.
+const SAFE_KEY = /^[a-z0-9-]{1,32}$/;
+
+function entryFor(payload: Payload, id: string | null | undefined): Entry | null {
+  if (!id || !SAFE_KEY.test(id) || !Object.hasOwn(payload, id)) return null;
+  const entry = payload[id];
+  return entry && typeof entry === 'object' ? entry : null;
+}
+
 const dataNode = document.getElementById('palette-data');
 if (dataNode?.textContent) {
   const payload = JSON.parse(dataNode.textContent) as Payload;
@@ -30,10 +40,11 @@ if (dataNode?.textContent) {
   }
 
   function apply(id: string, remember = true) {
-    const entry = payload[id];
+    const entry = entryFor(payload, id);
     if (!entry) return;
 
     for (const [key, value] of Object.entries(entry.tokens)) {
+      if (!SAFE_KEY.test(key) || typeof value !== 'string') continue;
       root.style.setProperty(`--${key}`, value);
     }
     root.style.setProperty('--hero-wallpaper', `url(${entry.hero})`);
@@ -71,9 +82,9 @@ if (dataNode?.textContent) {
     });
   }
 
-  /* Initial paint of the in-section preview layer and token values. */
+  /* Initial paint of the hero layer and token values. */
   const currentId = root.dataset.wallpaper ?? '';
-  const current = payload[currentId];
+  const current = entryFor(payload, currentId);
   if (current) {
     markActive(currentId);
     const first = layers[0];

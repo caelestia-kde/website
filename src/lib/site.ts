@@ -18,8 +18,10 @@ export const links = {
   license: 'https://github.com/caelestia-kde/caelestia/blob/main/LICENSE',
 };
 
+// The installer is fetched over TLS only, and the redirect chain cannot drop
+// to http: --proto pins every hop, --tlsv1.2 refuses an old floor.
 export const installCommand =
-  'curl -fsSL https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh';
+  "curl -fsSL --proto '=https' --tlsv1.2 https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh";
 
 export const navItems = [
   { href: '/features', label: 'Features' },

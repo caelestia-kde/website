@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/rubik';
-@import '@fontsource/cascadia-code/400.css';
+/* Latin only: the full sheet also ships cyrillic, greek and vietnamese subsets
+   as base64 fallbacks, which cost bytes and are the only `data:` font the CSP
+   would otherwise have to allow. */
+@import '@fontsource/cascadia-code/latin-400.css';
 @import 'material-symbols/rounded.css';
 
 @theme {
