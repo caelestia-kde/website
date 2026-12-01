@@ -2,21 +2,16 @@
 import { withBase } from '../lib/paths';
 ---
 
-<section class="motion section" aria-labelledby="motion-title">
-  <div class="shell motion-grid">
-    <div class="motion-head">
-      <h2 class="h2 motion-title" id="motion-title" data-reveal>
-        Watch it morph.
-      </h2>
-      <p class="lede" data-reveal style="--i:2">
-        Panels resize into place instead of snapping. The visualizer tracks the audio.
-      </p>
-      <p class="motion-link" data-reveal style="--i:3">
-        <a class="link" href={withBase('/gallery')}>Full-resolution screenshots</a>
+<section class="showcase section" aria-labelledby="showcase-title">
+  <div class="shell">
+    <div class="showcase-head">
+      <h2 class="h2" id="showcase-title" data-reveal>Watch it morph.</h2>
+      <p class="showcase-more" data-reveal>
+        <a class="link" href={withBase('/gallery')}>Screenshots</a>
       </p>
     </div>
 
-    <figure class="reel glass" data-demo data-reveal style="--i:2">
+    <div class="reel" data-demo data-reveal style="--i:2">
       <div class="reel-stage">
         <video
           class="reel-video"
@@ -33,11 +28,7 @@ import { withBase } from '../lib/paths';
           <span class="icon" data-demo-icon aria-hidden="true">play_arrow</span>
         </button>
       </div>
-
-      <figcaption class="reel-caption">
-        <span>Dock, visualizer, clock, dynamic scheme</span>
-      </figcaption>
-    </figure>
+    </div>
   </div>
 </section>
 
@@ -95,38 +86,30 @@ import { withBase } from '../lib/paths';
 </script>
 
 <style>
-  .motion {
-    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  .showcase-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: clamp(1.4rem, 2.4vw, 2rem);
   }
 
-  .motion-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1.75rem, 3.5vw, 3rem);
-    align-items: center;
-  }
-
-  .motion-head {
-    display: grid;
-    gap: 1.15rem;
-    justify-items: start;
-    max-width: 30rem;
-  }
-
-  .motion-title {
-    max-width: 18ch;
-  }
-
-  .motion-link {
+  .showcase-more {
     font-size: var(--text-sm);
   }
 
   .reel {
     position: relative;
-    margin: 0;
-    padding: 0.55rem;
+  }
+
+  .reel-stage {
+    position: relative;
+    display: block;
     border-radius: var(--r-xl);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 10%, transparent);
     overflow: hidden;
+    box-shadow: 0 40px 80px -50px rgb(0 0 0 / 0.9);
   }
 
   .reel-video {
@@ -134,20 +117,18 @@ import { withBase } from '../lib/paths';
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    border-radius: calc(var(--r-xl) - 0.55rem);
     background: var(--surface-lowest);
+    cursor: pointer;
   }
 
-  /* The control centers on the video, not on the figure's caption. */
-  .reel-stage {
-    position: relative;
-    display: block;
+  .reel.is-playing .reel-video {
+    cursor: default;
   }
 
   .reel-toggle {
     position: absolute;
-    right: 1rem;
-    bottom: 1rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
     display: grid;
     place-items: center;
     width: 44px;
@@ -182,20 +163,35 @@ import { withBase } from '../lib/paths';
   .reel:not(.is-playing) .reel-toggle {
     right: 50%;
     bottom: 50%;
-    width: 64px;
-    height: 64px;
+    width: 68px;
+    height: 68px;
     opacity: 1;
     transform: translate(50%, 50%);
-    background: color-mix(in oklab, var(--surface-high) 78%, transparent);
+    background: color-mix(in oklab, var(--on-surface) 94%, transparent);
+    border-color: color-mix(in oklab, var(--on-surface) 20%, transparent);
+    color: var(--surface-lowest);
     box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.9);
   }
 
   .reel:not(.is-playing) .reel-toggle .icon {
-    font-size: 1.75rem;
+    font-size: 2rem;
   }
 
-  .reel:not(.is-playing) .reel-video {
-    cursor: pointer;
+  .reel:not(.is-playing) .reel-toggle:hover {
+    background: var(--primary);
+    border-color: transparent;
+    color: var(--on-primary);
+  }
+
+  @media (max-width: 599px) {
+    .reel:not(.is-playing) .reel-toggle {
+      width: 52px;
+      height: 52px;
+    }
+
+    .reel:not(.is-playing) .reel-toggle .icon {
+      font-size: 1.5rem;
+    }
   }
 
   .reel-toggle:hover {
@@ -205,22 +201,5 @@ import { withBase } from '../lib/paths';
 
   .reel-toggle .icon {
     font-size: 1.25rem;
-  }
-
-  .reel-caption {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.85rem;
-    padding: 0.7rem 0.85rem 0.9rem;
-    font-size: var(--text-xs);
-    color: var(--on-surface-faint);
-  }
-
-  @media (min-width: 900px) {
-    .motion-grid {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      gap: clamp(2.5rem, 5vw, 4.5rem);
-    }
   }
 </style>

@@ -40,7 +40,7 @@ const details = [
   {
     id: 'media',
     title: 'Media card',
-    note: 'Artwork and transport controls',
+    note: '',
     w: 390,
     h: 260,
     alt: 'The Caelestia media card: album artwork with track title and playback controls.',
@@ -54,15 +54,11 @@ const details = [
 >
   <PageHeader
     title="Every state, at full size."
-    lede="Every state is the same surface: a rounded pane of glass, tinted by the scheme, showing only what that state needs."
+    lede="The desktop, the lock screen and the panels in between."
   />
 
   <section class="gallery section" aria-label="Screenshots">
     <div class="shell">
-      <p class="gallery-hint faint" data-reveal>
-        Select any screenshot to open it full size.
-      </p>
-
       <div class="stack">
         {/* Above the fold on purpose: these are the page's first impression and
             must not wait on an intersection observer. The panel grid below
@@ -83,7 +79,6 @@ const details = [
           </button>
           <figcaption>
             <span class="cap-title">Desktop</span>
-            <span class="cap-note">Dock · clock · visualizer · wallpaper-derived scheme</span>
           </figcaption>
         </figure>
 
@@ -103,7 +98,6 @@ const details = [
           </button>
           <figcaption>
             <span class="cap-title">Lock screen</span>
-            <span class="cap-note">Weather · system · media · notifications</span>
           </figcaption>
         </figure>
 
@@ -123,7 +117,6 @@ const details = [
           </button>
           <figcaption>
             <span class="cap-title">Media session</span>
-            <span class="cap-note">Visualizer · volume overlay · now playing · clock</span>
           </figcaption>
         </figure>
       </div>
@@ -159,7 +152,7 @@ const details = [
               </button>
               <figcaption>
                 <strong>{detail.title}</strong>
-                <small>{detail.note}</small>
+                {detail.note && <small>{detail.note}</small>}
               </figcaption>
             </figure>
           ))
@@ -167,17 +160,16 @@ const details = [
       </div>
 
       <p class="faint small gallery-note">
-        Wallpaper art belongs to its original authors. The default walls come from the{' '}
+        Wallpaper art belongs to its original authors. The default walls come from{' '}
         <a class="link" href={links.wallpapers} target="_blank" rel="noreferrer"
           >dharmx/walls<span class="sr-only"> (opens in a new tab)</span></a
-        >
-        collection.
+        >.
       </p>
 
       <p class="gallery-next">
-        Every state above comes from one Quickshell process and one config file.{' '}
-        <a class="link" href={withBase('/features')}>See how it works</a>, or{' '}
-        <a class="link" href={withBase('/install')}>install it</a>.
+        <a class="link" href={withBase('/features')}>How it works</a>
+        <span aria-hidden="true">·</span>
+        <a class="link" href={withBase('/install')}>Install</a>
       </p>
     </div>
   </section>
@@ -253,13 +245,6 @@ const details = [
 <style>
   .gallery {
     padding-top: clamp(2rem, 3.5vw, 3rem);
-  }
-
-  /* The zoom layer is only honest if it is visible: say it once, plainly,
-     above the shots. */
-  .gallery-hint {
-    font-size: var(--text-xs);
-    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
   }
 
   .stack {
@@ -429,13 +414,13 @@ const details = [
 
   /* The last beat on the page should be intent, not fine print. */
   .gallery-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
     margin-top: clamp(2rem, 4vw, 3rem);
-    padding-top: clamp(1.5rem, 3vw, 2rem);
-    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
     font-size: var(--text-body);
-    line-height: 1.6;
-    color: var(--on-surface-variant);
-    max-width: 62ch;
+    color: var(--on-surface-faint);
   }
 
   .lightbox {

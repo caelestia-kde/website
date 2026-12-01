@@ -233,10 +233,10 @@
 }
 
 .h2 {
-  font-size: clamp(1.75rem, 2.6vw, 2rem);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-weight: 400;
-  letter-spacing: -0.008em;
-  line-height: 1.1;
+  letter-spacing: -0.012em;
+  line-height: 1.06;
 }
 
 .h3 {
@@ -563,7 +563,6 @@
   .cmd,
   .terminal,
   .device,
-  .nav-inner,
   .nav-sheet,
   .frame-inner,
   .reel-toggle {
@@ -581,9 +580,14 @@
 
   .glass-soft,
   .cmd,
-  .btn,
-  .nav-inner {
+  .btn {
     background: color-mix(in oklab, var(--surface-high) 92%, transparent) !important;
+  }
+
+  /* The bar is transparent at rest and goes solid once condensed, instead of
+     blurring what passes behind it. */
+  .nav.is-condensed {
+    background: color-mix(in oklab, var(--surface-lowest) 97%, transparent) !important;
   }
 
   /* A menu sits over live content; it stays opaque in every mode. */
@@ -603,7 +607,7 @@
   .btn,
   .cmd,
   .terminal,
-  .nav-inner {
+  .nav.is-condensed {
     border-color: color-mix(in oklab, var(--on-surface) 40%, transparent) !important;
   }
 

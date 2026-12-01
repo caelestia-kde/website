@@ -6,8 +6,6 @@ if (dataNode?.textContent) {
   const payload = JSON.parse(dataNode.textContent) as Payload;
   const root = document.documentElement;
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-wallpaper-id]')];
-  const labelNode = document.querySelector<HTMLElement>('[data-wallpaper-label]');
-  const moodNode = document.querySelector<HTMLElement>('[data-wallpaper-mood]');
   const tokenNodes = [...document.querySelectorAll<HTMLElement>('[data-token]')];
   const layers = [...document.querySelectorAll<HTMLElement>('[data-wall-layer]')];
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -43,14 +41,6 @@ if (dataNode?.textContent) {
     meta?.setAttribute('content', entry.tokens['surface-lowest']);
 
     markActive(id);
-
-    const activeButton = buttons.find((button) => button.dataset.wallpaperId === id);
-    if (labelNode && activeButton?.dataset.wallpaperLabel) {
-      labelNode.textContent = activeButton.dataset.wallpaperLabel;
-    }
-    if (moodNode && activeButton?.dataset.wallpaperMood) {
-      moodNode.textContent = activeButton.dataset.wallpaperMood;
-    }
 
     for (const node of tokenNodes) {
       const key = node.dataset.token ?? '';
