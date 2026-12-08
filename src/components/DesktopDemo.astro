@@ -149,19 +149,19 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
           <div class="pane pane--dash" data-surface="dashboard" id="demo-dashboard" hidden>
             <div class="dash-tabs" role="tablist" aria-label="Dashboard tabs">
               <button class="dash-tab" type="button" role="tab" id="dt-dashboard" aria-controls="dp-dashboard" aria-selected="true" data-dtab="dashboard">
-                <span class="icon" aria-hidden="true">dashboard</span>Dashboard
+                <span class="icon" aria-hidden="true">dashboard</span><span class="dash-tab-label">Dashboard</span>
               </button>
               <button class="dash-tab" type="button" role="tab" id="dt-media" aria-controls="dp-media" aria-selected="false" tabindex="-1" data-dtab="media">
-                <span class="icon" aria-hidden="true">library_music</span>Media
+                <span class="icon" aria-hidden="true">library_music</span><span class="dash-tab-label">Media</span>
               </button>
               <button class="dash-tab" type="button" role="tab" id="dt-performance" aria-controls="dp-performance" aria-selected="false" tabindex="-1" data-dtab="performance">
-                <span class="icon" aria-hidden="true">monitoring</span>Performance
+                <span class="icon" aria-hidden="true">monitoring</span><span class="dash-tab-label">Performance</span>
               </button>
               <button class="dash-tab" type="button" role="tab" id="dt-weather" aria-controls="dp-weather" aria-selected="false" tabindex="-1" data-dtab="weather">
-                <span class="icon" aria-hidden="true">cloud</span>Weather
+                <span class="icon" aria-hidden="true">cloud</span><span class="dash-tab-label">Weather</span>
               </button>
               <button class="dash-tab" type="button" role="tab" id="dt-notes" aria-controls="dp-notes" aria-selected="false" tabindex="-1" data-dtab="notes">
-                <span class="icon" aria-hidden="true">sticky_note_2</span>Notes
+                <span class="icon" aria-hidden="true">sticky_note_2</span><span class="dash-tab-label">Notes</span>
               </button>
             </div>
 
@@ -177,11 +177,22 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
                       </div>
 
                       <div class="dcard dcard--activity">
-                        <span class="activity-glyph" aria-hidden="true">
-                          <span class="icon">person_add</span>
+                        <span class="uc-gem" aria-hidden="true">
+                          <svg viewBox="0 0 32 32" focusable="false">
+                            <path d="M25 8.6a11.4 11.4 0 1 0 0 14.8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" />
+                            <circle cx="27.5" cy="10" r="1.5" fill="currentColor" />
+                            <circle cx="29.5" cy="16" r="1.5" fill="currentColor" />
+                            <circle cx="27.5" cy="22" r="1.5" fill="currentColor" />
+                          </svg>
                         </span>
-                        <span class="chip" aria-hidden="true"><span class="icon">image</span>KDE…</span>
-                        <p class="activity-line"><span class="icon" aria-hidden="true">av_timer</span>up 2 hours, 29 minutes</p>
+                        <button class="uc-pfp" type="button" data-uc="face" aria-label="Choose a profile picture">
+                          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                            <path d="M50 9c2.6 0 5 1.3 6.4 3.5l32 52.5c1.6 2.6 1.7 5.9.1 8.6-1.6 2.7-4.5 4.4-7.6 4.4H19.1c-3.1 0-6-1.7-7.6-4.4-1.6-2.7-1.5-6 .1-8.6l32-52.5C45 10.3 47.4 9 50 9Z" />
+                          </svg>
+                          <span class="icon" aria-hidden="true">person_add</span>
+                        </button>
+                        <span class="uc-wm" aria-hidden="true"><span class="icon">web_asset</span>KDE…<i class="uc-wm-dot"></i></span>
+                        <span class="uc-up"><span class="icon" aria-hidden="true">schedule</span><span class="uc-up-text">up 4 hours, 15 minutes</span></span>
                       </div>
                     </div>
 
@@ -210,15 +221,27 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
                       </div>
 
                       <div class="dcard dcard--rings">
-                        <button class="ring" type="button" data-ring="settings" aria-label="Open the dashboard settings">
-                          <span class="ring-arc" aria-hidden="true"></span><span class="icon" aria-hidden="true">settings</span>
-                        </button>
-                        <button class="ring" type="button" data-ring="capture" aria-label="Take a screenshot">
-                          <span class="ring-arc" aria-hidden="true"></span><span class="icon" aria-hidden="true">screenshot_monitor</span>
-                        </button>
-                        <button class="ring" type="button" data-ring="record" aria-label="Record the screen">
-                          <span class="ring-arc" aria-hidden="true"></span><span class="icon" aria-hidden="true">trip_origin</span>
-                        </button>
+                        <span class="resring resring--cpu" role="img" data-ring-name="CPU use" aria-label="CPU use">
+                          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                            <circle class="ring-track" cx="50" cy="50" r="45"></circle>
+                            <circle class="ring-val" cx="50" cy="50" r="45" data-ring-arc="cpu"></circle>
+                          </svg>
+                          <span class="icon" aria-hidden="true">memory</span>
+                        </span>
+                        <span class="resring resring--mem" role="img" data-ring-name="Memory use" aria-label="Memory use">
+                          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                            <circle class="ring-track" cx="50" cy="50" r="45"></circle>
+                            <circle class="ring-val" cx="50" cy="50" r="45" data-ring-arc="memory"></circle>
+                          </svg>
+                          <span class="icon" aria-hidden="true">developer_board</span>
+                        </span>
+                        <span class="resring resring--disk" role="img" data-ring-name="Storage use" aria-label="Storage use">
+                          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                            <circle class="ring-track" cx="50" cy="50" r="45"></circle>
+                            <circle class="ring-val" cx="50" cy="50" r="45" data-ring-arc="storage"></circle>
+                          </svg>
+                          <span class="icon" aria-hidden="true">storage</span>
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -226,7 +249,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
                   <div class="dcard dcard--media">
                     <span class="cover" aria-hidden="true">
                       <span class="cover-ring"></span>
-                      <span class="cover-box"><span class="icon">image</span><span class="cover-bars"><i></i><i></i></span></span>
+                      <span class="cover-box"><span class="cover-art"><span class="icon">image</span><span class="cover-bars"><i></i><i></i></span></span></span>
                     </span>
                     <p class="media-title">No media</p>
                     <span class="media-controls" aria-hidden="true">
@@ -234,6 +257,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
                       <span class="icon">play_arrow</span>
                       <span class="icon">skip_next</span>
                     </span>
+                    <span class="media-shapes" aria-hidden="true"><span></span></span>
                   </div>
                 </div>
               </div>
@@ -670,7 +694,6 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       for (const trigger of triggers) {
         trigger.setAttribute('aria-expanded', String(trigger.dataset.open === name));
       }
-      say(name ? `${name} open.` : 'Closed.');
       if (name === 'launcher') {
         q<HTMLInputElement>('[data-search]')?.focus({ preventScroll: true });
       }
@@ -808,47 +831,58 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       if (!calGrid || !calTitle) return;
       const lead = new Date(calYear, calMonth, 1).getDay();
       const days = new Date(calYear, calMonth + 1, 0).getDate();
-      const tail = (7 - ((lead + days) % 7)) % 7;
       const prevDays = new Date(calYear, calMonth, 0).getDate();
+      const isThisMonth = calMonth === today.getMonth() && calYear === today.getFullYear();
       calTitle.textContent = `${new Date(calYear, calMonth, 1).toLocaleDateString('en', { month: 'long' })} ${calYear}`;
       const cells: string[] = [];
+      const weekend = (index: number) => index % 7 === 0 || index % 7 === 6;
       for (let i = lead - 1; i >= 0; i -= 1) cells.push(`<span class="is-out"><b>${prevDays - i}</b></span>`);
       for (let day = 1; day <= days; day += 1) {
-        const isToday = day === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear();
-        cells.push(`<span${isToday ? ' class="is-today"' : ''}><b>${day}</b></span>`);
+        const isToday = isThisMonth && day === today.getDate();
+        const cls = [weekend(lead + day - 1) ? 'is-weekend' : '', isToday ? 'is-today' : ''].filter(Boolean).join(' ');
+        cells.push(`<span${cls ? ` class="${cls}"` : ''}><b>${day}</b></span>`);
       }
-      for (let i = 1; i <= tail; i += 1) cells.push(`<span class="is-out"><b>${i}</b></span>`);
+      // The shell's MonthGrid always shows six weeks.
+      let next = 1;
+      while (cells.length < 42) cells.push(`<span class="is-out"><b>${next++}</b></span>`);
       calGrid.innerHTML = cells.join('');
     };
 
     drawCalendar();
 
+    const stepMonth = (by: number) => {
+      calMonth += by;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear -= 1;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear += 1;
+      }
+      drawCalendar();
+    };
+
+    q('[data-cal-grid]')?.closest('.dcard--cal')?.addEventListener(
+      'wheel',
+      (event) => {
+        const wheel = event as WheelEvent;
+        if (!wheel.deltaY) return;
+        wheel.preventDefault();
+        stepMonth(wheel.deltaY > 0 ? 1 : -1);
+      },
+      { passive: false },
+    );
+
     for (const step of qa<HTMLButtonElement>('[data-cal-step]')) {
       step.addEventListener('click', () => {
-        calMonth += Number(step.dataset.calStep);
-        if (calMonth < 0) {
-          calMonth = 11;
-          calYear -= 1;
-        } else if (calMonth > 11) {
-          calMonth = 0;
-          calYear += 1;
-        }
-        drawCalendar();
-        say(new Date(calYear, calMonth, 1).toLocaleDateString('en', { month: 'long', year: 'numeric' }));
+        stepMonth(Number(step.dataset.calStep));
       });
     }
 
     /* ---- Dashboard extras -------------------------------------------- */
-    for (const ring of qa<HTMLButtonElement>('[data-ring]')) {
-      ring.addEventListener('click', () => {
-        const what = ring.dataset.ring;
-        if (what === 'settings') {
-          say('Dashboard settings live in Nexus.');
-          return;
-        }
-        say(what === 'capture' ? 'Screenshot · the demo cannot capture your screen.' : 'Recording · the demo cannot capture your screen.');
-      });
-    }
+    q('[data-uc="face"]')?.addEventListener('click', () => {
+      say('Choosing a profile picture opens the shell’s face picker.');
+    });
 
     for (const btn of qa<HTMLButtonElement>('[data-capture]')) {
       btn.addEventListener('click', () => {
@@ -881,6 +915,13 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       if (slot.value) slot.value.textContent = value;
       if (slot.bar) slot.bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
       if (slot.sub) slot.sub.textContent = sub;
+      const ringArc = root.querySelector<SVGCircleElement>(`[data-ring-arc="${key}"]`);
+      if (ringArc) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        ringArc.style.strokeDashoffset = String(283 * (1 - clamped / 100));
+        const ring = ringArc.closest('.resring');
+        if (ring) ring.setAttribute('aria-label', `${ring.getAttribute('data-ring-name') ?? ''} ${value}`.trim());
+      }
     };
 
     let frameMs = 16.7;
@@ -1002,8 +1043,12 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       note.title = noteTitle?.value ?? '';
       note.body = noteBody?.value ?? '';
       saveNotes();
-      const label = notesList?.querySelector<HTMLElement>(`[data-note="${note.id}"] > span`);
-      if (label) label.textContent = note.title.trim() || 'Untitled';
+      const item = notesList?.querySelector<HTMLElement>(`[data-note="${note.id}"]`);
+      if (item) {
+        const [titleEl, previewEl] = item.querySelectorAll('span');
+        if (titleEl) titleEl.textContent = note.title.trim() || 'Untitled';
+        if (previewEl) previewEl.textContent = note.body.trim().replace(/\s+/g, ' ') || 'No additional text';
+      }
     };
 
     noteTitle?.addEventListener('input', syncNote);
@@ -1396,6 +1441,10 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     --d-muted: #b9b7c0;
     --d-faint: #86848f;
     --d-pink: #e9b9d2;
+    --d-primary-container: #414178;
+    --d-tertiary-container: #5f3c51;
+    --d-secondary-container: #454559;
+    --d-ring-track: #454559;
     position: absolute;
     inset: 0;
     font-family: var(--font-sans);
@@ -1858,6 +1907,14 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     padding-bottom: calc(16 * var(--u));
     font-size: calc(26 * var(--u));
     color: var(--d-muted);
+    min-width: 0;
+  }
+
+  .dash-tab-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .dash-tab .icon {
@@ -1882,6 +1939,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
   .dash-body {
     display: flex;
+    height: 100%;
     gap: calc(28 * var(--u));
     min-height: 0;
     padding-top: calc(16 * var(--u));
@@ -1907,7 +1965,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   }
 
   .dash-row--second {
-    grid-template-columns: 18% 1fr 15.5%;
+    grid-template-columns: 18% 1fr 19%;
   }
 
   .dcard {
@@ -1943,46 +2001,117 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
   .dcard--activity {
     position: relative;
-    display: grid;
-    align-content: center;
-    gap: calc(10 * var(--u));
     overflow: hidden;
   }
 
-  .activity-glyph {
+  /* The shell's user card: a gem with the Caelestia mark, the profile picture
+     in its shape, the window-manager bubble and the uptime clamshell. */
+  .uc-gem {
     position: absolute;
-    left: calc(150 * var(--u));
-    top: calc(14 * var(--u));
+    left: calc(34 * var(--u));
+    top: calc(30 * var(--u));
     display: grid;
     place-items: center;
-    width: calc(150 * var(--u));
-    height: calc(150 * var(--u));
-    border-radius: calc(50% 50% 48% 48% / 60% 60% 40% 40%);
-    background: color-mix(in oklab, white 8%, transparent);
+    width: calc(96 * var(--u));
+    height: calc(96 * var(--u));
+    background: var(--d-primary-container);
+    clip-path: polygon(50% 0%, 85% 12%, 100% 42%, 96% 74%, 70% 96%, 50% 100%, 24% 94%, 6% 76%, 0% 44%, 12% 14%);
+    color: var(--d-text);
   }
 
-  .activity-glyph .icon {
-    font-size: calc(64 * var(--u));
+  .uc-gem svg {
+    width: 62%;
+    height: 62%;
   }
 
-  .dcard--activity .chip {
-    justify-self: end;
+  .uc-pfp {
+    position: absolute;
+    left: calc(168 * var(--u));
+    top: calc(82 * var(--u));
+    display: grid;
+    place-items: center;
+    width: calc(148 * var(--u));
+    height: calc(156 * var(--u));
+    color: var(--d-muted);
   }
 
-  .activity-line {
+  .uc-pfp svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--d-raised);
+  }
+
+  .uc-pfp .icon {
+    position: relative;
+    margin-top: calc(24 * var(--u));
+    font-size: calc(58 * var(--u));
+  }
+
+  .uc-pfp:hover svg {
+    fill: color-mix(in oklab, white 18%, var(--d-raised));
+  }
+
+  .uc-wm {
+    position: absolute;
+    right: calc(58 * var(--u));
+    top: calc(6 * var(--u));
     display: flex;
     align-items: center;
-    gap: calc(10 * var(--u));
-    justify-self: end;
-    height: calc(52 * var(--u));
+    gap: calc(8 * var(--u));
+    height: calc(58 * var(--u));
     padding: 0 calc(20 * var(--u));
-    border-radius: calc(26 * var(--u));
-    background: color-mix(in oklab, white 10%, transparent);
+    border-radius: calc(20 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) calc(6 * var(--u));
+    background: var(--d-secondary-container);
+    font-size: calc(24 * var(--u));
+  }
+
+  .uc-wm .icon {
     font-size: calc(26 * var(--u));
   }
 
-  .activity-line .icon {
-    font-size: calc(26 * var(--u));
+  .uc-wm-dot {
+    position: absolute;
+    left: calc(-16 * var(--u));
+    bottom: calc(-22 * var(--u));
+    width: calc(15 * var(--u));
+    height: calc(15 * var(--u));
+    border-radius: 50%;
+    background: var(--d-secondary-container);
+  }
+
+  .uc-up {
+    position: absolute;
+    left: calc(268 * var(--u));
+    top: calc(104 * var(--u));
+    right: calc(24 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(14 * var(--u));
+    font-size: calc(24 * var(--u));
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .uc-up .icon {
+    flex: none;
+  }
+
+  .uc-up-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .uc-up .icon {
+    display: grid;
+    place-items: center;
+    width: calc(52 * var(--u));
+    height: calc(56 * var(--u));
+    border-radius: calc(50% 50% 46% 46% / 62% 62% 38% 38%);
+    background: var(--d-tertiary-container);
+    font-size: calc(24 * var(--u));
   }
 
   .dcard--time {
@@ -2009,12 +2138,12 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     width: calc(8 * var(--u));
     height: calc(8 * var(--u));
     border-radius: calc(4 * var(--u));
-    background: color-mix(in oklab, white 45%, transparent);
+    background: var(--d-primary);
   }
 
   .time-mer {
     font-size: calc(26 * var(--u));
-    color: var(--d-muted);
+    color: var(--d-primary);
   }
 
   .dcard--cal {
@@ -2049,6 +2178,11 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     color: var(--d-muted);
   }
 
+  .cal-week > :first-child,
+  .cal-week > :last-child {
+    color: var(--d-pink);
+  }
+
   .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -2069,13 +2203,19 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   .cal-grid :global(b) {
     display: grid;
     place-items: center;
-    width: calc(48 * var(--u));
-    height: calc(48 * var(--u));
+    width: 100%;
+    height: 100%;
+    max-width: calc(48 * var(--u));
+    max-height: calc(48 * var(--u));
     font-weight: 400;
   }
 
   .cal-grid :global(.is-out) {
     opacity: 0.32;
+  }
+
+  .cal-grid :global(.is-weekend) {
+    color: var(--d-pink);
   }
 
   .cal-grid :global(.is-today b) {
@@ -2098,32 +2238,51 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: calc(18 * var(--u));
+    gap: calc(22 * var(--u));
   }
 
-  .ring {
+  .resring {
     position: relative;
     display: grid;
     place-items: center;
-    width: calc(96 * var(--u));
-    height: calc(96 * var(--u));
-    border-radius: calc(48 * var(--u));
-    background: color-mix(in oklab, white 6%, transparent);
+    width: calc(150 * var(--u));
+    height: calc(150 * var(--u));
+    color: var(--d-primary);
   }
 
-  .ring-arc {
+  .resring--mem {
+    color: var(--d-pink);
+  }
+
+  .resring--disk {
+    color: var(--d-text);
+  }
+
+  .resring svg {
     position: absolute;
     inset: 0;
-    border-radius: inherit;
-    border: calc(6 * var(--u)) solid transparent;
-    border-top-color: var(--d-primary);
-    border-right-color: color-mix(in oklab, var(--d-primary) 55%, transparent);
-    rotate: -35deg;
+    width: 100%;
+    height: 100%;
+    rotate: -90deg;
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
   }
 
-  .ring .icon {
-    font-size: calc(34 * var(--u));
-    color: var(--d-text);
+  .ring-track {
+    stroke: var(--d-ring-track);
+  }
+
+  .ring-val {
+    stroke: currentColor;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transition: stroke-dashoffset var(--fx-time) linear;
+  }
+
+  .resring .icon {
+    font-size: calc(52 * var(--u));
+    color: currentColor;
   }
 
   .dcard--media {
@@ -2134,7 +2293,8 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
     display: grid;
     justify-items: center;
-    align-content: space-between;
+    align-content: start;
+    gap: calc(22 * var(--u));
     padding: calc(26 * var(--u)) calc(22 * var(--u));
   }
 
@@ -2142,67 +2302,149 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     position: relative;
     display: grid;
     place-items: center;
-    width: calc(200 * var(--u));
-    height: calc(200 * var(--u));
+    width: calc(236 * var(--u));
+    height: calc(236 * var(--u));
   }
 
+  /* The wavy progress arc around the cover: an open ring with capped ends. */
   .cover-ring {
     position: absolute;
-    inset: calc(-8 * var(--u));
-    border-radius: calc(50%);
-    border: calc(4 * var(--u)) solid color-mix(in oklab, white 16%, transparent);
-    border-left-color: transparent;
+    inset: calc(-10 * var(--u));
+    border-radius: 50%;
+    border: calc(5 * var(--u)) solid color-mix(in oklab, var(--d-primary) 45%, transparent);
     border-bottom-color: transparent;
-    rotate: 40deg;
+    rotate: 0deg;
+  }
+
+  .cover-ring::before,
+  .cover-ring::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: calc(9 * var(--u));
+    height: calc(9 * var(--u));
+    border-radius: 50%;
+    background: var(--d-primary);
+    translate: -50% 50%;
+  }
+
+  .cover-ring::before {
+    left: 4%;
+  }
+
+  .cover-ring::after {
+    left: 96%;
   }
 
   .cover-box {
     display: grid;
+    place-items: center;
+    width: calc(176 * var(--u));
+    height: calc(176 * var(--u));
+    background: var(--d-raised);
+    clip-path: polygon(
+      99.5% 50%, 96.5% 56.1%, 92.8% 61.5%, 93.3% 68%, 92.9% 74.8%, 87.2% 78.6%, 81.4% 81.4%, 78.6% 87.2%,
+      74.8% 92.9%, 68% 93.3%, 61.5% 92.8%, 56.1% 96.5%, 50% 99.5%, 43.9% 96.5%, 38.5% 92.8%, 32% 93.3%,
+      25.3% 92.9%, 21.4% 87.2%, 18.6% 81.4%, 12.8% 78.6%, 7.1% 74.8%, 6.7% 68%, 7.2% 61.5%, 3.5% 56.1%,
+      0.5% 50%, 3.5% 43.9%, 7.2% 38.5%, 6.7% 32%, 7.1% 25.3%, 12.8% 21.4%, 18.6% 18.6%, 21.4% 12.8%,
+      25.2% 7.1%, 32% 6.7%, 38.5% 7.2%, 43.9% 3.5%, 50% 0.5%, 56.1% 3.5%, 61.5% 7.2%, 68% 6.7%, 74.8% 7.1%,
+      78.6% 12.8%, 81.4% 18.6%, 87.2% 21.4%, 92.9% 25.2%, 93.3% 32%, 92.8% 38.5%, 96.5% 43.9%
+    );
+  }
+
+  .cover-art {
+    display: grid;
     grid-template-columns: auto auto;
     align-items: center;
-    gap: calc(10 * var(--u));
-    padding: calc(22 * var(--u)) calc(24 * var(--u));
-    border-radius: calc(26 * var(--u));
-    background: color-mix(in oklab, white 10%, transparent);
+    gap: calc(12 * var(--u));
   }
 
   .cover-box .icon {
-    font-size: calc(46 * var(--u));
+    font-size: calc(62 * var(--u));
     color: var(--d-muted);
   }
 
   .cover-bars {
     display: flex;
-    gap: calc(4 * var(--u));
+    gap: calc(6 * var(--u));
   }
 
   .cover-bars i {
-    width: calc(5 * var(--u));
-    height: calc(42 * var(--u));
-    border-radius: calc(3 * var(--u));
+    width: calc(7 * var(--u));
+    height: calc(56 * var(--u));
+    border-radius: calc(4 * var(--u));
     background: var(--d-muted);
   }
 
   .media-title {
     font-size: calc(30 * var(--u));
-    color: var(--d-text);
+    color: var(--d-primary);
   }
 
   .media-controls {
     display: flex;
     align-items: center;
-    gap: calc(16 * var(--u));
+    gap: calc(12 * var(--u));
+    width: 100%;
+    justify-content: center;
   }
 
   .media-controls .icon {
     display: grid;
     place-items: center;
-    width: calc(62 * var(--u));
-    height: calc(62 * var(--u));
-    border-radius: calc(31 * var(--u));
+    width: calc(72 * var(--u));
+    height: calc(72 * var(--u));
+    border-radius: calc(36 * var(--u));
     background: color-mix(in oklab, white 8%, transparent);
-    font-size: calc(28 * var(--u));
+    font-size: calc(30 * var(--u));
     color: var(--d-muted);
+  }
+
+  .media-controls .icon:nth-child(2) {
+    width: calc(136 * var(--u));
+  }
+
+  /* With nothing playing the shell fills the gap with its media shapes. */
+  .media-shapes {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: calc(120 * var(--u));
+  }
+
+  .media-shapes span {
+    width: calc(168 * var(--u));
+    height: calc(168 * var(--u));
+    background: color-mix(in oklab, var(--d-primary) 55%, transparent);
+    clip-path: polygon(
+      99.5% 50%, 96.5% 56.1%, 92.8% 61.5%, 93.3% 68%, 92.9% 74.8%, 87.2% 78.6%, 81.4% 81.4%, 78.6% 87.2%,
+      74.8% 92.9%, 68% 93.3%, 61.5% 92.8%, 56.1% 96.5%, 50% 99.5%, 43.9% 96.5%, 38.5% 92.8%, 32% 93.3%,
+      25.3% 92.9%, 21.4% 87.2%, 18.6% 81.4%, 12.8% 78.6%, 7.1% 74.8%, 6.7% 68%, 7.2% 61.5%, 3.5% 56.1%,
+      0.5% 50%, 3.5% 43.9%, 7.2% 38.5%, 6.7% 32%, 7.1% 25.3%, 12.8% 21.4%, 18.6% 18.6%, 21.4% 12.8%,
+      25.2% 7.1%, 32% 6.7%, 38.5% 7.2%, 43.9% 3.5%, 50% 0.5%, 56.1% 3.5%, 61.5% 7.2%, 68% 6.7%, 74.8% 7.1%,
+      78.6% 12.8%, 81.4% 18.6%, 87.2% 21.4%, 92.9% 25.2%, 93.3% 32%, 92.8% 38.5%, 96.5% 43.9%
+    );
+    animation: mediaBreath 9s ease-in-out infinite;
+  }
+
+  @keyframes mediaBreath {
+    0%,
+    100% {
+      rotate: 0deg;
+      scale: 1;
+    }
+    50% {
+      rotate: 180deg;
+      scale: 1.06;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media-shapes span {
+      animation: none;
+    }
   }
 
   /* ---- Utilities ---------------------------------------------------- */
@@ -2787,7 +3029,6 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   .stage button.dash-tab,
   .stage button.side-tab,
   .stage button.cal-step,
-  .stage button.ring,
   .stage button.ws-active,
   .stage button.ws-dot,
   .stage button.dock-item,
@@ -2816,15 +3057,6 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
   .cal-step:hover {
     color: var(--d-text);
-  }
-
-  .ring {
-    background: color-mix(in oklab, white 6%, transparent);
-    color: var(--d-text);
-  }
-
-  .ring:hover {
-    background: color-mix(in oklab, white 12%, transparent);
   }
 
   .ws-active,
@@ -3187,6 +3419,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   .weather-forecast {
     grid-area: forecast;
     display: grid;
+    grid-template-rows: auto 1fr;
     align-content: start;
     gap: calc(12 * var(--u));
     padding: calc(20 * var(--u)) calc(22 * var(--u));
@@ -3202,10 +3435,11 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   .weather-days {
     display: grid;
     grid-auto-flow: column;
+    align-content: center;
     gap: calc(16 * var(--u));
   }
 
-  .weather-day {
+  .weather-days :global(.weather-day) {
     display: grid;
     justify-items: center;
     gap: calc(6 * var(--u));
@@ -3213,12 +3447,12 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     color: var(--d-muted);
   }
 
-  .weather-day b {
+  .weather-days :global(.weather-day b) {
     color: var(--d-text);
     font-weight: 500;
   }
 
-  .weather-day .icon {
+  .weather-days :global(.weather-day .icon) {
     font-size: calc(26 * var(--u));
   }
 
@@ -3268,7 +3502,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     padding: 0;
   }
 
-  .notes li button {
+  .notes :global(li button) {
     display: grid;
     gap: calc(2 * var(--u));
     width: 100%;
@@ -3279,24 +3513,30 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     color: var(--d-muted);
   }
 
-  .notes li button > :first-child {
+  .notes :global(li button > :first-child) {
     font-size: calc(24 * var(--u));
     color: var(--d-text);
   }
 
-  .notes li button > :last-child {
+  .notes :global(li button > :last-child) {
     font-size: calc(20 * var(--u));
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .notes li button[aria-current='true'] {
+  .notes :global(li button[aria-current='true']) {
     background: color-mix(in oklab, var(--d-primary) 22%, transparent);
   }
 
+  .notes:empty {
+    display: none;
+  }
+
   .notes-empty {
-    align-self: start;
+    align-self: center;
+    justify-self: center;
+    text-align: center;
     font-size: calc(24 * var(--u));
     color: var(--d-muted);
   }
@@ -3389,7 +3629,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     overflow: auto;
   }
 
-  .ai-msg {
+  .ai-log :global(.ai-msg) {
     padding: calc(14 * var(--u)) calc(18 * var(--u));
     border-radius: calc(18 * var(--u));
     font-size: calc(26 * var(--u));
@@ -3397,7 +3637,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     color: var(--d-text);
   }
 
-  .ai-msg--me {
+  .ai-log :global(.ai-msg--me) {
     background: color-mix(in oklab, var(--d-primary) 26%, transparent);
     justify-self: end;
   }
@@ -3452,7 +3692,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     padding: 0;
   }
 
-  .timer-list li {
+  .timer-list :global(li) {
     display: flex;
     align-items: center;
     gap: calc(10 * var(--u));
@@ -3461,7 +3701,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     font-variant-numeric: tabular-nums;
   }
 
-  .timer-cancel {
+  .timer-list :global(.timer-cancel) {
     display: grid;
     place-items: center;
     width: calc(30 * var(--u));
@@ -3471,7 +3711,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     color: var(--d-muted);
   }
 
-  .timer-cancel .icon {
+  .timer-list :global(.timer-cancel .icon) {
     font-size: calc(18 * var(--u));
   }
 
@@ -3801,36 +4041,119 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       font-size: calc(44 * var(--u));
     }
 
+    /* Portrait leaves no room for a side-by-side forecast, so the weather page
+       stacks and the week shares the width evenly. */
+    .weather-page {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'hero'
+        'rows'
+        'forecast';
+      gap: calc(10 * var(--u));
+      padding: calc(10 * var(--u)) 0;
+      overflow: auto;
+    }
+
+    .weather-hero-icon {
+      font-size: calc(46 * var(--u));
+    }
+
+    .weather-hero {
+      padding: calc(14 * var(--u)) calc(16 * var(--u));
+      gap: calc(14 * var(--u));
+    }
+
+    .weather-forecast {
+      grid-template-rows: auto auto;
+      gap: calc(6 * var(--u));
+      padding: calc(10 * var(--u)) calc(12 * var(--u));
+    }
+
+    .weather-forecast-title {
+      font-size: calc(18 * var(--u));
+    }
+
+    .weather-rows {
+      gap: calc(4 * var(--u));
+      padding: calc(10 * var(--u)) calc(14 * var(--u));
+    }
+
+    .weather-rows .weather-note {
+      font-size: calc(15 * var(--u));
+    }
+
+    .weather-days {
+      grid-auto-columns: minmax(0, 1fr);
+      gap: calc(6 * var(--u));
+    }
+
+    .weather-days :global(.weather-day) {
+      font-size: calc(15 * var(--u));
+    }
+
+    .weather-days :global(.weather-day .icon) {
+      font-size: calc(19 * var(--u));
+    }
+
     .weather-temp {
       font-size: calc(30 * var(--u));
     }
 
     .weather-sky,
-    .activity-line,
+    .uc-up,
     .media-title {
       font-size: calc(18 * var(--u));
     }
 
-    .activity-glyph {
-      left: calc(60 * var(--u));
-      top: 0;
-      width: calc(90 * var(--u));
-      height: calc(90 * var(--u));
+    .uc-gem {
+      left: calc(22 * var(--u));
+      top: calc(20 * var(--u));
+      width: calc(62 * var(--u));
+      height: calc(62 * var(--u));
     }
 
-    .activity-glyph .icon {
-      font-size: calc(40 * var(--u));
+    .uc-pfp {
+      left: calc(96 * var(--u));
+      top: calc(34 * var(--u));
+      width: calc(118 * var(--u));
+      height: calc(112 * var(--u));
     }
 
-    .activity-line {
-      height: calc(34 * var(--u));
+    .uc-pfp .icon {
+      margin-top: calc(16 * var(--u));
+      font-size: calc(46 * var(--u));
+    }
+
+    .uc-wm {
+      right: calc(18 * var(--u));
+      top: calc(4 * var(--u));
+      height: calc(38 * var(--u));
       padding: 0 calc(12 * var(--u));
-      border-radius: calc(17 * var(--u));
+      font-size: calc(16 * var(--u));
     }
 
-    .activity-line .icon,
-    .chip .icon {
+    .uc-wm .icon {
       font-size: calc(16 * var(--u));
+    }
+
+    .uc-wm-dot {
+      left: calc(-10 * var(--u));
+      bottom: calc(-14 * var(--u));
+      width: calc(10 * var(--u));
+      height: calc(10 * var(--u));
+    }
+
+    .uc-up {
+      left: calc(150 * var(--u));
+      top: calc(62 * var(--u));
+      gap: calc(8 * var(--u));
+    }
+
+    .uc-up .icon {
+      width: calc(32 * var(--u));
+      height: calc(34 * var(--u));
+      font-size: calc(15 * var(--u));
     }
 
     .chip {
@@ -3875,17 +4198,17 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       gap: calc(10 * var(--u));
     }
 
-    .ring {
+    .resring {
       width: calc(62 * var(--u));
       height: calc(62 * var(--u));
     }
 
-    .ring .icon {
+    .resring .icon {
       font-size: calc(22 * var(--u));
     }
 
-    .ring-arc {
-      border-width: calc(4 * var(--u));
+    .resring svg {
+      stroke-width: 7;
     }
 
     /* Utilities */
