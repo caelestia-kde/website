@@ -28,29 +28,25 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
     <div class="hero-copy">
       <p class="lede">Caelestia, ported to Plasma.</p>
 
-      <p class="hero-release">
-        <a class="link" href={withBase('/changelog')}>
-          {release.version}, {release.label}
-        </a>
-      </p>
-
-      <div class="hero-actions">
+      <div class="hero-install">
         <CopyCommand />
-        <a class="btn btn-tonal hero-cta" href={withBase('/install')} data-magnetic>
-          Install guide
-          <span class="icon btn-arrow" aria-hidden="true">arrow_forward</span>
-        </a>
-      </div>
 
-      <p class="hero-trust">
-        The script is public.{' '}
-        <a
-          class="link"
-          href={`${links.repo}/blob/main/install.sh`}
-          target="_blank"
-          rel="noreferrer">Read it before you run it</a
-        >.
-      </p>
+        <div class="hero-install-foot">
+          <a class="btn btn-tonal hero-cta" href={withBase('/install')} data-magnetic>
+            Install guide
+            <span class="icon btn-arrow" aria-hidden="true">arrow_forward</span>
+          </a>
+          <p class="hero-meta">
+            <span class="hero-version">{release.version}</span>
+            <span class="hero-dot" aria-hidden="true">·</span>
+            <span>{release.label}</span>
+            <span class="hero-dot" aria-hidden="true">·</span>
+            <a class="link" href={`${links.repo}/blob/main/install.sh`} target="_blank" rel="noreferrer"
+              >Read the script<span class="sr-only"> (opens in a new tab)</span></a
+            >
+          </p>
+        </div>
+      </div>
     </div>
 
     <div class="hero-picker">
@@ -183,49 +179,58 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
     display: grid;
     gap: 1.15rem;
     justify-items: start;
-    max-width: 46rem;
     animation: fade-in 1000ms var(--ease-out) 320ms both;
   }
 
-  /* The command and the guide are one install unit: the field leads, the
-     tonal button takes the same height, and the reassurance sits under both. */
-  .hero-actions {
-    display: flex;
-    align-items: stretch;
-    gap: 0.6rem;
+  .hero-copy .lede {
+    max-width: 46ch;
+  }
+
+  /* The installer gets its own wider column so the command fits on one line
+     instead of wrapping into a three-line block with a dangling pipe. */
+  .hero-install {
+    display: grid;
+    gap: 0.7rem;
+    width: 100%;
+    max-width: 66rem;
+  }
+
+  .hero-install :global(.cmd) {
     width: 100%;
   }
 
-  .hero-actions :global(.cmd) {
-    flex: 1 1 18rem;
-    min-width: 0;
+  .hero-install-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem 1.15rem;
+    flex-wrap: wrap;
   }
 
   .hero-cta {
     flex: 0 0 auto;
     border-radius: var(--r-lg);
-    padding-inline: 1.25rem 1.1rem;
+    padding-inline: 1.2rem 1.05rem;
   }
 
-  /* The install line is a pipe-to-shell, so the reassurance sits under it. */
-  .hero-trust {
-    font-size: var(--text-xs);
-    line-height: 1.5;
+  /* One line of plain facts next to the action: version, date, and where the
+     script can be read. Tabular figures keep the date from shifting. */
+  .hero-meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.5rem;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
     color: var(--on-surface-faint);
-    margin-top: -0.55rem;
   }
 
-  /* The dateline is a fact the page can be held to: the release that is
-     actually running upstream, linking to what changed in it. */
-  .hero-release {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--on-surface-faint);
-    margin-top: -0.35rem;
-  }
-
-  .hero-release .link {
+  .hero-version {
     color: var(--on-surface-variant);
+    font-weight: 500;
+  }
+
+  .hero-dot {
+    color: color-mix(in oklab, var(--on-surface) 32%, transparent);
   }
 
   /* The palette control is the hero's stage: the page behind it is the
@@ -336,14 +341,10 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
   }
 
   @media (max-width: 719px) {
-    .hero-actions {
+    /* Stacked, the action takes the full width and the facts sit under it. */
+    .hero-install-foot {
+      align-items: flex-start;
       flex-direction: column;
-    }
-
-    /* In a column the flex basis would become a height, so the field takes
-       its own. */
-    .hero-actions :global(.cmd) {
-      flex: 0 0 auto;
     }
 
     .hero-cta {

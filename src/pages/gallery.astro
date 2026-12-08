@@ -1,63 +1,59 @@
 ---
-import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { withBase } from '../lib/paths';
 import { links } from '../lib/site';
-import launcherShot from '../assets/shots/shot-launcher.png';
-import dashboardShot from '../assets/shots/shot-dashboard.png';
-import utilitiesShot from '../assets/shots/shot-utilities.png';
-import sidebarShot from '../assets/shots/shot-sidebar.png';
-import nexusShot from '../assets/shots/shot-nexus.png';
-import desktopShot from '../assets/shots/shot-desktop.png';
 
-const launcherFull = await getImage({ src: launcherShot, width: 1920, format: 'avif' });
-const dashboardFull = await getImage({ src: dashboardShot, width: 1920, format: 'avif' });
-const utilitiesFull = await getImage({ src: utilitiesShot, width: 1920, format: 'avif' });
-const sidebarFull = await getImage({ src: sidebarShot, width: 1920, format: 'avif' });
-const nexusFull = await getImage({ src: nexusShot, width: 1920, format: 'avif' });
-const desktopFull = await getImage({ src: desktopShot, width: 1920, format: 'avif' });
-
+/* The frames are pre-optimised AVIF in `public/shots`, generated once instead of
+   transformed at request time: a 1600px frame is 34-50KB and arrives in one
+   request, where the build-time pipeline was 450KB+ and, in dev, re-encoded on
+   every visit. */
 const shots = [
   {
     key: 'desktop',
-    full: desktopFull,
-    src: desktopShot,
+    full: '/shots/desktop-1600.avif',
+    src: '/shots/desktop-1600.avif',
+    small: '/shots/desktop-900.avif',
     title: 'Desktop',
     alt: 'The Caelestia desktop on Plasma over a sunset wallpaper: an oversized clock with a hairline divider above the date, and a bar along the bottom with the launcher, workspace dots, a greeter, the dock, and the status cluster.',
   },
   {
     key: 'launcher',
-    full: launcherFull,
-    src: launcherShot,
+    full: '/shots/launcher-1600.avif',
+    src: '/shots/launcher-1600.avif',
+    small: '/shots/launcher-900.avif',
     title: 'Launcher',
     alt: 'The Caelestia launcher: a dark panel over a sunset wallpaper, a greeting above a category list on the left and pinned apps on the right, with a search field along the bottom.',
   },
   {
     key: 'dashboard',
-    full: dashboardFull,
-    src: dashboardShot,
+    full: '/shots/dashboard-1600.avif',
+    src: '/shots/dashboard-1600.avif',
+    small: '/shots/dashboard-900.avif',
     title: 'Dashboard',
     alt: 'The Caelestia dashboard: a tab bar over a bento of glass cards holding a weather reading, an uptime note, the time, a month calendar and three ring gauges, with a media card on the right.',
   },
   {
     key: 'utilities',
-    full: utilitiesFull,
-    src: utilitiesShot,
+    full: '/shots/utilities-1600.avif',
+    src: '/shots/utilities-1600.avif',
+    small: '/shots/utilities-900.avif',
     title: 'Utilities',
     alt: 'The Caelestia utilities panel: a timer card with nothing running, a screen capture card with capture buttons, and a grid of quick toggles where the enabled ones are filled.',
   },
   {
     key: 'sidebar',
-    full: sidebarFull,
-    src: sidebarShot,
+    full: '/shots/sidebar-1600.avif',
+    src: '/shots/sidebar-1600.avif',
+    small: '/shots/sidebar-900.avif',
     title: 'Sidebar',
     alt: 'The Caelestia notification sidebar on the right edge, with Notifications, AI Assistant and News tabs above a grouped notification list.',
   },
   {
     key: 'nexus',
-    full: nexusFull,
-    src: nexusShot,
+    full: '/shots/nexus-1600.avif',
+    src: '/shots/nexus-1600.avif',
+    small: '/shots/nexus-900.avif',
     title: 'Nexus, toggle and rearrange',
     alt: 'Nexus on its Toggle and rearrange page: a category rail on the left, active bar components in the middle that can be dragged, and a library of components with add buttons on the right.',
   },
@@ -101,7 +97,7 @@ const details = [
 
 <Base
   title="Gallery · Caelestia on KDE Plasma"
-  description="Screenshots of the Caelestia shell on KDE Plasma 6: the desktop, the lock screen, and the panels in between."
+  description="Screenshots of the Caelestia shell on KDE Plasma 6: the desktop, the launcher, the dashboard, utilities and the notification sidebar."
 >
   <PageHeader
     title="Every state, at full size."
@@ -112,18 +108,27 @@ const details = [
     <div class="shell">
       <div class="stack">
         {/* Every frame is a live capture of 2.8.0 at 1.7 scale, so the bar and
-            the panels are the ones the shell actually draws. */}
+            the panels are the ones the shell actually draws. The first frame is
+            eager and high priority; the rest wait until they are near. */}
         {
           shots.map((shot, index) => (
             <figure class="shot">
-              <button class="shot-frame glass" type="button" data-zoom={shot.full.src}>
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  widths={[900, 1320, 1920]}
+              <button
+                class="shot-frame"
+                type="button"
+                data-zoom={withBase(shot.full)}
+                aria-label={`Open ${shot.title} full size`}
+              >
+                <img
+                  src={withBase(shot.src)}
+                  srcset={`${withBase(shot.small)} 900w, ${withBase(shot.src)} 1600w`}
                   sizes="(min-width: 1100px) 1140px, 92vw"
-                  format="avif"
+                  alt={shot.alt}
+                  width="1600"
+                  height="1067"
                   loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={index === 0 ? 'high' : 'auto'}
+                  decoding="async"
                 />
                 <span class="shot-zoom" aria-hidden="true">
                   <span class="icon">zoom_in</span>
@@ -147,8 +152,8 @@ const details = [
 
       <div class="detail-grid">
         {
-          details.map((detail, index) => (
-            <figure class="detail" data-reveal style={`--i:${index}`}>
+          details.map((detail) => (
+            <figure class="detail">
               <button
                 class="detail-frame"
                 type="button"
@@ -161,6 +166,7 @@ const details = [
                   width={detail.w}
                   height={detail.h}
                   loading="lazy"
+                  decoding="async"
                 />
                 <span class="shot-zoom" aria-hidden="true">
                   <span class="icon">zoom_in</span>
@@ -274,13 +280,19 @@ const details = [
     gap: 0.85rem;
   }
 
+  /* A plain opaque frame: a translucent pane under a 1140px photograph is a
+     full-viewport backdrop filter, which is the most expensive thing this page
+     could ask a GPU to do, and it buys nothing over a solid tone. */
   .shot-frame {
     position: relative;
     display: block;
     width: 100%;
     padding: 0.55rem;
     border-radius: var(--r-xl);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 10%, transparent);
+    background: var(--surface-low);
     cursor: zoom-in;
+    transition: border-color 240ms var(--ease-out);
   }
 
   .shot-frame:hover {
@@ -296,6 +308,13 @@ const details = [
     height: auto;
     border-radius: calc(var(--r-xl) - 0.55rem);
     display: block;
+  }
+
+  /* Offscreen frames cost nothing to lay out or paint until they are near the
+     viewport; the intrinsic size keeps the scrollbar honest in the meantime. */
+  .shot {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
   }
 
   /* The affordance: a small glass badge that says what the pointer already

@@ -7,11 +7,10 @@ export const site = {
   version: 'KDE port',
 };
 
-// What is actually running upstream, so the dateline on the page is a fact and
-// not a flourish. Bump these two when a release lands.
+// What is running upstream, rendered as a plain dateline under the hero lede.
+// A fact, not a claim, so it carries no link and no decoration.
 export const release = {
   version: '2.8.0',
-  date: '2026-12-08',
   label: '8 December 2026',
 };
 
@@ -24,7 +23,6 @@ export const links = {
   wallpapers: 'https://github.com/dharmx/walls',
   discord: 'https://discord.gg/qTkpHrHp5H',
   license: 'https://github.com/caelestia-kde/caelestia/blob/main/LICENSE',
-  whatsnew: 'https://github.com/caelestia-kde/caelestia/blob/main/shell/modules/whatsnew/Entries.qml',
 };
 
 // The installer is fetched over TLS only, and the redirect chain cannot drop
@@ -35,60 +33,6 @@ export const installCommand =
 export const navItems = [
   { href: '/features', label: 'Features' },
   { href: '/gallery', label: 'Gallery' },
-  { href: '/changelog', label: 'Changelog' },
-];
-
-// Mirrors shell/modules/whatsnew/Entries.qml, title and description verbatim.
-// The site should never describe a release the shell is not announcing.
-export const changes = [
-  {
-    id: 'bar_rearrange',
-    icon: 'widgets',
-    title: 'A Bar You Can Rearrange',
-    body: 'Drag bar components from the library onto the bar, move them between zones, or drop one back to remove it.',
-  },
-  {
-    id: 'clipboard_panel',
-    icon: 'content_paste',
-    title: 'Clipboard on Meta+V',
-    body: 'Meta+V or the status pill opens clipboard history in its own panel, with search, pinned entries, and a clear button.',
-  },
-  {
-    id: 'desktop_visualizers',
-    icon: 'album',
-    title: 'Music on the Wallpaper',
-    body: 'Circular bars, a spinning vinyl record, or snowfall that reacts to music can sit on the wallpaper or a desktop widget.',
-  },
-  {
-    id: 'lockscreen_transitions',
-    icon: 'lock',
-    title: 'A Lock Screen That Moves',
-    body: 'The password pill scales and fades in, then the side cards follow, instead of the screen cutting to black.',
-  },
-  {
-    id: 'session_media_sleep',
-    icon: 'power_settings_new',
-    title: 'Session Menu You Can Edit',
-    body: 'Reorder the session entries, add your own command with a label and icon, or put an image or video in the menu.',
-  },
-  {
-    id: 'launcher_drag_reorder',
-    icon: 'drag_indicator',
-    title: 'Drag Pinned Apps Into Place',
-    body: 'Pick up a pinned app in the launcher grid, drag it where you want, and the new order sticks.',
-  },
-  {
-    id: 'krunner_search',
-    icon: 'search',
-    title: 'KRunner in the Launcher',
-    body: 'Files, places, web shortcuts, and unit conversions from KRunner appear in the launcher list as you type.',
-  },
-  {
-    id: 'wallpaper_modes',
-    icon: 'wallpaper',
-    title: 'A Wallpaper for Each Screen',
-    body: 'Share one wallpaper, span it across monitors, or set each screen separately. Quickshell engine only.',
-  },
 ];
 
 // The bar is assembled from named entries in shell.json. This is the subset the
