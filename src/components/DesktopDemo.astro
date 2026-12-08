@@ -1,27 +1,14 @@
 ---
+/**
+ * A reproduction of the shell as it renders on the maintainer's laptop: the
+ * same wallpaper, the same bar, the same five surfaces at the same sizes.
+ * Geometry below is in `u`, one pixel of a 2880x1920 capture, so the whole
+ * thing scales as a single image would.
+ */
 import { withBase } from '../lib/paths';
 
-/* Everything below is real: the app names, the toggles and the clock are the
-   ones the shell binds or draws. Nothing here reports invented telemetry, and
-   every control changes something on screen. */
-const apps = [
-  { name: 'Kitty', icon: 'terminal' },
-  { name: 'Firefox', icon: 'public' },
-  { name: 'Code OSS', icon: 'code' },
-  { name: 'Nemo', icon: 'folder' },
-  { name: 'Discord', icon: 'forum' },
-  { name: 'Spotify', icon: 'graphic_eq' },
-  { name: 'GIMP', icon: 'image' },
-  { name: 'System Settings', icon: 'settings' },
-];
-
-const toggles = [
-  { id: 'wifi', label: 'Wi-Fi', icon: 'wifi', on: true },
-  { id: 'bluetooth', label: 'Bluetooth', icon: 'bluetooth', on: true },
-  { id: 'nightlight', label: 'Night light', icon: 'nightlight', on: false },
-  { id: 'dnd', label: 'Do not disturb', icon: 'do_not_disturb_on', on: false },
-];
-
+const wallSmall = withBase('/shots/wall-truck-800.avif');
+const wallLarge = withBase('/shots/wall-truck-1400.avif');
 ---
 
 <section class="demo section" aria-labelledby="demo-title">
@@ -29,386 +16,548 @@ const toggles = [
     <div class="demo-head">
       <h2 class="h2" id="demo-title" data-reveal>Use it before you install it.</h2>
       <p class="lede" data-reveal style="--i:2">
-        A working build of the shell's surfaces. Click the bar, open the launcher, start a timer,
-        lock the screen. Escape closes whatever is open.
+        The shell as it runs on the maintainer's laptop. Open the launcher, read the dashboard,
+        flip the quick toggles, start a timer. Escape closes whatever is open.
       </p>
     </div>
 
     <div class="frame" data-desktop data-reveal style="--i:3">
-      <div class="screen">
-        <div class="wall" aria-hidden="true"></div>
-        <div class="wall-wash" aria-hidden="true"></div>
+      <div class="screen" role="region" aria-label="Caelestia desktop demo">
+        <div class="stage">
+          <img
+            class="wall"
+            src={wallLarge}
+            srcset={`${wallSmall} 800w, ${wallLarge} 1400w`}
+            sizes="(max-width: 640px) 90vw, 46rem"
+            alt=""
+            decoding="async"
+          />
 
-        <div class="desk-clock" aria-hidden="true">
-          <span class="desk-time" data-desk-time>--:--</span>
-          <span class="desk-date" data-desk-date>—</span>
-        </div>
-
-        <!-- Launcher -->
-        <div class="surface surface--launcher" data-surface="launcher" hidden>
-          <div class="launcher-search">
-            <span class="icon" aria-hidden="true">search</span>
-            <input
-              type="search"
-              class="launcher-input"
-              data-launcher-input
-              placeholder="Search apps"
-              aria-label="Search apps"
-              autocomplete="off"
-              spellcheck="false"
-            />
-            <kbd>Esc</kbd>
-          </div>
-          <ul class="app-grid" data-app-grid>
-            {
-              apps.map((app) => (
-                <li>
-                  <button class="app" type="button" data-app={app.name}>
-                    <span class="app-icon icon" aria-hidden="true">
-                      {app.icon}
-                    </span>
-                    <span class="app-name">{app.name}</span>
-                  </button>
-                </li>
-              ))
-            }
-          </ul>
-          <p class="launcher-empty" data-launcher-empty hidden>No app matches that.</p>
-        </div>
-
-        <!-- Dashboard -->
-        <div class="surface surface--dashboard" data-surface="dashboard" hidden>
-          <div class="dash-head">
-            <div>
-              <p class="dash-time" data-dash-time>--:--</p>
-              <p class="dash-date" data-dash-date>—</p>
-            </div>
-            <span class="icon dash-mark" aria-hidden="true">partly_cloudy_day</span>
-          </div>
-
-          <div class="calendar" data-calendar>
-            <div class="cal-head" data-cal-head></div>
-            <div class="cal-week" aria-hidden="true">
-              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-            </div>
-            <div class="cal-grid" data-cal-grid></div>
-          </div>
-
-          <div class="dash-media">
-            <span class="icon" aria-hidden="true">music_note</span>
-            <div>
-              <p class="dash-media-title">Nothing playing</p>
-              <p class="dash-media-note">Start something and the card fills in.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Utilities -->
-        <div class="surface surface--utilities" data-surface="utilities" hidden>
-          <p class="surface-title">Quick toggles</p>
-          <div class="toggle-grid">
-            {
-              toggles.map((toggle) => (
-                <button
-                  class="toggle"
-                  type="button"
-                  data-toggle={toggle.id}
-                  aria-pressed={toggle.on ? 'true' : 'false'}
-                >
-                  <span class="icon" aria-hidden="true">
-                    {toggle.icon}
-                  </span>
-                  {toggle.label}
-                </button>
-              ))
-            }
-          </div>
-
-          <p class="surface-title">Timer</p>
-          <div class="timer">
-            <span class="timer-value" data-timer-value>0:00</span>
-            <div class="timer-actions">
-              <button class="chip-btn" type="button" data-timer-set="60">1 min</button>
-              <button class="chip-btn" type="button" data-timer-set="300">5 min</button>
-              <button class="chip-btn" type="button" data-timer-set="1500">25 min</button>
-              <button class="chip-btn chip-btn--accent" type="button" data-timer-toggle>Start</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sidebar -->
-        <div class="surface surface--sidebar" data-surface="sidebar" hidden>
-          <div class="side-tabs" role="tablist" aria-label="Sidebar">
-            <button class="side-tab is-on" type="button" role="tab" aria-selected="true">
-              Notifications
-            </button>
-            <button class="side-tab" type="button" role="tab" aria-selected="false" tabindex="-1">
-              Assistant
-            </button>
-            <button class="side-tab" type="button" role="tab" aria-selected="false" tabindex="-1">
-              News
-            </button>
-          </div>
-          <div class="side-body">
-            <span class="icon side-mark" aria-hidden="true">notifications_off</span>
-            <p class="side-title">No notifications</p>
-            <p class="side-note">
-              Nothing has arrived. Dismissed items stay in history, and <kbd>Meta</kbd> <kbd>Shift</kbd> <kbd>N</kbd> turns on do not disturb.
-            </p>
-          </div>
-        </div>
-
-        <!-- Bar -->
-        <div class="bar" role="toolbar" aria-label="Demo bar">
-          <div class="bar-zone">
-            <button class="bar-btn" type="button" data-open="launcher" aria-expanded="false">
-              <span class="icon" aria-hidden="true">flare</span>
-              <span class="sr-only">Open the launcher</span>
-            </button>
-            <span class="ws-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span>
-            <span class="greeter" data-greeter aria-hidden="true">Hello</span>
-          </div>
-
-          <div class="bar-zone bar-zone--center">
-            <button class="bar-clock" type="button" data-open="dashboard" aria-expanded="false">
-              <span class="bar-clock-time" data-bar-time>--:--</span>
-              <span class="sr-only">Open the dashboard</span>
-            </button>
-          </div>
-
-          <div class="bar-zone bar-zone--end">
-            <span class="tray" aria-hidden="true">
-              <span class="icon">wifi</span>
-              <span class="icon">volume_up</span>
-              <span class="icon">battery_5_bar</span>
+          <div class="desk-clock" aria-hidden="true">
+            <span class="dc-time"><span data-h>03</span><span class="dc-colon">:</span><span data-m>18</span></span>
+            <span class="dc-mer" data-mer>PM</span>
+            <span class="dc-rule"></span>
+            <span class="dc-date">
+              <span class="dc-month" data-month>DECEMBER</span>
+              <span class="dc-day" data-day>08</span>
+              <span class="dc-dow" data-dow>Tuesday</span>
             </span>
-            <button class="bar-btn" type="button" data-open="utilities" aria-expanded="false">
-              <span class="icon" aria-hidden="true">tune</span>
-              <span class="sr-only">Open utilities</span>
-            </button>
-            <button class="bar-btn" type="button" data-open="sidebar" aria-expanded="false">
-              <span class="icon" aria-hidden="true">notifications</span>
-              <span class="sr-only">Open the sidebar</span>
-            </button>
-            <button class="bar-btn" type="button" data-open="lock" aria-expanded="false">
-              <span class="icon" aria-hidden="true">lock</span>
-              <span class="sr-only">Lock the screen</span>
-            </button>
           </div>
-        </div>
 
-        <!-- Lock screen -->
-        <div class="lock" data-lock hidden>
-          <span class="lock-time" data-lock-time>--:--</span>
-          <span class="lock-date" data-lock-date>—</span>
-          <button class="lock-pill" type="button" data-unlock>
-            <span class="icon" aria-hidden="true">lock_open</span>
-            Unlock
-          </button>
-        </div>
+          <!-- Launcher ------------------------------------------------- -->
+          <div class="pane pane--launcher" data-surface="launcher" hidden>
+            <span class="launch-avatar" aria-hidden="true"><span class="icon">person</span></span>
 
-        <p class="sr-only" role="status" aria-live="polite" data-demo-status></p>
+            <div class="launch-head">
+              <p class="launch-hello">Hello, Camus</p>
+              <span class="launch-tools" aria-hidden="true">
+                <span class="round-btn"><span class="icon">north_east</span></span>
+                <span class="round-btn"><span class="icon">power_settings_new</span></span>
+              </span>
+            </div>
+
+            <div class="launch-body">
+              <div class="launch-cats" role="group" aria-label="Categories">
+                <button class="cat is-active" type="button" aria-pressed="true" data-cat>
+                  <span class="icon" aria-hidden="true">favorite</span>Favorites
+                </button>
+                <button class="cat" type="button" aria-pressed="false" data-cat>
+                  <span class="icon" aria-hidden="true">apps</span>All Applications
+                </button>
+                <button class="cat" type="button" aria-pressed="false" data-cat>
+                  <span class="icon" aria-hidden="true">video_library</span>Audio &amp; Video
+                </button>
+                <button class="cat" type="button" aria-pressed="false" data-cat>
+                  <span class="icon" aria-hidden="true">code</span>Development
+                </button>
+                <button class="cat" type="button" aria-pressed="false" data-cat>
+                  <span class="icon" aria-hidden="true">palette</span>Graphics
+                </button>
+                <button class="cat" type="button" aria-pressed="false" data-cat>
+                  <span class="icon" aria-hidden="true">public</span>Network
+                </button>
+                <button class="cat" type="button" aria-pressed="false" data-cat>
+                  <span class="icon" aria-hidden="true">settings</span>Settings
+                </button>
+                <button class="cat" type="button" aria-pressed="false" data-cat>
+                  <span class="icon" aria-hidden="true">computer</span>System
+                </button>
+                <button class="cat" type="button" aria-pressed="false" data-cat>
+                  <span class="icon" aria-hidden="true">handyman</span>Utilities
+                </button>
+              </div>
+
+              <div class="launch-apps">
+                <button class="app-tile" type="button" data-app="dolphin">
+                  <span class="tile" aria-hidden="true">
+                    <span class="icon tile-folder">folder</span>
+                    <span class="icon tile-heart">favorite</span>
+                  </span>
+                  Dolphin
+                </button>
+                <button class="app-tile" type="button" data-app="firefox">
+                  <span class="tile" aria-hidden="true">
+                    <span class="icon tile-fire">local_fire_department</span>
+                    <span class="icon tile-heart">favorite</span>
+                  </span>
+                  Firefox
+                </button>
+              </div>
+              <p class="launch-empty" data-launch-empty hidden>No matches.</p>
+            </div>
+
+            <div class="launch-search">
+              <span class="round-btn round-btn--sm" aria-hidden="true"><span class="icon">search</span></span>
+              <label class="search-field">
+                <span class="search-label">Type "&gt;" for commands</span>
+                <input type="text" data-search autocomplete="off" spellcheck="false" placeholder=" " aria-label="Search apps" />
+              </label>
+              <span class="round-btn round-btn--sm" aria-hidden="true"><span class="icon">menu</span></span>
+            </div>
+          </div>
+
+          <!-- Dashboard ------------------------------------------------ -->
+          <div class="pane pane--dash" data-surface="dashboard" hidden>
+            <div class="dash-tabs" role="group" aria-label="Dashboard tabs">
+              <span class="dash-tab is-active"><span class="icon" aria-hidden="true">dashboard</span>Dashboard</span>
+              <span class="dash-tab"><span class="icon" aria-hidden="true">library_music</span>Media</span>
+              <span class="dash-tab"><span class="icon" aria-hidden="true">monitoring</span>Performance</span>
+              <span class="dash-tab"><span class="icon" aria-hidden="true">cloud</span>Weather</span>
+              <span class="dash-tab"><span class="icon" aria-hidden="true">sticky_note_2</span>Notes</span>
+            </div>
+
+            <div class="dash-body">
+              <div class="dash-main">
+                <div class="dash-row dash-row--first">
+                  <div class="dcard dcard--weather">
+                    <span class="icon weather-icon" aria-hidden="true">sunny</span>
+                    <p class="weather-temp">40°F</p>
+                    <p class="weather-sky">Clear</p>
+                  </div>
+
+                  <div class="dcard dcard--activity">
+                    <span class="activity-glyph" aria-hidden="true">
+                      <span class="icon">person_add</span>
+                    </span>
+                    <span class="chip" aria-hidden="true"><span class="icon">image</span>KDE…</span>
+                    <p class="activity-line"><span class="icon" aria-hidden="true">av_timer</span>up 2 hours, 29 minutes</p>
+                  </div>
+                </div>
+
+                <div class="dash-row dash-row--second">
+                  <div class="dcard dcard--time">
+                    <p class="time-h" data-h>03</p>
+                    <span class="time-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <p class="time-m" data-m>18</p>
+                    <p class="time-mer" data-mer>PM</p>
+                  </div>
+
+                  <div class="dcard dcard--cal">
+                    <div class="cal-head">
+                      <span class="icon cal-arrow" aria-hidden="true">chevron_left</span>
+                      <span class="cal-title" data-cal-title>December 2026</span>
+                      <span class="icon cal-arrow" aria-hidden="true">chevron_right</span>
+                    </div>
+                    <div class="cal-week" aria-hidden="true">
+                      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                    </div>
+                    <div class="cal-grid" data-cal-grid></div>
+                  </div>
+
+                  <div class="dcard dcard--rings" aria-hidden="true">
+                    <span class="ring"><span class="ring-arc"></span><span class="icon">settings</span></span>
+                    <span class="ring"><span class="ring-arc"></span><span class="icon">screenshot_monitor</span></span>
+                    <span class="ring"><span class="ring-arc"></span><span class="icon">trip_origin</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dcard dcard--media">
+                <span class="cover" aria-hidden="true">
+                  <span class="cover-ring"></span>
+                  <span class="cover-box"><span class="icon">image</span><span class="cover-bars"><i></i><i></i></span></span>
+                </span>
+                <p class="media-title">No media</p>
+                <span class="media-controls" aria-hidden="true">
+                  <span class="icon">skip_previous</span>
+                  <span class="icon">play_arrow</span>
+                  <span class="icon">skip_next</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Utilities ------------------------------------------------ -->
+          <div class="pane pane--util" data-surface="utilities" hidden>
+            <div class="ucard ucard--timers">
+              <span class="ucard-badge" aria-hidden="true"><span class="icon">timer</span></span>
+              <span class="ucard-text">
+                <span class="ucard-title">Timers</span>
+                <span class="ucard-sub" data-timer>Nothing running</span>
+              </span>
+              <button class="ucard-plus" type="button" data-timer-start aria-label="Start a one minute timer">
+                <span class="icon" aria-hidden="true">add</span>
+              </button>
+            </div>
+
+            <div class="ucard ucard--capture">
+              <span class="ucard-badge" aria-hidden="true"><span class="icon">screenshot_monitor</span></span>
+              <span class="ucard-text">
+                <span class="ucard-title">Screen Capt…</span>
+                <span class="ucard-sub ucard-sub--icons">
+                  <span class="icon" aria-hidden="true">photo_camera</span>
+                  <span class="icon" aria-hidden="true">videocam</span>
+                </span>
+              </span>
+              <span class="split" aria-hidden="true">
+                <span class="split-main"><span class="icon">crop_free</span>Capture</span>
+                <span class="split-more"><span class="icon">expand_more</span></span>
+              </span>
+            </div>
+
+            <div class="ucard ucard--toggles">
+              <div class="ucard-head">
+                <span class="ucard-title">Quick Toggles</span>
+                <span class="icon ucard-tune" aria-hidden="true">tune</span>
+              </div>
+              <div class="toggles">
+                <button class="toggle is-on" type="button" aria-pressed="true" aria-label="Microphone">
+                  <span class="icon" aria-hidden="true">mic</span>
+                </button>
+                <button class="toggle is-on" type="button" aria-pressed="true" aria-label="Wi-Fi">
+                  <span class="icon" aria-hidden="true">wifi</span>
+                </button>
+                <button class="toggle is-on" type="button" aria-pressed="true" aria-label="Bluetooth">
+                  <span class="icon" aria-hidden="true">bluetooth</span>
+                </button>
+                <button class="toggle" type="button" aria-pressed="false" aria-label="Night light">
+                  <span class="icon" aria-hidden="true">nightlight</span>
+                </button>
+                <button class="toggle" type="button" aria-pressed="false" aria-label="Do not disturb">
+                  <span class="icon" aria-hidden="true">do_not_disturb_on</span>
+                </button>
+                <button class="toggle" type="button" aria-pressed="false" aria-label="Drawing tablet">
+                  <span class="icon" aria-hidden="true">edit</span>
+                </button>
+              </div>
+              <span class="pages" aria-hidden="true"><i class="is-active"></i><i></i><i></i></span>
+            </div>
+          </div>
+
+          <!-- Sidebar -------------------------------------------------- -->
+          <div class="pane pane--side" data-surface="sidebar" hidden>
+            <div class="side-tabs" role="group" aria-label="Sidebar tabs">
+              <span class="side-tab is-active"><span class="icon" aria-hidden="true">notifications</span>Notifications</span>
+              <span class="side-tab"><span class="icon" aria-hidden="true">smart_toy</span>AI Assistant</span>
+              <span class="side-tab"><span class="icon" aria-hidden="true">newspaper</span>News</span>
+              <span class="icon side-gear" aria-hidden="true">auto_fix_high</span>
+            </div>
+
+            <div class="side-head">
+              <p class="side-count">4 notifications</p>
+              <p class="side-clear">Clear all</p>
+              <span class="round-btn round-btn--primary" aria-hidden="true"><span class="icon">search</span></span>
+            </div>
+
+            <div class="side-list">
+              <div class="notif">
+                <span class="notif-badge" aria-hidden="true"><span class="icon">arrow_upward</span></span>
+                <div class="notif-main">
+                  <div class="notif-top">
+                    <span class="notif-app">Caelestia Updates</span>
+                    <span class="notif-age">2h</span>
+                    <span class="chip chip--count">1<span class="icon">expand_more</span></span>
+                    <span class="icon notif-x" aria-hidden="true">close</span>
+                  </div>
+                  <p class="notif-body">
+                    <span>System &amp; UI Updates Available</span>
+                    <span class="notif-more">136 UI …</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="notif">
+                <span class="notif-badge" aria-hidden="true"><span class="icon">arrow_upward</span></span>
+                <div class="notif-main">
+                  <div class="notif-top">
+                    <span class="notif-app">Caelestia Update</span>
+                    <span class="notif-age">2h</span>
+                    <span class="chip chip--count">3<span class="icon">expand_more</span></span>
+                    <span class="icon notif-x" aria-hidden="true">close</span>
+                  </div>
+                  <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
+                  <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
+                  <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-mode" aria-hidden="true">
+              <span class="icon">pets</span>
+              <span class="side-mode-text">
+                <span class="side-mode-title">Caelestia Mode</span>
+                <span class="side-mode-sub">Classic dinosaur character</span>
+              </span>
+              <span class="icon side-mode-x">close</span>
+            </div>
+          </div>
+
+          <!-- Bar ------------------------------------------------------ -->
+          <div class="bar">
+            <div class="bar-left">
+              <button class="bar-logo" type="button" data-open="launcher" aria-label="Open the launcher">
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <path
+                    d="M25 8.6a11.4 11.4 0 1 0 0 14.8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3.4"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="27.5" cy="10" r="1.5" fill="currentColor" />
+                  <circle cx="29.5" cy="16" r="1.5" fill="currentColor" />
+                  <circle cx="27.5" cy="22" r="1.5" fill="currentColor" />
+                </svg>
+              </button>
+
+              <span class="ws" aria-hidden="true">
+                <span class="ws-active"><i></i></span>
+                <span class="ws-dot"></span>
+                <span class="ws-dot"></span>
+                <span class="ws-dot"></span>
+                <span class="ws-dot"></span>
+              </span>
+
+              <span class="greeter">
+                <span class="icon" aria-hidden="true">waving_hand</span>
+                Good afternoon, Camus!
+              </span>
+            </div>
+
+            <span class="dock" aria-hidden="true">
+              <span class="dock-item dock-item--folder"><span class="icon">folder</span></span>
+              <span class="dock-item dock-item--fire"><span class="icon">local_fire_department</span></span>
+            </span>
+
+            <div class="bar-right">
+              <span class="bar-icon" aria-hidden="true"><span class="icon">expand_less</span></span>
+              <span class="bar-icon bar-icon--game" aria-hidden="true"><span class="icon">sports_esports</span></span>
+
+              <button class="bar-clock" type="button" data-open="dashboard" aria-label="Open the dashboard">
+                <span class="icon" aria-hidden="true">calendar_today</span>
+                <span data-bar-time>03 : 18 pm</span>
+              </button>
+
+              <span class="status">
+                <button class="status-btn" type="button" data-open="sidebar" aria-label="Open the sidebar">
+                  <span class="icon" aria-hidden="true">notifications</span>
+                </button>
+                <button class="status-btn status-btn--wide" type="button" data-open="utilities" aria-label="Open quick settings">
+                  <span class="icon" aria-hidden="true">wifi</span>
+                  <span class="icon" aria-hidden="true">battery_full</span>
+                  <span class="icon" aria-hidden="true">content_paste</span>
+                </button>
+              </span>
+
+              <span class="bar-icon bar-icon--power" aria-hidden="true"><span class="icon">power_settings_new</span></span>
+            </div>
+          </div>
+
+          <p class="sr-only" role="status" data-status></p>
+        </div>
       </div>
     </div>
 
     <p class="demo-foot" data-reveal>
-      Every surface here is HTML and the clock is your clock, so the panels behave the way the
-      shell's do. <a class="link" href={withBase('/install')}>Install it for real</a>.
+      Every surface here is HTML, the clock is your clock, and the calendar is the month you are
+      in. <a class="link" href={withBase('/install')}>Install it for real</a>.
     </p>
   </div>
 </section>
 
 <script>
-  const maybeRoot = document.querySelector<HTMLElement>('[data-desktop]');
+  const root = document.querySelector<HTMLElement>('[data-desktop]');
 
-  if (maybeRoot) {
-    const root: HTMLElement = maybeRoot;
-    const status = root.querySelector<HTMLElement>('[data-demo-status]');
+  if (root) {
+    const status = root.querySelector<HTMLElement>('[data-status]');
     const surfaces = [...root.querySelectorAll<HTMLElement>('[data-surface]')];
-    const openers = [...root.querySelectorAll<HTMLButtonElement>('[data-open]')];
-    const lock = root.querySelector<HTMLElement>('[data-lock]');
+    const triggers = [...root.querySelectorAll<HTMLButtonElement>('[data-open]')];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pad = (n: number) => String(n).padStart(2, '0');
     let current: string | null = null;
 
     const say = (text: string) => {
       if (status) status.textContent = text;
     };
 
-    /* One surface at a time, the way the shell does it: opening one closes the
-       others, and the bar button stays the way back out. */
-    function open(name: string | null) {
+    const setOpen = (name: string | null) => {
       current = name;
       for (const surface of surfaces) {
         const on = surface.dataset.surface === name;
         surface.hidden = !on;
-        if (on) surface.dataset.state = 'in';
-        else delete surface.dataset.state;
+        surface.dataset.open = on ? 'true' : 'false';
       }
-      for (const opener of openers) {
-        opener.setAttribute('aria-expanded', String(opener.dataset.open === name));
-      }
-      if (lock) lock.hidden = name !== 'lock';
-
-      if (name === 'launcher') {
-        const input = root.querySelector<HTMLInputElement>('[data-launcher-input]');
-        input?.focus({ preventScroll: true });
+      for (const trigger of triggers) {
+        trigger.setAttribute('aria-expanded', String(trigger.dataset.open === name));
       }
       say(name ? `${name} open.` : 'Closed.');
+      if (name === 'launcher') {
+        root.querySelector<HTMLInputElement>('[data-search]')?.focus({ preventScroll: true });
+      }
+    };
+
+    for (const trigger of triggers) {
+      trigger.addEventListener('click', () => {
+        const name = trigger.dataset.open ?? null;
+        setOpen(current === name ? null : name);
+      });
     }
 
     root.addEventListener('click', (event) => {
-      const target = event.target as Element;
-      const opener = target.closest<HTMLButtonElement>('[data-open]');
-      if (opener) {
-        const name = opener.dataset.open!;
-        open(current === name ? null : name);
-        return;
-      }
-
-      if (target.closest('[data-unlock]')) {
-        open(null);
-        say('Unlocked.');
-        return;
-      }
-
-      // Clicking the wallpaper dismisses, like clicking the desktop.
-      if (target.closest('.wall, .wall-wash') && current) open(null);
+      const target = event.target as HTMLElement;
+      if (!target.closest('[data-surface], .bar, [data-open]')) setOpen(null);
     });
 
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || !current) return;
-      open(null);
-      root.querySelector<HTMLButtonElement>('[data-open="launcher"]')?.focus({ preventScroll: true });
+      event.preventDefault();
+      const back = root.querySelector<HTMLButtonElement>(`[data-open="${current}"]`);
+      setOpen(null);
+      back?.focus({ preventScroll: true });
     });
 
-    /* ---- Clock --------------------------------------------------------- */
-    const timeFmt = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' });
-    const dateFmt = new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+    /* ---- Clock ------------------------------------------------------- */
+    const hEls = [...root.querySelectorAll<HTMLElement>('[data-h]')];
+    const mEls = [...root.querySelectorAll<HTMLElement>('[data-m]')];
+    const merEls = [...root.querySelectorAll<HTMLElement>('[data-mer]')];
+    const monthEl = root.querySelector<HTMLElement>('[data-month]');
+    const dayEl = root.querySelector<HTMLElement>('[data-day]');
+    const dowEl = root.querySelector<HTMLElement>('[data-dow]');
+    const barTime = root.querySelector<HTMLElement>('[data-bar-time]');
+    const greeter = root.querySelector<HTMLElement>('.greeter');
 
-    function tick() {
+    const tick = () => {
       const now = new Date();
-      const time = timeFmt.format(now);
-      const date = dateFmt.format(now);
-      for (const node of root.querySelectorAll<HTMLElement>('[data-desk-time], [data-bar-time], [data-dash-time], [data-lock-time]')) {
-        node.textContent = time;
-      }
-      for (const node of root.querySelectorAll<HTMLElement>('[data-desk-date], [data-dash-date], [data-lock-date]')) {
-        node.textContent = date;
-      }
-      const greeter = root.querySelector<HTMLElement>('[data-greeter]');
+      const hours24 = now.getHours();
+      const hours = hours24 % 12 || 12;
+      const meridiem = hours24 < 12 ? 'AM' : 'PM';
+      for (const el of hEls) el.textContent = pad(hours);
+      for (const el of mEls) el.textContent = pad(now.getMinutes());
+      for (const el of merEls) el.textContent = meridiem;
+      if (barTime) barTime.textContent = `${pad(hours)} : ${pad(now.getMinutes())} ${meridiem.toLowerCase()}`;
+      if (monthEl) monthEl.textContent = now.toLocaleDateString('en', { month: 'long' }).toUpperCase();
+      if (dayEl) dayEl.textContent = pad(now.getDate());
+      if (dowEl) dowEl.textContent = now.toLocaleDateString('en', { weekday: 'long' });
       if (greeter) {
-        const hour = now.getHours();
-        greeter.textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-      }
-    }
-    tick();
-    setInterval(tick, 15000);
-
-    /* ---- Launcher ------------------------------------------------------ */
-    const grid = root.querySelector<HTMLElement>('[data-app-grid]');
-    const empty = root.querySelector<HTMLElement>('[data-launcher-empty]');
-    const input = root.querySelector<HTMLInputElement>('[data-launcher-input]');
-    const rows = grid ? [...grid.querySelectorAll<HTMLElement>('li')] : [];
-
-    input?.addEventListener('input', () => {
-      const query = input.value.trim().toLowerCase();
-      let shown = 0;
-      for (const row of rows) {
-        const name = (row.textContent ?? '').toLowerCase();
-        const match = name.includes(query);
-        row.hidden = !match;
-        if (match) shown += 1;
-      }
-      if (empty) empty.hidden = shown > 0;
-    });
-
-    grid?.addEventListener('click', (event) => {
-      const app = (event.target as Element).closest<HTMLElement>('[data-app]');
-      if (!app) return;
-      open(null);
-      say(`${app.dataset.app} is a demo entry; the real launcher would start it.`);
-    });
-
-    /* ---- Utilities ----------------------------------------------------- */
-    root.addEventListener('click', (event) => {
-      const toggle = (event.target as Element).closest<HTMLButtonElement>('[data-toggle]');
-      if (!toggle) return;
-      const on = toggle.getAttribute('aria-pressed') !== 'true';
-      toggle.setAttribute('aria-pressed', String(on));
-      say(`${toggle.textContent?.trim()} ${on ? 'on' : 'off'}.`);
-    });
-
-    let remaining = 0;
-    let ticking: number | null = null;
-    const timerValue = root.querySelector<HTMLElement>('[data-timer-value]');
-    const timerButton = root.querySelector<HTMLButtonElement>('[data-timer-toggle]');
-
-    const paintTimer = () => {
-      const total = Math.max(0, Math.round(remaining));
-      const minutes = Math.floor(total / 60);
-      const seconds = total % 60;
-      if (timerValue) timerValue.textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
-      if (timerButton) timerButton.textContent = ticking ? 'Pause' : 'Start';
-      if (total === 0 && ticking) {
-        window.clearInterval(ticking);
-        ticking = null;
-        if (timerButton) timerButton.textContent = 'Start';
-        say('Timer finished.');
+        const part = hours24 < 12 ? 'Good morning' : hours24 < 18 ? 'Good afternoon' : 'Good evening';
+        greeter.lastChild!.textContent = ` ${part}, Camus!`;
       }
     };
 
-    root.addEventListener('click', (event) => {
-      const preset = (event.target as Element).closest<HTMLButtonElement>('[data-timer-set]');
-      if (preset) {
-        remaining = Number(preset.dataset.timerSet);
-        if (ticking) {
-          window.clearInterval(ticking);
-          ticking = null;
-        }
-        paintTimer();
-        say(`Timer set to ${preset.textContent?.trim()}.`);
-        return;
-      }
+    tick();
+    window.setInterval(tick, 1000);
 
-      if ((event.target as Element).closest('[data-timer-toggle]')) {
-        if (ticking) {
-          window.clearInterval(ticking);
-          ticking = null;
-        } else if (remaining > 0) {
-          ticking = window.setInterval(() => {
-            remaining -= 1;
-            paintTimer();
-          }, 1000);
-        } else {
-          remaining = 60;
-        }
-        paintTimer();
-      }
-    });
-    paintTimer();
-
-    /* ---- Calendar ------------------------------------------------------ */
-    const calHead = root.querySelector<HTMLElement>('[data-cal-head]');
+    /* ---- Calendar ---------------------------------------------------- */
     const calGrid = root.querySelector<HTMLElement>('[data-cal-grid]');
-    if (calHead && calGrid) {
+    const calTitle = root.querySelector<HTMLElement>('[data-cal-title]');
+
+    if (calGrid && calTitle) {
       const now = new Date();
       const year = now.getFullYear();
       const month = now.getMonth();
       const first = new Date(year, month, 1);
+      const lead = first.getDay(); // Sunday-first, as the shell draws it
       const days = new Date(year, month + 1, 0).getDate();
-      const lead = (first.getDay() + 6) % 7; // Monday-first
-      calHead.textContent = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(now);
+      const tail = (7 - ((lead + days) % 7)) % 7;
+      const prevDays = new Date(year, month, 0).getDate();
+      calTitle.textContent = `${now.toLocaleDateString('en', { month: 'long' })} ${year}`;
       const cells: string[] = [];
-      for (let i = 0; i < lead; i += 1) cells.push('<span></span>');
+      for (let i = lead - 1; i >= 0; i -= 1) cells.push(`<span class="is-out"><b>${prevDays - i}</b></span>`);
       for (let day = 1; day <= days; day += 1) {
         const today = day === now.getDate();
-        cells.push(`<span${today ? ' class="is-today"' : ''}>${day}</span>`);
+        cells.push(`<span${today ? ' class="is-today"' : ''}><b>${day}</b></span>`);
       }
+      for (let i = 1; i <= tail; i += 1) cells.push(`<span class="is-out"><b>${i}</b></span>`);
       calGrid.innerHTML = cells.join('');
     }
 
-    /* Put the frame's own motion behind the reduced-motion preference. */
+    /* ---- Launcher ---------------------------------------------------- */
+    const search = root.querySelector<HTMLInputElement>('[data-search]');
+    const cats = [...root.querySelectorAll<HTMLButtonElement>('[data-cat]')];
+    const apps = [...root.querySelectorAll<HTMLButtonElement>('[data-app]')];
+    const empty = root.querySelector<HTMLElement>('[data-launch-empty]');
+
+    const filter = () => {
+      const query = (search?.value ?? '').trim().toLowerCase();
+      let shown = 0;
+      for (const cat of cats) {
+        const hit = !query || (cat.textContent ?? '').toLowerCase().includes(query);
+        cat.hidden = !hit;
+        if (hit) shown += 1;
+      }
+      for (const app of apps) {
+        const hit = !query || (app.textContent ?? '').toLowerCase().includes(query);
+        app.hidden = !hit;
+        if (hit) shown += 1;
+      }
+      if (empty) empty.hidden = shown > 0;
+    };
+
+    search?.addEventListener('input', filter);
+
+    for (const cat of cats) {
+      cat.addEventListener('click', () => {
+        for (const other of cats) {
+          other.classList.toggle('is-active', other === cat);
+          other.setAttribute('aria-pressed', String(other === cat));
+        }
+      });
+    }
+
+    for (const app of apps) {
+      app.addEventListener('click', () => {
+        say(`${app.textContent?.trim()} is not installed in this demo.`);
+      });
+    }
+
+    /* ---- Utilities --------------------------------------------------- */
+    for (const toggle of root.querySelectorAll<HTMLButtonElement>('.toggle')) {
+      toggle.addEventListener('click', () => {
+        const on = !toggle.classList.contains('is-on');
+        toggle.classList.toggle('is-on', on);
+        toggle.setAttribute('aria-pressed', String(on));
+      });
+    }
+
+    const timerText = root.querySelector<HTMLElement>('[data-timer]');
+    const timerBtn = root.querySelector<HTMLButtonElement>('[data-timer-start]');
+    let timerId = 0;
+
+    timerBtn?.addEventListener('click', () => {
+      window.clearInterval(timerId);
+      let left = 60;
+      const draw = () => {
+        if (timerText) timerText.textContent = `${Math.floor(left / 60)}:${pad(left % 60)} remaining`;
+        if (left <= 0) {
+          window.clearInterval(timerId);
+          if (timerText) timerText.textContent = 'Nothing running';
+          say('Timer finished.');
+          return;
+        }
+        left -= 1;
+      };
+      draw();
+      timerId = window.setInterval(draw, 1000);
+      say('One minute timer started.');
+    });
+
+    /* The frame's own motion follows the preference, as everywhere else. */
     if (reduced.matches) root.dataset.reduced = 'true';
+
+    /* `#launcher`, `#dashboard`, `#utilities`, `#sidebar` open that surface on
+       load, so a link can point at one. */
+    const linked = window.location.hash.slice(1);
+    if (linked && surfaces.some((surface) => surface.dataset.surface === linked)) setOpen(linked);
   }
 </script>
 
@@ -422,659 +571,1913 @@ const toggles = [
     gap: 1rem;
     justify-items: start;
     max-width: 44rem;
-    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
   }
 
-  /* The frame is a screen: one surface, a hairline, and a shadow deep enough to
-     read as an object standing off the page. */
+  .demo-foot {
+    max-width: 54ch;
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    color: var(--on-surface-faint);
+    font-size: var(--text-sm);
+  }
+
   .frame {
+    position: relative;
     border-radius: var(--r-xl);
-    padding: 0.55rem;
-    background: var(--surface-low);
-    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
-    box-shadow: 0 50px 90px -60px rgb(0 0 0 / 0.95);
+    background: #0c0c10;
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 8%, transparent) inset,
+      0 40px 80px -50px rgb(0 0 0 / 0.9);
+    padding: 6px;
   }
 
   .screen {
     position: relative;
-    aspect-ratio: 16 / 10;
-    border-radius: calc(var(--r-xl) - 0.55rem);
+    display: block;
+    aspect-ratio: 3 / 2;
     overflow: hidden;
-    isolation: isolate;
+    border-radius: calc(var(--r-xl) - 4px);
+    background: #131318;
     container-type: inline-size;
+  }
+
+  .stage {
+    /* One `u` is one pixel of the 2880x1920 capture the layout was measured
+       from, so every value below can be read straight off that image. */
+    --u: calc(100cqw / 2880);
+    --d-bg: #131318;
+    --d-surface: #1f1f25;
+    --d-card: #2b2a31;
+    --d-card-soft: #242329;
+    --d-raised: #35343a;
+    --d-sidebar: #1b1b21;
+    --d-primary: #c2c1ff;
+    --d-on-primary: #232043;
+    --d-text: #e6e1e9;
+    --d-muted: #b9b7c0;
+    --d-faint: #86848f;
+    --d-pink: #e9b9d2;
+    position: absolute;
+    inset: 0;
+    font-family: var(--font-sans);
+    color: var(--d-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The page's focus ring is the site's accent; inside the demo it has to be
+     the shell's own. */
+  .stage :focus-visible {
+    outline-color: var(--d-primary);
+    outline-offset: calc(4 * var(--u));
+    border-radius: calc(8 * var(--u));
   }
 
   .wall {
     position: absolute;
-    inset: 0;
-    background-image: var(--hero-wallpaper, none);
-    background-size: cover;
-    background-position: center;
-    transform: scale(1.02);
+    inset: calc(17 * var(--u));
+    width: calc(100% - 34 * var(--u));
+    height: calc(100% - 34 * var(--u));
+    /* Plasma scales the wallpaper to the screen box rather than cropping it,
+       which is why the moon still sits in frame at 3:2. */
+    object-fit: fill;
+    border-radius: calc(30 * var(--u));
   }
 
-  .wall-wash {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--surface-lowest) 30%, transparent),
-      transparent 40%,
-      color-mix(in oklab, var(--surface-lowest) 55%, transparent)
-    );
-  }
-
+  /* ---- Desktop clock ------------------------------------------------ */
   .desk-clock {
     position: absolute;
-    top: clamp(0.9rem, 4cqw, 2rem);
-    left: clamp(0.9rem, 4cqw, 2rem);
-    display: grid;
-    gap: 0.1rem;
-    text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+    left: calc(470 * var(--u));
+    top: calc(96 * var(--u));
+    display: flex;
+    align-items: flex-start;
+    gap: calc(20 * var(--u));
+    pointer-events: none;
+    color: #d8d4ea;
   }
 
-  .desk-time {
-    font-size: clamp(1.6rem, 7cqw, 3.2rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
+  .dc-time {
+    font-size: calc(238 * var(--u));
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.015em;
     font-variant-numeric: tabular-nums;
-    color: #fff;
+    text-shadow: 0 calc(6 * var(--u)) calc(24 * var(--u)) rgb(60 30 70 / 0.35);
   }
 
-  .desk-date {
-    font-size: clamp(0.6rem, 1.6cqw, 0.8125rem);
-    color: rgb(255 255 255 / 0.75);
+  .dc-colon {
+    color: #d3a7c2;
+    padding: 0 calc(4 * var(--u));
   }
 
-  /* ---- Bar ------------------------------------------------------------ */
-  .bar {
-    position: absolute;
-    left: 50%;
-    bottom: clamp(0.55rem, 2cqw, 1rem);
-    translate: -50% 0;
+  .dc-mer {
+    font-size: calc(46 * var(--u));
+    font-weight: 500;
+    margin-top: calc(46 * var(--u));
+    letter-spacing: 0.02em;
+  }
+
+  .dc-rule {
+    width: calc(4 * var(--u));
+    align-self: stretch;
+    min-height: calc(200 * var(--u));
+    margin-top: calc(6 * var(--u));
+    border-radius: calc(2 * var(--u));
+    background: color-mix(in oklab, #d8d4ea 55%, transparent);
+  }
+
+  .dc-date {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: clamp(0.4rem, 2cqw, 1.25rem);
-    width: min(94%, 46rem);
-    padding: 0.32rem 0.5rem;
-    border-radius: var(--r-md);
-    background: color-mix(in oklab, var(--surface-lowest) 72%, transparent);
-    border: 1px solid color-mix(in oklab, var(--on-surface) 16%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    backdrop-filter: blur(18px) saturate(150%);
+    gap: calc(6 * var(--u));
+    padding-top: calc(2 * var(--u));
   }
 
-  .bar-zone {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-    min-width: 0;
+  .dc-month {
+    font-size: calc(44 * var(--u));
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: #cfd9f5;
   }
 
-  .bar-zone--center {
-    justify-content: center;
-  }
-
-  .bar-zone--end {
-    justify-content: flex-end;
-  }
-
-  .bar-btn,
-  .bar-clock {
-    display: grid;
-    place-items: center;
-    min-width: 30px;
-    height: 30px;
-    padding-inline: 0.35rem;
-    border-radius: var(--r-sm);
-    color: var(--on-surface);
-    transition:
-      background-color 160ms var(--ease-standard),
-      color 160ms var(--ease-standard);
-  }
-
-  .bar-btn .icon {
-    font-size: 1.05rem;
-    color: var(--primary);
-  }
-
-  .bar-btn:hover,
-  .bar-clock:hover {
-    background: color-mix(in oklab, var(--on-surface) 12%, transparent);
-  }
-
-  .bar-btn[aria-expanded='true'] {
-    background: color-mix(in oklab, var(--primary) 22%, transparent);
-  }
-
-  .bar-btn[aria-expanded='true'] .icon {
-    color: var(--primary);
-  }
-
-  .bar-clock-time {
-    font-size: var(--text-xs);
+  .dc-day {
+    font-size: calc(92 * var(--u));
+    font-weight: 400;
+    line-height: 0.9;
+    color: #dcdce8;
     font-variant-numeric: tabular-nums;
-    color: var(--on-surface);
-    padding-inline: 0.35rem;
   }
 
-  .ws-dots {
-    display: flex;
-    gap: 3px;
-    padding-inline: 0.25rem;
+  .dc-dow {
+    font-size: calc(40 * var(--u));
+    color: #c9c4e4;
   }
 
-  .ws-dots i {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: color-mix(in oklab, var(--on-surface) 34%, transparent);
-  }
-
-  .ws-dots i.is-on {
-    background: var(--primary);
-  }
-
-  .greeter {
-    font-size: var(--text-xs);
-    color: color-mix(in oklab, var(--on-surface) 70%, transparent);
-    white-space: nowrap;
-  }
-
-  .tray {
-    display: flex;
-    gap: 0.3rem;
-    color: var(--on-surface-variant);
-    padding-inline: 0.2rem;
-  }
-
-  .tray .icon {
-    font-size: 0.95rem;
-  }
-
-  /* ---- Surfaces ------------------------------------------------------- */
-  .surface {
+  /* ---- Shared surfaces ---------------------------------------------- */
+  .pane {
     position: absolute;
-    padding: clamp(0.6rem, 1.6cqw, 0.9rem);
-    border-radius: var(--r-lg);
-    background: color-mix(in oklab, var(--surface-container) 88%, transparent);
-    border: 1px solid color-mix(in oklab, var(--on-surface) 14%, transparent);
-    -webkit-backdrop-filter: blur(26px) saturate(150%);
-    backdrop-filter: blur(26px) saturate(150%);
-    box-shadow: 0 30px 60px -40px rgb(0 0 0 / 0.95);
-    transform-origin: bottom center;
-    animation: surface-in 220ms var(--ease-out) both;
+    z-index: 2;
+    border-radius: calc(36 * var(--u));
+    background: var(--d-surface);
+    box-shadow: 0 calc(18 * var(--u)) calc(50 * var(--u)) rgb(0 0 0 / 0.45);
+    overflow: hidden;
+    transform-origin: center top;
   }
 
-  @keyframes surface-in {
+  .pane[data-open='true'] {
+    animation: pane-in 220ms var(--ease-out, ease-out) both;
+  }
+
+  .pane[hidden] {
+    display: none;
+  }
+
+  @keyframes pane-in {
     from {
       opacity: 0;
-      transform: translateY(8px) scale(0.97);
+      transform: translateY(calc(14 * var(--u))) scale(0.985);
     }
   }
 
-  .surface--launcher {
-    left: 50%;
-    bottom: calc(clamp(0.55rem, 2cqw, 1rem) + 46px);
-    translate: -50% 0;
-    width: min(84%, 30rem);
+  .round-btn {
     display: grid;
-    gap: 0.5rem;
-    max-height: calc(100% - 90px);
+    place-items: center;
+    width: calc(70 * var(--u));
+    height: calc(70 * var(--u));
+    border-radius: calc(35 * var(--u));
+    background: var(--d-raised);
+    color: var(--d-text);
   }
 
-  .launcher-search {
+  .round-btn .icon {
+    font-size: calc(34 * var(--u));
+  }
+
+  .round-btn--sm {
+    width: calc(76 * var(--u));
+    height: calc(76 * var(--u));
+    border-radius: calc(38 * var(--u));
+  }
+
+  .round-btn--primary {
+    background: var(--d-primary);
+    color: var(--d-on-primary);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6 * var(--u));
+    height: calc(46 * var(--u));
+    padding: 0 calc(14 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: var(--d-raised);
+    font-size: calc(24 * var(--u));
+    color: var(--d-text);
+  }
+
+  .chip .icon {
+    font-size: calc(22 * var(--u));
+  }
+
+  /* ---- Launcher ----------------------------------------------------- */
+  .pane--launcher {
+    left: calc(745 * var(--u));
+    top: calc(873 * var(--u));
+    width: calc(1403 * var(--u));
+    height: calc(943 * var(--u));
+    background: #131318;
+    border-radius: calc(38 * var(--u));
+    overflow: visible;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: calc(30 * var(--u)) calc(44 * var(--u)) calc(30 * var(--u));
+  }
+
+  .launch-avatar {
+    position: absolute;
+    top: calc(-58 * var(--u));
+    left: 50%;
+    translate: -50% 0;
+    display: grid;
+    place-items: center;
+    width: calc(116 * var(--u));
+    height: calc(116 * var(--u));
+    border-radius: calc(58 * var(--u));
+    background: var(--d-raised);
+  }
+
+  .launch-avatar .icon {
+    font-size: calc(48 * var(--u));
+  }
+
+  .launch-head {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.5rem;
-    border-radius: var(--r-sm);
-    background: color-mix(in oklab, var(--on-surface) 8%, transparent);
-    color: var(--on-surface-variant);
+    justify-content: space-between;
+    min-height: calc(80 * var(--u));
   }
 
-  .launcher-search .icon {
-    font-size: 1rem;
+  .launch-hello {
+    font-size: calc(42 * var(--u));
+    color: var(--d-text);
   }
 
-  .launcher-input {
-    flex: 1;
-    min-width: 0;
+  .launch-tools {
+    display: flex;
+    gap: calc(14 * var(--u));
+  }
+
+  .launch-body {
+    position: relative;
+    display: grid;
+    grid-template-columns: calc(360 * var(--u)) 1fr;
+    gap: calc(30 * var(--u));
+    align-content: start;
+    padding-top: calc(18 * var(--u));
+  }
+
+  .launch-cats {
+    display: grid;
+    align-content: start;
+  }
+
+  .cat {
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    height: calc(70 * var(--u));
+    padding: 0 calc(22 * var(--u));
+    border-radius: calc(35 * var(--u));
     background: none;
     border: 0;
-    color: var(--on-surface);
+    color: var(--d-text);
     font: inherit;
-    font-size: var(--text-sm);
+    font-size: calc(34 * var(--u));
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .cat .icon {
+    font-size: calc(32 * var(--u));
+    color: var(--d-text);
+    flex: none;
+  }
+
+  .cat:hover,
+  .cat:focus-visible {
+    background: color-mix(in oklab, white 6%, transparent);
+  }
+
+  .cat.is-active {
+    background: color-mix(in oklab, white 9%, transparent);
+  }
+
+  .cat[hidden] {
+    display: none;
+  }
+
+  .launch-apps {
+    display: flex;
+    align-items: flex-start;
+    align-content: start;
+    gap: calc(30 * var(--u));
+  }
+
+  .app-tile {
+    display: grid;
+    justify-items: center;
+    align-self: start;
+    gap: calc(10 * var(--u));
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--d-text);
+    font: inherit;
+    font-size: calc(28 * var(--u));
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .app-tile[hidden] {
+    display: none;
+  }
+
+  .tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(104 * var(--u));
+    height: calc(104 * var(--u));
+    border-radius: calc(26 * var(--u));
+    background: var(--d-raised);
+  }
+
+  .tile-folder,
+  .tile-fire {
+    font-size: calc(60 * var(--u));
+  }
+
+  .tile-folder {
+    color: #9ec6ff;
+  }
+
+  .tile-fire {
+    color: #ff7a45;
+  }
+
+  .tile-heart {
+    position: absolute;
+    top: calc(6 * var(--u));
+    right: calc(6 * var(--u));
+    font-size: calc(22 * var(--u));
+    color: #9ec6ff;
+  }
+
+  .launch-empty {
+    color: var(--d-muted);
+    font-size: calc(30 * var(--u));
+  }
+
+  .launch-empty[hidden] {
+    display: none;
+  }
+
+  .launch-search {
+    display: flex;
+    align-items: center;
+    gap: calc(20 * var(--u));
+  }
+
+  .search-field {
+    position: relative;
+    flex: 1;
+    height: calc(80 * var(--u));
+    border-radius: calc(24 * var(--u));
+    border: calc(2 * var(--u)) solid color-mix(in oklab, white 26%, transparent);
+  }
+
+  .search-label {
+    position: absolute;
+    top: calc(-16 * var(--u));
+    left: calc(26 * var(--u));
+    padding: 0 calc(10 * var(--u));
+    background: #131318;
+    font-size: calc(26 * var(--u));
+    color: var(--d-text);
+  }
+
+  .search-field input {
+    width: 100%;
+    height: 100%;
+    padding: 0 calc(26 * var(--u));
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: var(--d-text);
+    font: inherit;
+    font-size: calc(30 * var(--u));
+  }
+
+  .search-field input:focus {
     outline: none;
   }
 
-  .launcher-input::placeholder {
-    color: color-mix(in oklab, var(--on-surface) 46%, transparent);
+  .search-field:focus-within {
+    border-color: var(--d-primary);
   }
 
-  kbd {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    padding: 0.1rem 0.3rem;
-    border-radius: var(--r-xs);
-    background: color-mix(in oklab, var(--on-surface) 10%, transparent);
-    color: var(--on-surface-faint);
-    white-space: nowrap;
-  }
-
-  .app-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
-    gap: 0.3rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    overflow-y: auto;
-  }
-
-  .app {
-    display: grid;
-    justify-items: center;
-    gap: 0.3rem;
-    width: 100%;
-    padding: 0.5rem 0.2rem;
-    border-radius: var(--r-sm);
-    color: var(--on-surface-variant);
-    transition:
-      background-color 150ms var(--ease-standard),
-      color 150ms var(--ease-standard);
-  }
-
-  .app:hover,
-  .app:focus-visible {
-    background: color-mix(in oklab, var(--on-surface) 10%, transparent);
-    color: var(--on-surface);
-  }
-
-  .app-icon {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: var(--r-sm);
-    background: color-mix(in oklab, var(--primary) 18%, transparent);
-    color: var(--primary);
-    font-size: 1rem;
-  }
-
-  .app-name {
-    font-size: 0.68rem;
-    line-height: 1.25;
-    text-align: center;
-    max-width: 100%;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-  }
-
-  .launcher-empty {
-    font-size: var(--text-xs);
-    color: var(--on-surface-faint);
-    padding: 0.4rem 0.2rem;
-  }
-
-  .surface--dashboard,
-  .surface--utilities {
-    right: clamp(0.55rem, 2cqw, 1rem);
-    bottom: calc(clamp(0.55rem, 2cqw, 1rem) + 46px);
-    width: min(64%, 20rem);
-    display: grid;
-    gap: 0.6rem;
-    transform-origin: bottom right;
-  }
-
-  .surface--utilities {
-    gap: 0.7rem;
-  }
-
-  /* Ends above the bar so the controls that opened it stay reachable. */
-  .surface--sidebar {
-    right: 0;
-    top: 0;
-    bottom: calc(clamp(0.55rem, 2cqw, 1rem) + 46px);
-    width: min(52%, 17rem);
-    border-radius: var(--r-lg) 0 0 var(--r-lg);
+  /* ---- Dashboard ---------------------------------------------------- */
+  .pane--dash {
+    left: calc(653 * var(--u));
+    top: calc(13 * var(--u));
+    width: calc(1592 * var(--u));
+    height: calc(959 * var(--u));
+    padding: calc(26 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u));
     display: grid;
     grid-template-rows: auto 1fr;
-    gap: 0.6rem;
-    transform-origin: right center;
   }
 
-  .surface-title {
-    font-size: var(--text-xs);
-    color: var(--on-surface-faint);
+  .dash-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    padding-bottom: calc(14 * var(--u));
+    border-bottom: calc(1 * var(--u)) solid color-mix(in oklab, white 7%, transparent);
   }
 
-  .dash-head {
+  .dash-tab {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: calc(8 * var(--u));
+    padding-bottom: calc(16 * var(--u));
+    font-size: calc(26 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .dash-tab .icon {
+    font-size: calc(32 * var(--u));
+  }
+
+  .dash-tab.is-active {
+    color: var(--d-text);
+  }
+
+  .dash-tab.is-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -50% 0;
+    width: calc(64 * var(--u));
+    height: calc(6 * var(--u));
+    border-radius: calc(3 * var(--u));
+    background: var(--d-primary);
+  }
+
+  .dash-body {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.5rem;
+    gap: calc(28 * var(--u));
+    min-height: 0;
+    padding-top: calc(16 * var(--u));
   }
 
-  .dash-time {
-    font-size: clamp(1.3rem, 4cqw, 1.9rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
+  .dash-main {
+    flex: 1;
+    display: grid;
+    grid-template-rows: 29% 1fr;
+    gap: calc(16 * var(--u));
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .dash-row {
+    display: grid;
+    gap: calc(20 * var(--u));
+    min-height: 0;
+  }
+
+  .dash-row--first {
+    grid-template-columns: 40% 1fr;
+  }
+
+  .dash-row--second {
+    grid-template-columns: 18% 1fr 15.5%;
+  }
+
+  .dcard {
+    border-radius: calc(24 * var(--u));
+    background: var(--d-card);
+    padding: calc(22 * var(--u));
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .dcard--weather {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0 calc(16 * var(--u));
+  }
+
+  .weather-icon {
+    font-size: calc(74 * var(--u));
+    grid-row: span 2;
+    color: var(--d-text);
+  }
+
+  .weather-temp {
+    font-size: calc(48 * var(--u));
+    line-height: 1.05;
+  }
+
+  .weather-sky {
+    font-size: calc(26 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .dcard--activity {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: calc(10 * var(--u));
+    overflow: hidden;
+  }
+
+  .activity-glyph {
+    position: absolute;
+    left: calc(150 * var(--u));
+    top: calc(14 * var(--u));
+    display: grid;
+    place-items: center;
+    width: calc(150 * var(--u));
+    height: calc(150 * var(--u));
+    border-radius: calc(50% 50% 48% 48% / 60% 60% 40% 40%);
+    background: color-mix(in oklab, white 8%, transparent);
+  }
+
+  .activity-glyph .icon {
+    font-size: calc(64 * var(--u));
+  }
+
+  .dcard--activity .chip {
+    justify-self: end;
+  }
+
+  .activity-line {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    justify-self: end;
+    height: calc(52 * var(--u));
+    padding: 0 calc(20 * var(--u));
+    border-radius: calc(26 * var(--u));
+    background: color-mix(in oklab, white 10%, transparent);
+    font-size: calc(26 * var(--u));
+  }
+
+  .activity-line .icon {
+    font-size: calc(26 * var(--u));
+  }
+
+  .dcard--time {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: calc(6 * var(--u));
     font-variant-numeric: tabular-nums;
   }
 
-  .dash-date {
-    font-size: var(--text-xs);
-    color: var(--on-surface-variant);
-    margin-top: 0.15rem;
+  .time-h,
+  .time-m {
+    font-size: calc(46 * var(--u));
+    line-height: 1;
+    color: var(--d-muted);
   }
 
-  .dash-mark {
-    font-size: 1.3rem;
-    color: var(--tertiary);
+  .time-pips {
+    display: flex;
+    gap: calc(6 * var(--u));
   }
 
-  .calendar {
+  .time-pips i {
+    width: calc(8 * var(--u));
+    height: calc(8 * var(--u));
+    border-radius: calc(4 * var(--u));
+    background: color-mix(in oklab, white 45%, transparent);
+  }
+
+  .time-mer {
+    font-size: calc(26 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .dcard--cal {
     display: grid;
-    gap: 0.25rem;
+    grid-template-rows: auto auto 1fr;
+    gap: calc(10 * var(--u));
+    padding: calc(16 * var(--u)) calc(20 * var(--u));
   }
 
   .cal-head {
-    font-size: 0.68rem;
-    color: var(--on-surface-variant);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    color: var(--d-text);
+  }
+
+  .cal-arrow {
+    font-size: calc(26 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .cal-title {
+    justify-self: center;
+    font-size: calc(28 * var(--u));
   }
 
   .cal-week {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 2px;
-    font-size: 0.55rem;
-    letter-spacing: 0.06em;
     text-align: center;
-    color: color-mix(in oklab, var(--on-surface-variant) 70%, transparent);
+    font-size: calc(21 * var(--u));
+    color: var(--d-muted);
   }
 
   .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 2px;
-    font-size: 0.6rem;
+    grid-auto-rows: minmax(0, 1fr);
+    align-content: stretch;
+    font-size: calc(24 * var(--u));
     font-variant-numeric: tabular-nums;
   }
 
-  .cal-grid span {
+  /* The month is built in script, so these cells carry no scope attribute and
+     the selectors have to be global. */
+  .cal-grid :global(span) {
     display: grid;
     place-items: center;
-    aspect-ratio: 1;
-    border-radius: var(--r-xs);
-    color: var(--on-surface-variant);
+    color: var(--d-text);
   }
 
-  .cal-grid .is-today {
-    background: var(--primary);
-    color: var(--on-primary);
+  .cal-grid :global(b) {
+    display: grid;
+    place-items: center;
+    width: calc(48 * var(--u));
+    height: calc(48 * var(--u));
+    font-weight: 400;
+  }
+
+  .cal-grid :global(.is-out) {
+    opacity: 0.32;
+  }
+
+  .cal-grid :global(.is-today b) {
+    background: var(--d-primary);
+    color: var(--d-on-primary);
     font-weight: 600;
+    clip-path: polygon(
+      30% 0%,
+      70% 0%,
+      100% 30%,
+      100% 70%,
+      70% 100%,
+      30% 100%,
+      0% 70%,
+      0% 30%
+    );
   }
 
-  .dash-media {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.5rem 0.55rem;
-    border-radius: var(--r-sm);
-    background: color-mix(in oklab, var(--on-surface) 7%, transparent);
-    color: var(--on-surface-variant);
-  }
-
-  .dash-media .icon {
-    font-size: 1.1rem;
-    color: var(--on-surface-faint);
-  }
-
-  .dash-media-title {
-    font-size: var(--text-xs);
-    color: var(--on-surface);
-  }
-
-  .dash-media-note {
-    font-size: 0.65rem;
-    color: var(--on-surface-faint);
-  }
-
-  .toggle-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.35rem;
-  }
-
-  .toggle {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.5rem;
-    border-radius: var(--r-sm);
-    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
-    font-size: 0.68rem;
-    color: var(--on-surface-variant);
-    text-align: left;
-    transition:
-      background-color 160ms var(--ease-standard),
-      border-color 160ms var(--ease-standard),
-      color 160ms var(--ease-standard);
-  }
-
-  .toggle .icon {
-    font-size: 0.95rem;
-  }
-
-  .toggle[aria-pressed='true'] {
-    background: color-mix(in oklab, var(--primary) 26%, transparent);
-    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
-    color: var(--on-surface);
-  }
-
-  .toggle[aria-pressed='true'] .icon {
-    color: var(--primary);
-  }
-
-  .timer {
-    display: grid;
-    gap: 0.4rem;
-  }
-
-  .timer-value {
-    font-family: var(--font-mono);
-    font-size: 1.1rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--on-surface);
-  }
-
-  .timer-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-  }
-
-  .chip-btn {
-    height: 24px;
-    padding-inline: 0.45rem;
-    border-radius: var(--r-xs);
-    border: 1px solid color-mix(in oklab, var(--on-surface) 14%, transparent);
-    font-size: 0.65rem;
-    color: var(--on-surface-variant);
-  }
-
-  .chip-btn:hover {
-    color: var(--on-surface);
-    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
-  }
-
-  .chip-btn--accent {
-    background: color-mix(in oklab, var(--primary) 22%, transparent);
-    border-color: transparent;
-    color: var(--on-surface);
-  }
-
-  .side-tabs {
-    display: flex;
-    gap: 0.2rem;
-  }
-
-  .side-tab {
-    padding: 0.3rem 0.5rem;
-    border-radius: var(--r-xs);
-    font-size: 0.68rem;
-    color: var(--on-surface-faint);
-  }
-
-  .side-tab.is-on {
-    background: color-mix(in oklab, var(--on-surface) 10%, transparent);
-    color: var(--on-surface);
-  }
-
-  .side-body {
+  .dcard--rings {
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: 0.4rem;
-    text-align: center;
-    padding: 0.5rem;
+    gap: calc(18 * var(--u));
   }
 
-  .side-mark {
-    font-size: 1.6rem;
-    color: color-mix(in oklab, var(--on-surface) 34%, transparent);
+  .ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(96 * var(--u));
+    height: calc(96 * var(--u));
+    border-radius: calc(48 * var(--u));
+    background: color-mix(in oklab, white 6%, transparent);
   }
 
-  .side-title {
-    font-size: var(--text-sm);
-    color: var(--on-surface);
-  }
-
-  .side-note {
-    font-size: 0.68rem;
-    line-height: 1.5;
-    color: var(--on-surface-faint);
-    max-width: 22ch;
-  }
-
-  /* ---- Lock ----------------------------------------------------------- */
-  .lock {
+  .ring-arc {
     position: absolute;
     inset: 0;
-    z-index: 5;
+    border-radius: inherit;
+    border: calc(6 * var(--u)) solid transparent;
+    border-top-color: var(--d-primary);
+    border-right-color: color-mix(in oklab, var(--d-primary) 55%, transparent);
+    rotate: -35deg;
+  }
+
+  .ring .icon {
+    font-size: calc(34 * var(--u));
+    color: var(--d-text);
+  }
+
+  .dcard--media {
+
+    flex: none;
+
+    width: calc(381 * var(--u));
+
     display: grid;
-    place-content: center;
     justify-items: center;
-    gap: 0.35rem;
-    background: color-mix(in oklab, var(--surface-lowest) 44%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(130%);
-    backdrop-filter: blur(18px) saturate(130%);
+    align-content: space-between;
+    padding: calc(26 * var(--u)) calc(22 * var(--u));
   }
 
-  .lock-time {
-    font-size: clamp(2.2rem, 9cqw, 4rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
-    color: #fff;
+  .cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(200 * var(--u));
+    height: calc(200 * var(--u));
   }
 
-  .lock-date {
-    font-size: clamp(0.65rem, 1.8cqw, 0.8125rem);
-    color: rgb(255 255 255 / 0.72);
+  .cover-ring {
+    position: absolute;
+    inset: calc(-8 * var(--u));
+    border-radius: calc(50%);
+    border: calc(4 * var(--u)) solid color-mix(in oklab, white 16%, transparent);
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    rotate: 40deg;
   }
 
-  .lock-pill {
+  .cover-box {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    padding: calc(22 * var(--u)) calc(24 * var(--u));
+    border-radius: calc(26 * var(--u));
+    background: color-mix(in oklab, white 10%, transparent);
+  }
+
+  .cover-box .icon {
+    font-size: calc(46 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .cover-bars {
+    display: flex;
+    gap: calc(4 * var(--u));
+  }
+
+  .cover-bars i {
+    width: calc(5 * var(--u));
+    height: calc(42 * var(--u));
+    border-radius: calc(3 * var(--u));
+    background: var(--d-muted);
+  }
+
+  .media-title {
+    font-size: calc(30 * var(--u));
+    color: var(--d-text);
+  }
+
+  .media-controls {
+    display: flex;
+    align-items: center;
+    gap: calc(16 * var(--u));
+  }
+
+  .media-controls .icon {
+    display: grid;
+    place-items: center;
+    width: calc(62 * var(--u));
+    height: calc(62 * var(--u));
+    border-radius: calc(31 * var(--u));
+    background: color-mix(in oklab, white 8%, transparent);
+    font-size: calc(28 * var(--u));
+    color: var(--d-muted);
+  }
+
+  /* ---- Utilities ---------------------------------------------------- */
+  .pane--util {
+    right: calc(32 * var(--u));
+    top: calc(30 * var(--u));
+    width: calc(674 * var(--u));
+    padding: calc(22 * var(--u));
+    display: grid;
+    gap: calc(22 * var(--u));
+    border-radius: calc(34 * var(--u));
+  }
+
+  .ucard {
+    display: flex;
+    align-items: center;
+    gap: calc(22 * var(--u));
+    padding: calc(20 * var(--u)) calc(24 * var(--u));
+    border-radius: calc(24 * var(--u));
+    background: var(--d-card-soft);
+  }
+
+  .ucard-badge {
+    display: grid;
+    place-items: center;
+    width: calc(92 * var(--u));
+    height: calc(92 * var(--u));
+    border-radius: calc(46 * var(--u));
+    background: var(--d-raised);
+    flex: none;
+  }
+
+  .ucard-badge .icon {
+    font-size: calc(42 * var(--u));
+  }
+
+  .ucard-text {
+    display: grid;
+    gap: calc(4 * var(--u));
+    min-width: 0;
+  }
+
+  .ucard-title {
+    font-size: calc(34 * var(--u));
+    color: var(--d-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ucard-sub {
+    font-size: calc(28 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .ucard-sub--icons {
+    display: flex;
+    gap: calc(14 * var(--u));
+  }
+
+  .ucard-sub--icons .icon {
+    font-size: calc(26 * var(--u));
+  }
+
+  .ucard-plus {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: calc(56 * var(--u));
+    height: calc(56 * var(--u));
+    border-radius: calc(28 * var(--u));
+    background: color-mix(in oklab, white 10%, transparent);
+    border: 0;
+    color: var(--d-text);
+    cursor: pointer;
+  }
+
+  .ucard-plus .icon {
+    font-size: calc(30 * var(--u));
+  }
+
+  .ucard-plus:hover {
+    background: color-mix(in oklab, white 16%, transparent);
+  }
+
+  .split {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--u));
+  }
+
+  .split-main,
+  .split-more {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    margin-top: 1rem;
-    padding: 0.5rem 1rem;
-    border-radius: var(--r-full);
-    background: color-mix(in oklab, var(--on-surface) 92%, transparent);
-    color: var(--surface-lowest);
-    font-size: var(--text-sm);
+    gap: calc(10 * var(--u));
+    height: calc(66 * var(--u));
+    padding: 0 calc(26 * var(--u));
+    background: var(--d-primary);
+    color: var(--d-on-primary);
+    font-size: calc(28 * var(--u));
     font-weight: 500;
-    animation: pill-in 260ms var(--ease-out) both;
   }
 
-  @keyframes pill-in {
+  .split-main {
+    border-radius: calc(20 * var(--u)) 0 0 calc(20 * var(--u));
+  }
+
+  .split-more {
+    padding: 0 calc(18 * var(--u));
+    border-radius: 0 calc(20 * var(--u)) calc(20 * var(--u)) 0;
+  }
+
+  .split-main .icon,
+  .split-more .icon {
+    font-size: calc(26 * var(--u));
+  }
+
+  .ucard--toggles {
+    display: grid;
+    gap: calc(18 * var(--u));
+  }
+
+  .ucard-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ucard-tune {
+    font-size: calc(30 * var(--u));
+    color: var(--d-text);
+  }
+
+  .toggles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(14 * var(--u));
+  }
+
+  .toggle {
+    display: grid;
+    place-items: center;
+    height: calc(84 * var(--u));
+    border: 0;
+    border-radius: calc(24 * var(--u));
+    background: var(--d-card);
+    color: var(--d-muted);
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease;
+  }
+
+  .toggle .icon {
+    font-size: calc(34 * var(--u));
+  }
+
+  .toggle.is-on {
+    background: var(--d-primary);
+    color: var(--d-on-primary);
+  }
+
+  .toggle:hover {
+    filter: brightness(1.08);
+  }
+
+  .pages {
+    display: flex;
+    justify-content: center;
+    gap: calc(8 * var(--u));
+  }
+
+  .pages i {
+    width: calc(8 * var(--u));
+    height: calc(8 * var(--u));
+    border-radius: calc(4 * var(--u));
+    background: color-mix(in oklab, white 22%, transparent);
+  }
+
+  .pages i.is-active {
+    width: calc(34 * var(--u));
+    background: var(--d-text);
+  }
+
+  /* ---- Sidebar ------------------------------------------------------ */
+  .pane--side {
+    right: calc(32 * var(--u));
+    top: calc(17 * var(--u));
+    bottom: calc(17 * var(--u));
+    width: calc(708 * var(--u));
+    background: var(--d-sidebar);
+    border-radius: calc(28 * var(--u));
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    transform-origin: right top;
+  }
+
+  .side-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    align-items: end;
+    gap: calc(6 * var(--u));
+    padding: calc(20 * var(--u)) calc(20 * var(--u)) 0;
+  }
+
+  .side-tab {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: calc(10 * var(--u));
+    padding-bottom: calc(18 * var(--u));
+    font-size: calc(28 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .side-tab .icon {
+    font-size: calc(32 * var(--u));
+  }
+
+  .side-tab.is-active {
+    color: var(--d-text);
+  }
+
+  .side-tab.is-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -50% 0;
+    width: calc(96 * var(--u));
+    height: calc(6 * var(--u));
+    border-radius: calc(3 * var(--u));
+    background: var(--d-primary);
+  }
+
+  .side-gear {
+    font-size: calc(30 * var(--u));
+    color: var(--d-muted);
+    align-self: center;
+    padding-bottom: calc(18 * var(--u));
+  }
+
+  .side-head {
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    padding: calc(18 * var(--u)) calc(26 * var(--u));
+  }
+
+  .side-count {
+    font-size: calc(34 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .side-clear {
+    margin-left: auto;
+    font-size: calc(30 * var(--u));
+    color: var(--d-text);
+  }
+
+  .side-list {
+    display: grid;
+    gap: calc(14 * var(--u));
+    align-content: start;
+    padding: 0 calc(26 * var(--u));
+    overflow: hidden;
+  }
+
+  .notif {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: calc(20 * var(--u));
+    padding: calc(18 * var(--u)) calc(20 * var(--u));
+    border-radius: calc(20 * var(--u));
+    background: color-mix(in oklab, white 4%, transparent);
+  }
+
+  .notif-badge {
+    display: grid;
+    place-items: center;
+    width: calc(78 * var(--u));
+    height: calc(78 * var(--u));
+    border-radius: calc(39 * var(--u));
+    background: radial-gradient(circle at 50% 45%, #ffb765, #e2751b 70%);
+    box-shadow: 0 0 0 calc(4 * var(--u)) color-mix(in oklab, white 12%, transparent);
+    color: #3a1b00;
+  }
+
+  .notif-badge .icon {
+    font-size: calc(40 * var(--u));
+  }
+
+  .notif-main {
+    display: grid;
+    gap: calc(6 * var(--u));
+    min-width: 0;
+  }
+
+  .notif-top {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+  }
+
+  .notif-app {
+    font-size: calc(30 * var(--u));
+  }
+
+  .notif-age {
+    margin-left: auto;
+    font-size: calc(26 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .chip--count {
+    height: calc(44 * var(--u));
+    background: color-mix(in oklab, white 12%, transparent);
+    font-size: calc(26 * var(--u));
+  }
+
+  .notif-x {
+    font-size: calc(26 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .notif-body {
+    display: flex;
+    gap: calc(10 * var(--u));
+    font-size: calc(28 * var(--u));
+    min-width: 0;
+  }
+
+  .notif-body span:first-child {
+    color: var(--d-text);
+    white-space: nowrap;
+  }
+
+  .notif-more {
+    color: var(--d-faint);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .side-mode {
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    margin: 0 calc(26 * var(--u)) calc(26 * var(--u));
+    padding: calc(18 * var(--u)) calc(22 * var(--u));
+    border-radius: calc(22 * var(--u));
+    background: color-mix(in oklab, white 6%, transparent);
+  }
+
+  .side-mode > .icon {
+    font-size: calc(38 * var(--u));
+    color: var(--d-text);
+  }
+
+  .side-mode-text {
+    display: grid;
+  }
+
+  .side-mode-title {
+    font-size: calc(28 * var(--u));
+  }
+
+  .side-mode-sub {
+    font-size: calc(24 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .side-mode-x {
+    margin-left: auto;
+    font-size: calc(26 * var(--u));
+    color: var(--d-muted);
+  }
+
+  /* ---- Bar ---------------------------------------------------------- */
+  .bar {
+    position: absolute;
+    left: calc(36 * var(--u));
+    right: calc(24 * var(--u));
+    bottom: calc(19 * var(--u));
+    height: calc(68 * var(--u));
+    display: flex;
+    align-items: center;
+  }
+
+  .bar-left {
+    display: flex;
+    align-items: center;
+    gap: calc(16 * var(--u));
+  }
+
+  .bar-logo {
+    display: grid;
+    place-items: center;
+    width: calc(44 * var(--u));
+    height: calc(44 * var(--u));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #f0c6dc;
+    cursor: pointer;
+    border-radius: calc(10 * var(--u));
+  }
+
+  .bar-logo svg {
+    width: calc(32 * var(--u));
+    height: calc(32 * var(--u));
+  }
+
+  .bar-logo:hover {
+    color: #ffd9ea;
+  }
+
+  .ws {
+    display: flex;
+    align-items: center;
+    gap: calc(22 * var(--u));
+    height: calc(54 * var(--u));
+    padding: 0 calc(14 * var(--u));
+    border-radius: calc(27 * var(--u));
+    background: var(--d-surface);
+    margin-left: calc(10 * var(--u));
+  }
+
+  .ws-active {
+    display: grid;
+    place-items: center;
+    width: calc(44 * var(--u));
+    height: calc(44 * var(--u));
+    border-radius: calc(22 * var(--u));
+    background: var(--d-primary);
+  }
+
+  .ws-active i {
+    width: calc(18 * var(--u));
+    height: calc(18 * var(--u));
+    border-radius: calc(5 * var(--u));
+    background: #47467a;
+    rotate: 45deg;
+  }
+
+  .ws-dot {
+    width: calc(10 * var(--u));
+    height: calc(10 * var(--u));
+    border-radius: calc(5 * var(--u));
+    background: #47464f;
+  }
+
+  .greeter {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    margin-left: calc(14 * var(--u));
+    font-size: calc(30 * var(--u));
+    color: var(--d-text);
+  }
+
+  .greeter .icon {
+    font-size: calc(32 * var(--u));
+  }
+
+  .dock {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    height: calc(54 * var(--u));
+    padding: 0 calc(10 * var(--u));
+    border-radius: calc(27 * var(--u));
+    background: var(--d-surface);
+  }
+
+  .dock-item {
+    display: grid;
+    place-items: center;
+    width: calc(40 * var(--u));
+    height: calc(40 * var(--u));
+    border-radius: calc(12 * var(--u));
+    background: color-mix(in oklab, white 10%, transparent);
+  }
+
+  .dock-item .icon {
+    font-size: calc(26 * var(--u));
+  }
+
+  .dock-item--folder {
+    color: #9ec6ff;
+  }
+
+  .dock-item--fire {
+    color: #ff7a45;
+  }
+
+  .bar-right {
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    margin-left: auto;
+  }
+
+  .bar-icon {
+    display: grid;
+    place-items: center;
+    color: var(--d-text);
+  }
+
+  .bar-icon .icon {
+    font-size: calc(32 * var(--u));
+  }
+
+  .bar-icon--game {
+    color: #7feae1;
+  }
+
+  .bar-icon--power {
+    color: var(--d-pink);
+  }
+
+  .bar-clock {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--d-pink);
+    font: inherit;
+    font-size: calc(32 * var(--u));
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .bar-clock .icon {
+    font-size: calc(28 * var(--u));
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    height: calc(54 * var(--u));
+    padding: 0 calc(6 * var(--u));
+    border-radius: calc(27 * var(--u));
+    background: var(--d-surface);
+    color: var(--d-text);
+  }
+
+  .status-btn {
+    display: flex;
+    align-items: center;
+    gap: calc(20 * var(--u));
+    height: 100%;
+    padding: 0 calc(14 * var(--u));
+    border: 0;
+    border-radius: calc(24 * var(--u));
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .status-btn .icon {
+    font-size: calc(26 * var(--u));
+  }
+
+  .status-btn:hover,
+  .bar-clock:hover,
+  .bar-logo:hover {
+    color: var(--d-primary);
+  }
+
+  .bar-clock:hover {
+    color: #ffd9ea;
+  }
+
+  /* ---- The reader's settings --------------------------------------- */
+  @media (prefers-reduced-motion: reduce) {
+    .pane[data-open='true'] {
+      animation: pane-fade 120ms linear both;
+    }
+
+    .toggle {
+      transition: none;
+    }
+  }
+
+  @keyframes pane-fade {
     from {
       opacity: 0;
-      transform: scale(0.9);
-    }
-  }
-
-  .lock-pill .icon {
-    font-size: 1rem;
-  }
-
-  .demo-foot {
-    margin-top: 1rem;
-    font-size: var(--text-xs);
-    color: var(--on-surface-faint);
-    max-width: 62ch;
-  }
-
-  @container (max-width: 560px) {
-    .surface--launcher,
-    .surface--dashboard,
-    .surface--utilities {
-      width: 94%;
-      left: 3%;
-      right: 3%;
-      translate: 0 0;
-      transform-origin: bottom center;
-    }
-
-    .surface--sidebar {
-      width: 84%;
-    }
-
-    .greeter,
-    .ws-dots {
-      display: none;
-    }
-  }
-
-  /* A 16:10 screen at phone width is 200px tall, which leaves no room to use a
-     panel. Turn the frame portrait while it is this narrow so the desktop still
-     has a middle to open things into. */
-  @media (max-width: 640px) {
-    .screen {
-      aspect-ratio: 4 / 5;
-    }
-
-    .bar {
-      width: 96%;
     }
   }
 
   @media (prefers-reduced-transparency: reduce) {
+    .pane,
     .bar,
-    .surface,
-    .lock {
-      background: var(--surface-container);
-      -webkit-backdrop-filter: none;
+    .status,
+    .ws,
+    .dock {
       backdrop-filter: none;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .surface,
-    .lock-pill {
-      animation: surface-fade 120ms linear both;
+  /* Under 900px a 2880-wide desktop cannot be read: the bar would be 8px tall.
+     The frame goes portrait, the unit is rebased so the shell's own text lands
+     around 15px, and the panels fill the screen one at a time. */
+  @media (max-width: 1024px) {
+    .frame {
+      max-width: 34rem;
+      margin-inline: auto;
+    }
+
+    .screen {
+      aspect-ratio: 4 / 5;
+    }
+
+    .stage {
+      --u: calc(100cqw / 620);
+    }
+
+    .wall {
+      inset: calc(8 * var(--u));
+      width: calc(100% - 16 * var(--u));
+      height: calc(100% - 16 * var(--u));
+      object-fit: cover;
+      border-radius: calc(16 * var(--u));
+    }
+
+    .desk-clock {
+      left: calc(26 * var(--u));
+      top: calc(18 * var(--u));
+    }
+
+    .dc-time {
+      font-size: calc(130 * var(--u));
+    }
+
+    .dc-mer,
+    .dc-rule,
+    .dc-date {
+      display: none;
+    }
+
+    .pane--launcher,
+    .pane--dash,
+    .pane--util,
+    .pane--side {
+      left: calc(16 * var(--u));
+      right: calc(16 * var(--u));
+      top: calc(78 * var(--u));
+      bottom: calc(84 * var(--u));
+      width: auto;
+      height: auto;
+      border-radius: calc(24 * var(--u));
+    }
+
+    /* Launcher */
+    .pane--launcher {
+      padding: calc(20 * var(--u));
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .launch-avatar {
+      top: calc(-42 * var(--u));
+      width: calc(84 * var(--u));
+      height: calc(84 * var(--u));
+      border-radius: calc(42 * var(--u));
+    }
+
+    .launch-avatar .icon {
+      font-size: calc(38 * var(--u));
+    }
+
+    .launch-hello {
+      font-size: calc(32 * var(--u));
+    }
+
+    .round-btn {
+      width: calc(52 * var(--u));
+      height: calc(52 * var(--u));
+      border-radius: calc(26 * var(--u));
+    }
+
+    .round-btn .icon {
+      font-size: calc(26 * var(--u));
+    }
+
+    .launch-body {
+      grid-template-columns: calc(300 * var(--u)) 1fr;
+      gap: calc(16 * var(--u));
+    }
+
+    .cat {
+      height: calc(52 * var(--u));
+      padding: 0 calc(14 * var(--u));
+      font-size: calc(26 * var(--u));
+    }
+
+    .cat .icon {
+      font-size: calc(24 * var(--u));
+    }
+
+    .tile {
+      width: calc(78 * var(--u));
+      height: calc(78 * var(--u));
+      border-radius: calc(20 * var(--u));
+    }
+
+    .tile-folder,
+    .tile-fire {
+      font-size: calc(44 * var(--u));
+    }
+
+    .app-tile {
+      font-size: calc(22 * var(--u));
+    }
+
+    .launch-apps {
+      flex-direction: column;
+      gap: calc(14 * var(--u));
+    }
+
+    .launch-search {
+      gap: calc(12 * var(--u));
+    }
+
+    .round-btn--sm {
+      width: calc(56 * var(--u));
+      height: calc(56 * var(--u));
+      border-radius: calc(28 * var(--u));
+    }
+
+    .search-field {
+      height: calc(58 * var(--u));
+    }
+
+    .search-label {
+      font-size: calc(20 * var(--u));
+      top: calc(-11 * var(--u));
+    }
+
+    .search-field input {
+      font-size: calc(24 * var(--u));
+    }
+
+    /* Dashboard */
+    .pane--dash {
+      padding: calc(14 * var(--u));
+    }
+
+    .dash-tabs {
+      padding-bottom: calc(8 * var(--u));
+    }
+
+    .dash-tab {
+      font-size: calc(18 * var(--u));
+      gap: calc(4 * var(--u));
+      padding-bottom: calc(10 * var(--u));
+    }
+
+    .dash-tab .icon {
+      font-size: calc(22 * var(--u));
+    }
+
+    .dash-tab.is-active::after {
+      width: calc(40 * var(--u));
+      height: calc(4 * var(--u));
+    }
+
+    .dash-body {
+      gap: 0;
+      padding-top: calc(10 * var(--u));
+    }
+
+    .dash-main {
+      grid-template-rows: auto 1fr;
+      gap: calc(10 * var(--u));
+    }
+
+    .dash-row {
+      gap: calc(10 * var(--u));
+    }
+
+    .dash-row--first {
+      grid-template-columns: 1fr 1.5fr;
+    }
+
+    .dash-row--second {
+      grid-template-columns: calc(96 * var(--u)) 1fr calc(96 * var(--u));
+    }
+
+    .dcard {
+      padding: calc(12 * var(--u));
+      border-radius: calc(16 * var(--u));
+    }
+
+    .dcard--media {
+      display: none;
+    }
+
+    .weather-icon {
+      font-size: calc(44 * var(--u));
+    }
+
+    .weather-temp {
+      font-size: calc(30 * var(--u));
+    }
+
+    .weather-sky,
+    .activity-line,
+    .media-title {
+      font-size: calc(18 * var(--u));
+    }
+
+    .activity-glyph {
+      left: calc(60 * var(--u));
+      top: 0;
+      width: calc(90 * var(--u));
+      height: calc(90 * var(--u));
+    }
+
+    .activity-glyph .icon {
+      font-size: calc(40 * var(--u));
+    }
+
+    .activity-line {
+      height: calc(34 * var(--u));
+      padding: 0 calc(12 * var(--u));
+      border-radius: calc(17 * var(--u));
+    }
+
+    .activity-line .icon,
+    .chip .icon {
+      font-size: calc(16 * var(--u));
+    }
+
+    .chip {
+      height: calc(30 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+
+    .time-h,
+    .time-m {
+      font-size: calc(30 * var(--u));
+    }
+
+    .time-pips i {
+      width: calc(5 * var(--u));
+      height: calc(5 * var(--u));
+    }
+
+    .time-mer,
+    .cal-title {
+      font-size: calc(18 * var(--u));
+    }
+
+    .cal-head .icon,
+    .cal-arrow {
+      font-size: calc(18 * var(--u));
+    }
+
+    .cal-week {
+      font-size: calc(14 * var(--u));
+    }
+
+    .cal-grid {
+      font-size: calc(16 * var(--u));
+    }
+
+    .cal-grid :global(b) {
+      width: calc(32 * var(--u));
+      height: calc(32 * var(--u));
+    }
+
+    .dcard--rings {
+      gap: calc(10 * var(--u));
+    }
+
+    .ring {
+      width: calc(62 * var(--u));
+      height: calc(62 * var(--u));
+    }
+
+    .ring .icon {
+      font-size: calc(22 * var(--u));
+    }
+
+    .ring-arc {
+      border-width: calc(4 * var(--u));
+    }
+
+    /* Utilities */
+    .pane--util {
+      padding: calc(14 * var(--u));
+      gap: calc(12 * var(--u));
+    }
+
+    .ucard {
+      padding: calc(12 * var(--u)) calc(14 * var(--u));
+      gap: calc(12 * var(--u));
+      border-radius: calc(16 * var(--u));
+    }
+
+    .ucard-badge {
+      width: calc(58 * var(--u));
+      height: calc(58 * var(--u));
+      border-radius: calc(29 * var(--u));
+    }
+
+    .ucard-badge .icon {
+      font-size: calc(26 * var(--u));
+    }
+
+    .ucard-title {
+      font-size: calc(22 * var(--u));
+    }
+
+    .ucard-sub {
+      font-size: calc(18 * var(--u));
+    }
+
+    .split-main,
+    .split-more {
+      height: calc(42 * var(--u));
+      font-size: calc(18 * var(--u));
+      padding: 0 calc(14 * var(--u));
+    }
+
+    .split-main .icon,
+    .split-more .icon {
+      font-size: calc(18 * var(--u));
+    }
+
+    .ucard--toggles {
+      gap: calc(10 * var(--u));
+    }
+
+    .toggle {
+      height: calc(54 * var(--u));
+      border-radius: calc(16 * var(--u));
+    }
+
+    .toggle .icon {
+      font-size: calc(22 * var(--u));
+    }
+
+    /* Sidebar */
+    .side-tabs {
+      padding: calc(12 * var(--u)) calc(12 * var(--u)) 0;
+    }
+
+    .side-tab {
+      font-size: calc(18 * var(--u));
+      gap: calc(6 * var(--u));
+      padding-bottom: calc(10 * var(--u));
+    }
+
+    .side-tab .icon {
+      font-size: calc(22 * var(--u));
+    }
+
+    .side-tab.is-active::after {
+      width: calc(60 * var(--u));
+      height: calc(4 * var(--u));
+    }
+
+    .side-gear {
+      font-size: calc(20 * var(--u));
+    }
+
+    .side-head {
+      padding: calc(10 * var(--u)) calc(16 * var(--u));
+      gap: calc(10 * var(--u));
+    }
+
+    .side-count {
+      font-size: calc(22 * var(--u));
+    }
+
+    .side-clear {
+      font-size: calc(18 * var(--u));
+    }
+
+    .side-list {
+      padding: 0 calc(16 * var(--u));
+      gap: calc(8 * var(--u));
+    }
+
+    .notif {
+      padding: calc(10 * var(--u)) calc(12 * var(--u));
+      gap: calc(10 * var(--u));
+    }
+
+    .notif-badge {
+      width: calc(48 * var(--u));
+      height: calc(48 * var(--u));
+      border-radius: calc(24 * var(--u));
+    }
+
+    .notif-badge .icon {
+      font-size: calc(24 * var(--u));
+    }
+
+    .notif-app,
+    .notif-body {
+      font-size: calc(18 * var(--u));
+    }
+
+    .notif-age,
+    .chip--count,
+    .notif-x {
+      font-size: calc(16 * var(--u));
+    }
+
+    .chip--count {
+      height: calc(28 * var(--u));
+    }
+
+    .side-mode {
+      margin: 0 calc(16 * var(--u)) calc(16 * var(--u));
+      padding: calc(10 * var(--u)) calc(12 * var(--u));
+    }
+
+    .side-mode > .icon {
+      font-size: calc(24 * var(--u));
+    }
+
+    .side-mode-title {
+      font-size: calc(18 * var(--u));
+    }
+
+    .side-mode-sub {
+      font-size: calc(15 * var(--u));
+    }
+
+    /* Bar */
+    .bar {
+      left: calc(14 * var(--u));
+      right: calc(10 * var(--u));
+      bottom: calc(8 * var(--u));
+      height: calc(58 * var(--u));
+    }
+
+    /* The dock is centred, so on a narrow bar it would sit on top of the tray.
+       The app icons live in the launcher here instead. */
+    .dock,
+    .bar-icon--game {
+      display: none;
+    }
+
+    .ws,
+    .greeter {
+      display: none;
+    }
+
+    .bar-left {
+      gap: 0;
+    }
+
+    .bar-logo svg {
+      width: calc(40 * var(--u));
+      height: calc(40 * var(--u));
+    }
+
+    .dock {
+      height: calc(44 * var(--u));
+      padding: 0 calc(6 * var(--u));
+      gap: calc(6 * var(--u));
+    }
+
+    .dock-item {
+      width: calc(32 * var(--u));
+      height: calc(32 * var(--u));
+      border-radius: calc(9 * var(--u));
+    }
+
+    .dock-item .icon {
+      font-size: calc(20 * var(--u));
+    }
+
+    .bar-right {
+      gap: calc(10 * var(--u));
+    }
+
+    .bar-icon .icon {
+      font-size: calc(24 * var(--u));
+    }
+
+    .bar-clock,
+    .bar-clock span:last-child {
+      font-size: calc(24 * var(--u));
+    }
+
+    .bar-clock .icon {
+      font-size: calc(20 * var(--u));
+    }
+
+    .status {
+      height: calc(44 * var(--u));
+      padding: 0 calc(4 * var(--u));
+    }
+
+    .status-btn {
+      padding: 0 calc(8 * var(--u));
+      gap: calc(12 * var(--u));
+    }
+
+    .status-btn .icon {
+      font-size: calc(20 * var(--u));
     }
   }
 
-  @keyframes surface-fade {
-    from {
-      opacity: 0;
+  @media (max-width: 420px) {
+    .dock,
+    .bar-icon--game {
+      display: none;
     }
   }
 </style>
