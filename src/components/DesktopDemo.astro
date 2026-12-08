@@ -46,7 +46,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
           </div>
 
           <!-- Launcher ------------------------------------------------- -->
-          <div class="pane pane--launcher" data-surface="launcher" hidden>
+          <div class="pane pane--launcher" data-surface="launcher" id="demo-launcher" hidden>
             <span class="launch-avatar" aria-hidden="true"><span class="icon">person</span></span>
 
             <div class="launch-head">
@@ -118,7 +118,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
           </div>
 
           <!-- Dashboard ------------------------------------------------ -->
-          <div class="pane pane--dash" data-surface="dashboard" hidden>
+          <div class="pane pane--dash" data-surface="dashboard" id="demo-dashboard" hidden>
             <div class="dash-tabs" role="group" aria-label="Dashboard tabs">
               <span class="dash-tab is-active"><span class="icon" aria-hidden="true">dashboard</span>Dashboard</span>
               <span class="dash-tab"><span class="icon" aria-hidden="true">library_music</span>Media</span>
@@ -189,7 +189,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
           </div>
 
           <!-- Utilities ------------------------------------------------ -->
-          <div class="pane pane--util" data-surface="utilities" hidden>
+          <div class="pane pane--util" data-surface="utilities" id="demo-utilities" hidden>
             <div class="ucard ucard--timers">
               <span class="ucard-badge" aria-hidden="true"><span class="icon">timer</span></span>
               <span class="ucard-text">
@@ -246,7 +246,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
           </div>
 
           <!-- Sidebar -------------------------------------------------- -->
-          <div class="pane pane--side" data-surface="sidebar" hidden>
+          <div class="pane pane--side" data-surface="sidebar" id="demo-sidebar" hidden>
             <div class="side-tabs" role="group" aria-label="Sidebar tabs">
               <span class="side-tab is-active"><span class="icon" aria-hidden="true">notifications</span>Notifications</span>
               <span class="side-tab"><span class="icon" aria-hidden="true">smart_toy</span>AI Assistant</span>
@@ -306,7 +306,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
           <!-- Bar ------------------------------------------------------ -->
           <div class="bar">
             <div class="bar-left">
-              <button class="bar-logo" type="button" data-open="launcher" aria-label="Open the launcher">
+              <button class="bar-logo" type="button" data-open="launcher" aria-controls="demo-launcher" aria-label="Open the launcher">
                 <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
                   <path
                     d="M25 8.6a11.4 11.4 0 1 0 0 14.8"
@@ -344,16 +344,16 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
               <span class="bar-icon" aria-hidden="true"><span class="icon">expand_less</span></span>
               <span class="bar-icon bar-icon--game" aria-hidden="true"><span class="icon">sports_esports</span></span>
 
-              <button class="bar-clock" type="button" data-open="dashboard" aria-label="Open the dashboard">
+              <button class="bar-clock" type="button" data-open="dashboard" aria-controls="demo-dashboard" aria-label="Open the dashboard">
                 <span class="icon" aria-hidden="true">calendar_today</span>
                 <span data-bar-time>03 : 18 pm</span>
               </button>
 
               <span class="status">
-                <button class="status-btn" type="button" data-open="sidebar" aria-label="Open the sidebar">
+                <button class="status-btn" type="button" data-open="sidebar" aria-controls="demo-sidebar" aria-label="Open the sidebar">
                   <span class="icon" aria-hidden="true">notifications</span>
                 </button>
-                <button class="status-btn status-btn--wide" type="button" data-open="utilities" aria-label="Open quick settings">
+                <button class="status-btn status-btn--wide" type="button" data-open="utilities" aria-controls="demo-utilities" aria-label="Open quick settings">
                   <span class="icon" aria-hidden="true">wifi</span>
                   <span class="icon" aria-hidden="true">battery_full</span>
                   <span class="icon" aria-hidden="true">content_paste</span>
