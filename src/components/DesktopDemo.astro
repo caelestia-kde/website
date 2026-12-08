@@ -442,13 +442,13 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
           <div class="pane pane--side" data-surface="sidebar" id="demo-sidebar" hidden>
             <div class="side-tabs" role="tablist" aria-label="Sidebar tabs">
               <button class="side-tab" type="button" role="tab" id="st-notifs" aria-controls="sp-notifs" aria-selected="true" data-stab="notifs">
-                <span class="icon" aria-hidden="true">notifications</span>Notifications
+                <span class="icon" aria-hidden="true">notifications</span><span class="side-tab-label">Notifications</span>
               </button>
               <button class="side-tab" type="button" role="tab" id="st-ai" aria-controls="sp-ai" aria-selected="false" tabindex="-1" data-stab="ai">
-                <span class="icon" aria-hidden="true">smart_toy</span>AI Assistant
+                <span class="icon" aria-hidden="true">smart_toy</span><span class="side-tab-label">AI Assistant</span>
               </button>
               <button class="side-tab" type="button" role="tab" id="st-news" aria-controls="sp-news" aria-selected="false" tabindex="-1" data-stab="news">
-                <span class="icon" aria-hidden="true">newspaper</span>News
+                <span class="icon" aria-hidden="true">newspaper</span><span class="side-tab-label">News</span>
               </button>
               <span class="icon side-gear" aria-hidden="true">auto_fix_high</span>
             </div>
@@ -490,15 +490,17 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
                       <div class="notif-top">
                         <span class="notif-app">Caelestia Update</span>
                         <span class="notif-age">2h</span>
-                        <button class="chip chip--count" type="button" aria-expanded="true" data-notif-toggle>
+                        <button class="chip chip--count" type="button" aria-expanded="false" data-notif-toggle>
                           3<span class="icon" aria-hidden="true">expand_more</span>
                         </button>
                         <button class="icon notif-x" type="button" data-notif-dismiss aria-label="Dismiss this notification">close</button>
                       </div>
-                      <div class="notif-body-group" data-notif-body>
+                      <div class="notif-body-group">
                         <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
-                        <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
-                        <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
+                        <div class="notif-extra" data-notif-body hidden>
+                          <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
+                          <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2638,7 +2640,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     background: var(--d-sidebar);
     border-radius: calc(28 * var(--u));
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto 1fr auto;
     transform-origin: right top;
   }
 
@@ -2658,6 +2660,14 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     padding-bottom: calc(18 * var(--u));
     font-size: calc(28 * var(--u));
     color: var(--d-muted);
+    min-width: 0;
+  }
+
+  .side-tab-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .side-tab .icon {
@@ -3037,7 +3047,8 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   .stage button.side-clear,
   .stage button.page-dot {
     border: 0;
-    font: inherit;
+    /* Family only: each control sets its own size from the shell's scale. */
+    font-family: inherit;
     color: inherit;
     cursor: pointer;
   }
@@ -3680,6 +3691,15 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   }
 
   .notif-body-group[hidden] {
+    display: none;
+  }
+
+  .notif-extra {
+    display: grid;
+    gap: calc(4 * var(--u));
+  }
+
+  .notif-extra[hidden] {
     display: none;
   }
 
