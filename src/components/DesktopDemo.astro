@@ -28,8 +28,9 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
             class="wall"
             src={wallLarge}
             srcset={`${wallSmall} 800w, ${wallLarge} 1400w`}
-            sizes="(max-width: 640px) 90vw, 46rem"
+            sizes="(max-width: 1024px) 34rem, 46rem"
             alt=""
+            loading="lazy"
             decoding="async"
           />
 
@@ -1915,7 +1916,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     align-items: center;
     gap: calc(20 * var(--u));
     height: 100%;
-    padding: 0 calc(14 * var(--u));
+    padding: 0 calc(18 * var(--u));
     border: 0;
     border-radius: calc(24 * var(--u));
     background: none;
@@ -2399,10 +2400,35 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
     /* Bar */
     .bar {
-      left: calc(14 * var(--u));
-      right: calc(10 * var(--u));
+      --u: calc(100cqw / 520);
+      left: calc(12 * var(--u));
+      right: calc(8 * var(--u));
       bottom: calc(8 * var(--u));
-      height: calc(58 * var(--u));
+      height: calc(62 * var(--u));
+    }
+
+    /* Fewer entries and a bigger unit: on a phone the tray buttons have to stay
+       big enough to tap, which the 2880-wide scale cannot give them. */
+    .bar-icon,
+    .status-btn--wide .icon:last-child {
+      display: none;
+    }
+
+    .status-btn {
+      min-width: calc(46 * var(--u));
+      min-height: calc(58 * var(--u));
+      justify-content: center;
+      gap: calc(8 * var(--u));
+      padding: 0 calc(6 * var(--u));
+    }
+
+    .bar-logo {
+      min-width: calc(46 * var(--u));
+      min-height: calc(58 * var(--u));
+    }
+
+    .bar-clock {
+      padding-block: calc(16 * var(--u));
     }
 
     /* The dock is centred, so on a narrow bar it would sit on top of the tray.
