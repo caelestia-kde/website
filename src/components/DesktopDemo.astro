@@ -59,49 +59,77 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
             <div class="launch-body">
               <div class="launch-cats" role="group" aria-label="Categories">
-                <button class="cat is-active" type="button" aria-pressed="true" data-cat>
+                <button class="cat is-active" type="button" aria-pressed="true" data-cat="Favorites">
                   <span class="icon" aria-hidden="true">favorite</span>Favorites
                 </button>
-                <button class="cat" type="button" aria-pressed="false" data-cat>
+                <button class="cat" type="button" aria-pressed="false" data-cat="All Applications">
                   <span class="icon" aria-hidden="true">apps</span>All Applications
                 </button>
-                <button class="cat" type="button" aria-pressed="false" data-cat>
+                <button class="cat" type="button" aria-pressed="false" data-cat="Audio &amp; Video">
                   <span class="icon" aria-hidden="true">video_library</span>Audio &amp; Video
                 </button>
-                <button class="cat" type="button" aria-pressed="false" data-cat>
+                <button class="cat" type="button" aria-pressed="false" data-cat="Development">
                   <span class="icon" aria-hidden="true">code</span>Development
                 </button>
-                <button class="cat" type="button" aria-pressed="false" data-cat>
+                <button class="cat" type="button" aria-pressed="false" data-cat="Graphics">
                   <span class="icon" aria-hidden="true">palette</span>Graphics
                 </button>
-                <button class="cat" type="button" aria-pressed="false" data-cat>
+                <button class="cat" type="button" aria-pressed="false" data-cat="Network">
                   <span class="icon" aria-hidden="true">public</span>Network
                 </button>
-                <button class="cat" type="button" aria-pressed="false" data-cat>
+                <button class="cat" type="button" aria-pressed="false" data-cat="Settings">
                   <span class="icon" aria-hidden="true">settings</span>Settings
                 </button>
-                <button class="cat" type="button" aria-pressed="false" data-cat>
+                <button class="cat" type="button" aria-pressed="false" data-cat="System">
                   <span class="icon" aria-hidden="true">computer</span>System
                 </button>
-                <button class="cat" type="button" aria-pressed="false" data-cat>
+                <button class="cat" type="button" aria-pressed="false" data-cat="Utilities">
                   <span class="icon" aria-hidden="true">handyman</span>Utilities
                 </button>
               </div>
 
-              <div class="launch-apps">
-                <button class="app-tile" type="button" data-app="dolphin">
+              <div class="launch-apps" data-app-grid>
+                <button class="app-tile" type="button" data-tile hidden>
                   <span class="tile" aria-hidden="true">
-                    <span class="icon tile-folder">folder</span>
+                    <span class="icon tile-icon">folder</span>
                     <span class="icon tile-heart">favorite</span>
                   </span>
-                  Dolphin
+                  <span class="tile-label">App</span>
                 </button>
-                <button class="app-tile" type="button" data-app="firefox">
+                <button class="app-tile" type="button" data-tile hidden>
                   <span class="tile" aria-hidden="true">
-                    <span class="icon tile-fire">local_fire_department</span>
+                    <span class="icon tile-icon">folder</span>
                     <span class="icon tile-heart">favorite</span>
                   </span>
-                  Firefox
+                  <span class="tile-label">App</span>
+                </button>
+                <button class="app-tile" type="button" data-tile hidden>
+                  <span class="tile" aria-hidden="true">
+                    <span class="icon tile-icon">folder</span>
+                    <span class="icon tile-heart">favorite</span>
+                  </span>
+                  <span class="tile-label">App</span>
+                </button>
+                <button class="app-tile" type="button" data-tile hidden>
+                  <span class="tile" aria-hidden="true">
+                    <span class="icon tile-icon">folder</span>
+                    <span class="icon tile-heart">favorite</span>
+                  </span>
+                  <span class="tile-label">App</span>
+                </button>
+                <button class="app-tile" type="button" data-tile hidden>
+                  <span class="tile" aria-hidden="true">
+                    <span class="icon tile-icon">folder</span>
+                    <span class="icon tile-heart">favorite</span>
+                  </span>
+                  <span class="tile-label">App</span>
+                </button>
+                <button class="app-tile" type="button" data-tile hidden>
+                  <span class="tile" aria-hidden="true">
+                    <span class="icon tile-icon">folder</span>
+                    <span class="icon tile-heart">favorite</span>
+                  </span>
+                  <span class="tile-label">App</span>
                 </button>
               </div>
               <p class="launch-empty" data-launch-empty hidden>No matches.</p>
@@ -119,82 +147,209 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
           <!-- Dashboard ------------------------------------------------ -->
           <div class="pane pane--dash" data-surface="dashboard" id="demo-dashboard" hidden>
-            <div class="dash-tabs" role="group" aria-label="Dashboard tabs">
-              <span class="dash-tab is-active"><span class="icon" aria-hidden="true">dashboard</span>Dashboard</span>
-              <span class="dash-tab"><span class="icon" aria-hidden="true">library_music</span>Media</span>
-              <span class="dash-tab"><span class="icon" aria-hidden="true">monitoring</span>Performance</span>
-              <span class="dash-tab"><span class="icon" aria-hidden="true">cloud</span>Weather</span>
-              <span class="dash-tab"><span class="icon" aria-hidden="true">sticky_note_2</span>Notes</span>
+            <div class="dash-tabs" role="tablist" aria-label="Dashboard tabs">
+              <button class="dash-tab" type="button" role="tab" id="dt-dashboard" aria-controls="dp-dashboard" aria-selected="true" data-dtab="dashboard">
+                <span class="icon" aria-hidden="true">dashboard</span>Dashboard
+              </button>
+              <button class="dash-tab" type="button" role="tab" id="dt-media" aria-controls="dp-media" aria-selected="false" tabindex="-1" data-dtab="media">
+                <span class="icon" aria-hidden="true">library_music</span>Media
+              </button>
+              <button class="dash-tab" type="button" role="tab" id="dt-performance" aria-controls="dp-performance" aria-selected="false" tabindex="-1" data-dtab="performance">
+                <span class="icon" aria-hidden="true">monitoring</span>Performance
+              </button>
+              <button class="dash-tab" type="button" role="tab" id="dt-weather" aria-controls="dp-weather" aria-selected="false" tabindex="-1" data-dtab="weather">
+                <span class="icon" aria-hidden="true">cloud</span>Weather
+              </button>
+              <button class="dash-tab" type="button" role="tab" id="dt-notes" aria-controls="dp-notes" aria-selected="false" tabindex="-1" data-dtab="notes">
+                <span class="icon" aria-hidden="true">sticky_note_2</span>Notes
+              </button>
             </div>
 
-            <div class="dash-body">
-              <div class="dash-main">
-                <div class="dash-row dash-row--first">
-                  <div class="dcard dcard--weather">
-                    <span class="icon weather-icon" aria-hidden="true">sunny</span>
-                    <p class="weather-temp">40°F</p>
-                    <p class="weather-sky">Clear</p>
+            <div class="dash-panels">
+              <div class="dash-panel" id="dp-dashboard" role="tabpanel" aria-labelledby="dt-dashboard" data-dpanel="dashboard">
+                <div class="dash-body">
+                  <div class="dash-main">
+                    <div class="dash-row dash-row--first">
+                      <div class="dcard dcard--weather">
+                        <span class="icon weather-icon" aria-hidden="true">sunny</span>
+                        <p class="weather-temp">40°F</p>
+                        <p class="weather-sky">Clear</p>
+                      </div>
+
+                      <div class="dcard dcard--activity">
+                        <span class="activity-glyph" aria-hidden="true">
+                          <span class="icon">person_add</span>
+                        </span>
+                        <span class="chip" aria-hidden="true"><span class="icon">image</span>KDE…</span>
+                        <p class="activity-line"><span class="icon" aria-hidden="true">av_timer</span>up 2 hours, 29 minutes</p>
+                      </div>
+                    </div>
+
+                    <div class="dash-row dash-row--second">
+                      <div class="dcard dcard--time">
+                        <p class="time-h" data-h>03</p>
+                        <span class="time-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <p class="time-m" data-m>18</p>
+                        <p class="time-mer" data-mer>PM</p>
+                      </div>
+
+                      <div class="dcard dcard--cal">
+                        <div class="cal-head">
+                          <button class="cal-step" type="button" data-cal-step="-1" aria-label="Previous month">
+                            <span class="icon" aria-hidden="true">chevron_left</span>
+                          </button>
+                          <span class="cal-title" data-cal-title>December 2026</span>
+                          <button class="cal-step" type="button" data-cal-step="1" aria-label="Next month">
+                            <span class="icon" aria-hidden="true">chevron_right</span>
+                          </button>
+                        </div>
+                        <div class="cal-week" aria-hidden="true">
+                          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                        </div>
+                        <div class="cal-grid" data-cal-grid></div>
+                      </div>
+
+                      <div class="dcard dcard--rings">
+                        <button class="ring" type="button" data-ring="settings" aria-label="Open the dashboard settings">
+                          <span class="ring-arc" aria-hidden="true"></span><span class="icon" aria-hidden="true">settings</span>
+                        </button>
+                        <button class="ring" type="button" data-ring="capture" aria-label="Take a screenshot">
+                          <span class="ring-arc" aria-hidden="true"></span><span class="icon" aria-hidden="true">screenshot_monitor</span>
+                        </button>
+                        <button class="ring" type="button" data-ring="record" aria-label="Record the screen">
+                          <span class="ring-arc" aria-hidden="true"></span><span class="icon" aria-hidden="true">trip_origin</span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
 
-                  <div class="dcard dcard--activity">
-                    <span class="activity-glyph" aria-hidden="true">
-                      <span class="icon">person_add</span>
+                  <div class="dcard dcard--media">
+                    <span class="cover" aria-hidden="true">
+                      <span class="cover-ring"></span>
+                      <span class="cover-box"><span class="icon">image</span><span class="cover-bars"><i></i><i></i></span></span>
                     </span>
-                    <span class="chip" aria-hidden="true"><span class="icon">image</span>KDE…</span>
-                    <p class="activity-line"><span class="icon" aria-hidden="true">av_timer</span>up 2 hours, 29 minutes</p>
-                  </div>
-                </div>
-
-                <div class="dash-row dash-row--second">
-                  <div class="dcard dcard--time">
-                    <p class="time-h" data-h>03</p>
-                    <span class="time-pips" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <p class="time-m" data-m>18</p>
-                    <p class="time-mer" data-mer>PM</p>
-                  </div>
-
-                  <div class="dcard dcard--cal">
-                    <div class="cal-head">
-                      <span class="icon cal-arrow" aria-hidden="true">chevron_left</span>
-                      <span class="cal-title" data-cal-title>December 2026</span>
-                      <span class="icon cal-arrow" aria-hidden="true">chevron_right</span>
-                    </div>
-                    <div class="cal-week" aria-hidden="true">
-                      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-                    </div>
-                    <div class="cal-grid" data-cal-grid></div>
-                  </div>
-
-                  <div class="dcard dcard--rings" aria-hidden="true">
-                    <span class="ring"><span class="ring-arc"></span><span class="icon">settings</span></span>
-                    <span class="ring"><span class="ring-arc"></span><span class="icon">screenshot_monitor</span></span>
-                    <span class="ring"><span class="ring-arc"></span><span class="icon">trip_origin</span></span>
+                    <p class="media-title">No media</p>
+                    <span class="media-controls" aria-hidden="true">
+                      <span class="icon">skip_previous</span>
+                      <span class="icon">play_arrow</span>
+                      <span class="icon">skip_next</span>
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <div class="dcard dcard--media">
-                <span class="cover" aria-hidden="true">
-                  <span class="cover-ring"></span>
-                  <span class="cover-box"><span class="icon">image</span><span class="cover-bars"><i></i><i></i></span></span>
-                </span>
-                <p class="media-title">No media</p>
-                <span class="media-controls" aria-hidden="true">
-                  <span class="icon">skip_previous</span>
-                  <span class="icon">play_arrow</span>
-                  <span class="icon">skip_next</span>
-                </span>
+              <div class="dash-panel" id="dp-media" role="tabpanel" aria-labelledby="dt-media" data-dpanel="media" hidden>
+                <div class="media-page">
+                  <span class="media-cover" aria-hidden="true">
+                    <span class="cover-ring"></span>
+                    <span class="cover-box"><span class="icon">music_note</span><span class="cover-bars"><i></i><i></i></span></span>
+                  </span>
+                  <div class="media-meta">
+                    <p class="media-headline">Nothing playing</p>
+                    <p class="media-sub">Play something for it to show up here!</p>
+                    <span class="media-track" aria-hidden="true"><i></i></span>
+                    <div class="media-actions">
+                      <button class="media-btn" type="button" disabled aria-label="Previous track"><span class="icon">skip_previous</span></button>
+                      <button class="media-btn media-btn--play" type="button" disabled aria-label="Play"><span class="icon">play_arrow</span></button>
+                      <button class="media-btn" type="button" disabled aria-label="Next track"><span class="icon">skip_next</span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-panel" id="dp-performance" role="tabpanel" aria-labelledby="dt-performance" data-dpanel="performance" hidden>
+                <div class="perf-grid">
+                  <div class="perf-card">
+                    <p class="perf-label">CPU</p>
+                    <p class="perf-value" data-perf="cpu">—</p>
+                    <span class="perf-bar"><i data-perf-bar="cpu"></i></span>
+                    <p class="perf-sub" data-perf-sub="cpu">—</p>
+                  </div>
+                  <div class="perf-card">
+                    <p class="perf-label">Memory</p>
+                    <p class="perf-value" data-perf="memory">—</p>
+                    <span class="perf-bar"><i data-perf-bar="memory"></i></span>
+                    <p class="perf-sub" data-perf-sub="memory">—</p>
+                  </div>
+                  <div class="perf-card">
+                    <p class="perf-label">Storage</p>
+                    <p class="perf-value" data-perf="storage">—</p>
+                    <span class="perf-bar"><i data-perf-bar="storage"></i></span>
+                    <p class="perf-sub" data-perf-sub="storage">—</p>
+                  </div>
+                  <div class="perf-card">
+                    <p class="perf-label">Battery</p>
+                    <p class="perf-value" data-perf="battery">—</p>
+                    <span class="perf-bar"><i data-perf-bar="battery"></i></span>
+                    <p class="perf-sub" data-perf-sub="battery">—</p>
+                  </div>
+                </div>
+                <div class="perf-chart">
+                  <p class="perf-chart-title">Frame time</p>
+                  <svg class="perf-svg" viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label="Frame time over the last minute">
+                    <polyline data-perf-line points="" fill="none" stroke="var(--d-primary)" stroke-width="0.7" vector-effect="non-scaling-stroke" />
+                  </svg>
+                </div>
+                <p class="perf-note">Live figures from this browser, not from a Linux host.</p>
+              </div>
+
+              <div class="dash-panel" id="dp-weather" role="tabpanel" aria-labelledby="dt-weather" data-dpanel="weather" hidden>
+                <div class="weather-page">
+                  <div class="weather-hero">
+                    <span class="icon weather-hero-icon" aria-hidden="true">sunny</span>
+                    <div>
+                      <p class="weather-city">Clear</p>
+                      <p class="weather-big">40°F</p>
+                    </div>
+                    <div class="weather-pair">
+                      <span><span class="icon" aria-hidden="true">wb_twilight</span>Sunrise<b>—</b></span>
+                      <span><span class="icon" aria-hidden="true">routine</span>Sunset<b>—</b></span>
+                    </div>
+                  </div>
+                  <div class="weather-rows">
+                    <p><span>Humidity</span><b>—</b></p>
+                    <p><span>Feels like</span><b>—</b></p>
+                    <p><span>Wind</span><b>—</b></p>
+                    <p class="weather-note">Caelestia reads these from the weather service set up in Nexus.</p>
+                  </div>
+                  <div class="weather-forecast">
+                    <p class="weather-forecast-title">7-day forecast</p>
+                    <div class="weather-days" data-forecast></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-panel" id="dp-notes" role="tabpanel" aria-labelledby="dt-notes" data-dpanel="notes" hidden>
+                <div class="notes-page">
+                  <div class="notes-list">
+                    <div class="notes-head">
+                      <span class="notes-title">Notes</span>
+                      <button class="ucard-plus" type="button" data-note-add aria-label="Add a note">
+                        <span class="icon" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+                    <ul class="notes" data-notes-list></ul>
+                    <p class="notes-empty" data-notes-empty>No notes yet. Tap + to add one.</p>
+                  </div>
+                  <div class="notes-editor" data-note-editor hidden>
+                    <input class="note-title" type="text" data-note-title placeholder="Title" aria-label="Note title" />
+                    <textarea class="note-body" data-note-body placeholder="Start writing..." aria-label="Note body"></textarea>
+                    <button class="note-delete" type="button" data-note-delete>
+                      <span class="icon" aria-hidden="true">delete</span>Delete
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-
           <!-- Utilities ------------------------------------------------ -->
           <div class="pane pane--util" data-surface="utilities" id="demo-utilities" hidden>
             <div class="ucard ucard--timers">
               <span class="ucard-badge" aria-hidden="true"><span class="icon">timer</span></span>
               <span class="ucard-text">
                 <span class="ucard-title">Timers</span>
-                <span class="ucard-sub" data-timer>Nothing running</span>
+                <span class="ucard-sub" data-timer-empty>Nothing running</span>
+                <ul class="timer-list" data-timer-list></ul>
               </span>
               <button class="ucard-plus" type="button" data-timer-start aria-label="Start a one minute timer">
                 <span class="icon" aria-hidden="true">add</span>
@@ -210,9 +365,13 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
                   <span class="icon" aria-hidden="true">videocam</span>
                 </span>
               </span>
-              <span class="split" aria-hidden="true">
-                <span class="split-main"><span class="icon">crop_free</span>Capture</span>
-                <span class="split-more"><span class="icon">expand_more</span></span>
+              <span class="split">
+                <button class="split-main" type="button" data-capture="screenshot">
+                  <span class="icon" aria-hidden="true">crop_free</span>Capture
+                </button>
+                <button class="split-more" type="button" data-capture="record" aria-label="Record the screen">
+                  <span class="icon" aria-hidden="true">expand_more</span>
+                </button>
               </span>
             </div>
 
@@ -221,88 +380,177 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
                 <span class="ucard-title">Quick Toggles</span>
                 <span class="icon ucard-tune" aria-hidden="true">tune</span>
               </div>
-              <div class="toggles">
-                <button class="toggle is-on" type="button" aria-pressed="true" aria-label="Microphone">
-                  <span class="icon" aria-hidden="true">mic</span>
-                </button>
-                <button class="toggle is-on" type="button" aria-pressed="true" aria-label="Wi-Fi">
-                  <span class="icon" aria-hidden="true">wifi</span>
-                </button>
-                <button class="toggle is-on" type="button" aria-pressed="true" aria-label="Bluetooth">
-                  <span class="icon" aria-hidden="true">bluetooth</span>
-                </button>
-                <button class="toggle" type="button" aria-pressed="false" aria-label="Night light">
-                  <span class="icon" aria-hidden="true">nightlight</span>
-                </button>
-                <button class="toggle" type="button" aria-pressed="false" aria-label="Do not disturb">
-                  <span class="icon" aria-hidden="true">do_not_disturb_on</span>
-                </button>
-                <button class="toggle" type="button" aria-pressed="false" aria-label="Drawing tablet">
-                  <span class="icon" aria-hidden="true">edit</span>
-                </button>
+              <div class="toggle-pages">
+                <div class="toggles" data-toggle-page="0">
+                  <button class="toggle is-on" type="button" aria-pressed="true" aria-label="Microphone"><span class="icon" aria-hidden="true">mic</span></button>
+                  <button class="toggle is-on" type="button" aria-pressed="true" aria-label="Wi-Fi"><span class="icon" aria-hidden="true">wifi</span></button>
+                  <button class="toggle is-on" type="button" aria-pressed="true" aria-label="Bluetooth"><span class="icon" aria-hidden="true">bluetooth</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Night light"><span class="icon" aria-hidden="true">nightlight</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Do not disturb"><span class="icon" aria-hidden="true">do_not_disturb_on</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Drawing tablet"><span class="icon" aria-hidden="true">edit</span></button>
+                </div>
+                <div class="toggles" data-toggle-page="1" hidden>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Keep awake"><span class="icon" aria-hidden="true">local_cafe</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Game mode"><span class="icon" aria-hidden="true">sports_esports</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Screen record"><span class="icon" aria-hidden="true">screen_record</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Airplane mode"><span class="icon" aria-hidden="true">airplanemode_active</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="VPN"><span class="icon" aria-hidden="true">vpn_lock</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Power profile"><span class="icon" aria-hidden="true">bolt</span></button>
+                </div>
+                <div class="toggles" data-toggle-page="2" hidden>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Colour picker"><span class="icon" aria-hidden="true">colorize</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Idle inhibit"><span class="icon" aria-hidden="true">bedtime_off</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Clipboard history"><span class="icon" aria-hidden="true">content_paste</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Notifications"><span class="icon" aria-hidden="true">notifications</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Show desktop"><span class="icon" aria-hidden="true">desktop_windows</span></button>
+                  <button class="toggle" type="button" aria-pressed="false" aria-label="Wallpaper depth"><span class="icon" aria-hidden="true">layers</span></button>
+                </div>
               </div>
-              <span class="pages" aria-hidden="true"><i class="is-active"></i><i></i><i></i></span>
+              <span class="pages">
+                <button class="page-dot is-active" type="button" data-toggle-goto="0" aria-label="Toggle page 1"></button>
+                <button class="page-dot" type="button" data-toggle-goto="1" aria-label="Toggle page 2"></button>
+                <button class="page-dot" type="button" data-toggle-goto="2" aria-label="Toggle page 3"></button>
+              </span>
             </div>
           </div>
 
           <!-- Sidebar -------------------------------------------------- -->
           <div class="pane pane--side" data-surface="sidebar" id="demo-sidebar" hidden>
-            <div class="side-tabs" role="group" aria-label="Sidebar tabs">
-              <span class="side-tab is-active"><span class="icon" aria-hidden="true">notifications</span>Notifications</span>
-              <span class="side-tab"><span class="icon" aria-hidden="true">smart_toy</span>AI Assistant</span>
-              <span class="side-tab"><span class="icon" aria-hidden="true">newspaper</span>News</span>
+            <div class="side-tabs" role="tablist" aria-label="Sidebar tabs">
+              <button class="side-tab" type="button" role="tab" id="st-notifs" aria-controls="sp-notifs" aria-selected="true" data-stab="notifs">
+                <span class="icon" aria-hidden="true">notifications</span>Notifications
+              </button>
+              <button class="side-tab" type="button" role="tab" id="st-ai" aria-controls="sp-ai" aria-selected="false" tabindex="-1" data-stab="ai">
+                <span class="icon" aria-hidden="true">smart_toy</span>AI Assistant
+              </button>
+              <button class="side-tab" type="button" role="tab" id="st-news" aria-controls="sp-news" aria-selected="false" tabindex="-1" data-stab="news">
+                <span class="icon" aria-hidden="true">newspaper</span>News
+              </button>
               <span class="icon side-gear" aria-hidden="true">auto_fix_high</span>
             </div>
 
-            <div class="side-head">
-              <p class="side-count">4 notifications</p>
-              <p class="side-clear">Clear all</p>
-              <span class="round-btn round-btn--primary" aria-hidden="true"><span class="icon">search</span></span>
-            </div>
-
-            <div class="side-list">
-              <div class="notif">
-                <span class="notif-badge" aria-hidden="true"><span class="icon">arrow_upward</span></span>
-                <div class="notif-main">
-                  <div class="notif-top">
-                    <span class="notif-app">Caelestia Updates</span>
-                    <span class="notif-age">2h</span>
-                    <span class="chip chip--count">1<span class="icon">expand_more</span></span>
-                    <span class="icon notif-x" aria-hidden="true">close</span>
-                  </div>
-                  <p class="notif-body">
-                    <span>System &amp; UI Updates Available</span>
-                    <span class="notif-more">136 UI …</span>
-                  </p>
+            <div class="side-panels">
+              <div class="side-panel" id="sp-notifs" role="tabpanel" aria-labelledby="st-notifs" data-spanel="notifs">
+                <div class="side-head">
+                  <p class="side-count" data-notif-count>4 notifications</p>
+                  <button class="side-clear" type="button" data-notif-clear>Clear all</button>
+                  <button class="round-btn round-btn--primary" type="button" data-notif-find aria-label="Search notifications">
+                    <span class="icon" aria-hidden="true">search</span>
+                  </button>
                 </div>
+                <input class="notif-search" type="search" data-notif-search placeholder="Search notifications" aria-label="Search notifications" hidden />
+                <div class="side-list" data-notif-list>
+                  <div class="notif" data-notif>
+                    <span class="notif-badge" aria-hidden="true"><span class="icon">arrow_upward</span></span>
+                    <div class="notif-main">
+                      <div class="notif-top">
+                        <span class="notif-app">Caelestia Updates</span>
+                        <span class="notif-age">2h</span>
+                        <button class="chip chip--count" type="button" aria-expanded="true" data-notif-toggle>
+                          1<span class="icon" aria-hidden="true">expand_more</span>
+                        </button>
+                        <button class="icon notif-x" type="button" data-notif-dismiss aria-label="Dismiss this notification">close</button>
+                      </div>
+                      <div class="notif-body-group" data-notif-body>
+                        <p class="notif-body">
+                          <span>System &amp; UI Updates Available</span>
+                          <span class="notif-more">136 UI …</span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="notif" data-notif>
+                    <span class="notif-badge" aria-hidden="true"><span class="icon">arrow_upward</span></span>
+                    <div class="notif-main">
+                      <div class="notif-top">
+                        <span class="notif-app">Caelestia Update</span>
+                        <span class="notif-age">2h</span>
+                        <button class="chip chip--count" type="button" aria-expanded="true" data-notif-toggle>
+                          3<span class="icon" aria-hidden="true">expand_more</span>
+                        </button>
+                        <button class="icon notif-x" type="button" data-notif-dismiss aria-label="Dismiss this notification">close</button>
+                      </div>
+                      <div class="notif-body-group" data-notif-body>
+                        <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
+                        <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
+                        <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="side-empty" data-notif-empty hidden>No notifications</p>
               </div>
 
-              <div class="notif">
-                <span class="notif-badge" aria-hidden="true"><span class="icon">arrow_upward</span></span>
-                <div class="notif-main">
-                  <div class="notif-top">
-                    <span class="notif-app">Caelestia Update</span>
-                    <span class="notif-age">2h</span>
-                    <span class="chip chip--count">3<span class="icon">expand_more</span></span>
-                    <span class="icon notif-x" aria-hidden="true">close</span>
-                  </div>
-                  <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
-                  <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
-                  <p class="notif-body"><span>Caelestia updated</span><span class="notif-more">Log out to load the …</span></p>
+              <div class="side-panel" id="sp-ai" role="tabpanel" aria-labelledby="st-ai" data-spanel="ai" hidden>
+                <div class="ai-log" data-ai-log>
+                  <p class="side-empty" data-ai-empty>No messages yet.</p>
                 </div>
+                <form class="ai-form" data-ai-form>
+                  <input class="ai-input" type="text" data-ai-input placeholder="Ask anything" aria-label="Message the assistant" autocomplete="off" />
+                  <button class="ai-send" type="submit" aria-label="Send">
+                    <span class="icon" aria-hidden="true">send</span>
+                  </button>
+                </form>
+              </div>
+
+              <div class="side-panel" id="sp-news" role="tabpanel" aria-labelledby="st-news" data-spanel="news" hidden>
+                <div class="side-head">
+                  <p class="side-count">News</p>
+                  <button class="side-clear" type="button" data-news-refresh>Refresh</button>
+                </div>
+                <p class="side-empty" data-news-empty>No news articles found.</p>
               </div>
             </div>
 
-            <div class="side-mode" aria-hidden="true">
-              <span class="icon">pets</span>
+            <div class="side-mode" data-side-mode>
+              <span class="icon" aria-hidden="true">pets</span>
               <span class="side-mode-text">
                 <span class="side-mode-title">Caelestia Mode</span>
                 <span class="side-mode-sub">Classic dinosaur character</span>
               </span>
-              <span class="icon side-mode-x">close</span>
+              <button class="icon side-mode-x" type="button" data-side-mode-close aria-label="Close this card">close</button>
             </div>
           </div>
 
+          <!-- Tray popout ---------------------------------------------- -->
+          <div class="pane pane--tray" data-surface="tray" id="demo-tray" hidden>
+            <p class="tray-title">Tray</p>
+            <div class="tray-rows">
+              <button class="tray-row" type="button" data-tray-item="CachyOS update">
+                <span class="icon" aria-hidden="true">system_update</span>CachyOS update
+              </button>
+              <button class="tray-row" type="button" data-tray-item="Clipboard">
+                <span class="icon" aria-hidden="true">content_paste</span>Clipboard
+              </button>
+              <button class="tray-row" type="button" data-tray-item="Keep awake">
+                <span class="icon" aria-hidden="true">local_cafe</span>Keep awake
+              </button>
+              <button class="tray-row" type="button" data-tray-item="Bluetooth">
+                <span class="icon" aria-hidden="true">bluetooth</span>Bluetooth
+              </button>
+              <button class="tray-row" type="button" data-tray-item="Audio">
+                <span class="icon" aria-hidden="true">volume_up</span>Audio
+              </button>
+              <button class="tray-row" type="button" data-tray-item="Night light">
+                <span class="icon" aria-hidden="true">nightlight</span>Night light
+              </button>
+            </div>
+          </div>
+
+          <!-- Session menu --------------------------------------------- -->
+          <div class="pane pane--session" data-surface="session" id="demo-session" hidden>
+            <p class="tray-title">Session</p>
+            <div class="tray-rows">
+              <button class="tray-row" type="button" data-session="Lock"><span class="icon" aria-hidden="true">lock</span>Lock</button>
+              <button class="tray-row" type="button" data-session="Log out"><span class="icon" aria-hidden="true">logout</span>Log out</button>
+              <button class="tray-row" type="button" data-session="Suspend"><span class="icon" aria-hidden="true">bedtime</span>Suspend</button>
+              <button class="tray-row" type="button" data-session="Restart"><span class="icon" aria-hidden="true">restart_alt</span>Restart</button>
+              <button class="tray-row" type="button" data-session="Shut down"><span class="icon" aria-hidden="true">power_settings_new</span>Shut down</button>
+            </div>
+          </div>
+
+          <p class="toast" data-toast role="presentation" hidden></p>
           <!-- Bar ------------------------------------------------------ -->
           <div class="bar">
             <div class="bar-left">
@@ -321,13 +569,13 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
                 </svg>
               </button>
 
-              <span class="ws" aria-hidden="true">
-                <span class="ws-active"><i></i></span>
-                <span class="ws-dot"></span>
-                <span class="ws-dot"></span>
-                <span class="ws-dot"></span>
-                <span class="ws-dot"></span>
-              </span>
+              <div class="ws" role="group" aria-label="Workspaces">
+                <button class="ws-active" type="button" data-ws="0" aria-label="Workspace 1" aria-pressed="true"><i></i></button>
+                <button class="ws-dot" type="button" data-ws="1" aria-label="Workspace 2" aria-pressed="false"></button>
+                <button class="ws-dot" type="button" data-ws="2" aria-label="Workspace 3" aria-pressed="false"></button>
+                <button class="ws-dot" type="button" data-ws="3" aria-label="Workspace 4" aria-pressed="false"></button>
+                <button class="ws-dot" type="button" data-ws="4" aria-label="Workspace 5" aria-pressed="false"></button>
+              </div>
 
               <span class="greeter">
                 <span class="icon" aria-hidden="true">waving_hand</span>
@@ -335,13 +583,13 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
               </span>
             </div>
 
-            <span class="dock" aria-hidden="true">
-              <span class="dock-item dock-item--folder"><span class="icon">folder</span></span>
-              <span class="dock-item dock-item--fire"><span class="icon">local_fire_department</span></span>
-            </span>
+            <div class="dock" role="group" aria-label="Pinned apps">
+              <button class="dock-item dock-item--folder" type="button" data-app="Dolphin" aria-label="Open Dolphin"><span class="icon" aria-hidden="true">folder</span></button>
+              <button class="dock-item dock-item--fire" type="button" data-app="Firefox" aria-label="Open Firefox"><span class="icon" aria-hidden="true">local_fire_department</span></button>
+            </div>
 
             <div class="bar-right">
-              <span class="bar-icon" aria-hidden="true"><span class="icon">expand_less</span></span>
+              <button class="bar-icon" type="button" data-open="tray" aria-controls="demo-tray" aria-label="Open the tray"><span class="icon" aria-hidden="true">expand_less</span></button>
               <span class="bar-icon bar-icon--game" aria-hidden="true"><span class="icon">sports_esports</span></span>
 
               <button class="bar-clock" type="button" data-open="dashboard" aria-controls="demo-dashboard" aria-label="Open the dashboard">
@@ -360,7 +608,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
                 </button>
               </span>
 
-              <span class="bar-icon bar-icon--power" aria-hidden="true"><span class="icon">power_settings_new</span></span>
+              <button class="bar-icon bar-icon--power" type="button" data-open="session" aria-controls="demo-session" aria-label="Open the session menu"><span class="icon" aria-hidden="true">power_settings_new</span></button>
             </div>
           </div>
 
@@ -380,15 +628,30 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   const root = document.querySelector<HTMLElement>('[data-desktop]');
 
   if (root) {
-    const status = root.querySelector<HTMLElement>('[data-status]');
-    const surfaces = [...root.querySelectorAll<HTMLElement>('[data-surface]')];
-    const triggers = [...root.querySelectorAll<HTMLButtonElement>('[data-open]')];
+    const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel);
+    const qa = <T extends HTMLElement>(sel: string) => [...root.querySelectorAll<T>(sel)];
+    const status = q('[data-status]');
+    const toast = q('[data-toast]');
+    const surfaces = qa('[data-surface]');
+    const triggers = qa<HTMLButtonElement>('[data-open]');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pad = (n: number) => String(n).padStart(2, '0');
     let current: string | null = null;
+    let toastTimer = 0;
 
     const say = (text: string) => {
       if (status) status.textContent = text;
+      if (!toast) return;
+      toast.textContent = text;
+      toast.hidden = false;
+      requestAnimationFrame(() => (toast.dataset.show = 'true'));
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.dataset.show = 'false';
+        window.setTimeout(() => {
+          if (toast.dataset.show !== 'true') toast.hidden = true;
+        }, 220);
+      }, 2600);
     };
 
     /* The panes ship with `hidden` so they are inert before script runs; from
@@ -409,7 +672,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       }
       say(name ? `${name} open.` : 'Closed.');
       if (name === 'launcher') {
-        root.querySelector<HTMLInputElement>('[data-search]')?.focus({ preventScroll: true });
+        q<HTMLInputElement>('[data-search]')?.focus({ preventScroll: true });
       }
     };
 
@@ -421,14 +684,18 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     }
 
     root.addEventListener('click', (event) => {
-      const target = event.target as HTMLElement;
-      if (!target.closest('[data-surface], .bar, [data-open]')) setOpen(null);
+      /* The path is snapshotted at dispatch, so a control that removes itself —
+         a dismissed notification — still counts as inside the surface. */
+      const inside = event
+        .composedPath()
+        .some((node) => node instanceof HTMLElement && node.matches('[data-surface], .bar, [data-open]'));
+      if (!inside) setOpen(null);
     });
 
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || !current) return;
       event.preventDefault();
-      const back = root.querySelector<HTMLButtonElement>(`[data-open="${current}"]`);
+      const back = q<HTMLButtonElement>(`[data-open="${current}"]`);
       setOpen(null);
       back?.focus({ preventScroll: true });
     });
@@ -437,12 +704,12 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     /* StateLayer.press() in the shell: a circle from the point pressed, out to
        the furthest corner times 1.3, 600ms on the standard curve at 10%, then
        300ms of fade once it has covered the control. */
-    const stage = root.querySelector<HTMLElement>('.stage');
+    const stage = q('.stage');
 
     stage?.addEventListener('pointerdown', (event) => {
       if (reduced.matches || event.button !== 0) return;
       const button = (event.target as HTMLElement).closest('button');
-      if (!button) return;
+      if (!button || button.disabled) return;
       const rect = button.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
@@ -455,19 +722,59 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       ripple.style.top = `${y - radius}px`;
       ripple.addEventListener('animationend', () => ripple.remove());
       button.append(ripple);
-      /* If the tab is hidden mid-ripple the event can be missed. */
       window.setTimeout(() => ripple.remove(), 950);
     });
 
+    /* ---- Tabs ---------------------------------------------------------- */
+    const wireTabs = (tabSel: string, panelSel: string, attr: string) => {
+      const tabs = qa<HTMLButtonElement>(tabSel);
+      const panels = qa<HTMLElement>(panelSel);
+      const select = (name: string) => {
+        for (const tab of tabs) {
+          const on = tab.dataset[attr] === name;
+          tab.setAttribute('aria-selected', String(on));
+          tab.tabIndex = on ? 0 : -1;
+          tab.classList.toggle('is-active', on);
+        }
+        for (const panel of panels) {
+          const on = panel.dataset[attr.replace('tab', 'panel')] === name;
+          panel.dataset.active = String(on);
+          panel.hidden = !on;
+        }
+      };
+      for (const tab of tabs) {
+        tab.addEventListener('click', () => select(tab.dataset[attr]!));
+        tab.addEventListener('keydown', (event) => {
+          const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+          if (!keys.includes(event.key)) return;
+          event.preventDefault();
+          const index = tabs.indexOf(tab);
+          const next =
+            event.key === 'Home'
+              ? 0
+              : event.key === 'End'
+                ? tabs.length - 1
+                : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          tabs[next].focus();
+          select(tabs[next].dataset[attr]!);
+        });
+      }
+      select(tabs[0]?.dataset[attr] ?? '');
+      return select;
+    };
+
+    const selectDash = wireTabs('[data-dtab]', '[data-dpanel]', 'dtab');
+    wireTabs('[data-stab]', '[data-spanel]', 'stab');
+
     /* ---- Clock ------------------------------------------------------- */
-    const hEls = [...root.querySelectorAll<HTMLElement>('[data-h]')];
-    const mEls = [...root.querySelectorAll<HTMLElement>('[data-m]')];
-    const merEls = [...root.querySelectorAll<HTMLElement>('[data-mer]')];
-    const monthEl = root.querySelector<HTMLElement>('[data-month]');
-    const dayEl = root.querySelector<HTMLElement>('[data-day]');
-    const dowEl = root.querySelector<HTMLElement>('[data-dow]');
-    const barTime = root.querySelector<HTMLElement>('[data-bar-time]');
-    const greeter = root.querySelector<HTMLElement>('.greeter');
+    const hEls = qa('[data-h]');
+    const mEls = qa('[data-m]');
+    const merEls = qa('[data-mer]');
+    const monthEl = q('[data-month]');
+    const dayEl = q('[data-day]');
+    const dowEl = q('[data-dow]');
+    const barTime = q('[data-bar-time]');
+    const greeter = q('.greeter');
 
     const tick = () => {
       const now = new Date();
@@ -491,70 +798,314 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     window.setInterval(tick, 1000);
 
     /* ---- Calendar ---------------------------------------------------- */
-    const calGrid = root.querySelector<HTMLElement>('[data-cal-grid]');
-    const calTitle = root.querySelector<HTMLElement>('[data-cal-title]');
+    const calGrid = q('[data-cal-grid]');
+    const calTitle = q('[data-cal-title]');
+    const today = new Date();
+    let calYear = today.getFullYear();
+    let calMonth = today.getMonth();
 
-    if (calGrid && calTitle) {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
-      const first = new Date(year, month, 1);
-      const lead = first.getDay(); // Sunday-first, as the shell draws it
-      const days = new Date(year, month + 1, 0).getDate();
+    const drawCalendar = () => {
+      if (!calGrid || !calTitle) return;
+      const lead = new Date(calYear, calMonth, 1).getDay();
+      const days = new Date(calYear, calMonth + 1, 0).getDate();
       const tail = (7 - ((lead + days) % 7)) % 7;
-      const prevDays = new Date(year, month, 0).getDate();
-      calTitle.textContent = `${now.toLocaleDateString('en', { month: 'long' })} ${year}`;
+      const prevDays = new Date(calYear, calMonth, 0).getDate();
+      calTitle.textContent = `${new Date(calYear, calMonth, 1).toLocaleDateString('en', { month: 'long' })} ${calYear}`;
       const cells: string[] = [];
       for (let i = lead - 1; i >= 0; i -= 1) cells.push(`<span class="is-out"><b>${prevDays - i}</b></span>`);
       for (let day = 1; day <= days; day += 1) {
-        const today = day === now.getDate();
-        cells.push(`<span${today ? ' class="is-today"' : ''}><b>${day}</b></span>`);
+        const isToday = day === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear();
+        cells.push(`<span${isToday ? ' class="is-today"' : ''}><b>${day}</b></span>`);
       }
       for (let i = 1; i <= tail; i += 1) cells.push(`<span class="is-out"><b>${i}</b></span>`);
       calGrid.innerHTML = cells.join('');
-    }
-
-    /* ---- Launcher ---------------------------------------------------- */
-    const search = root.querySelector<HTMLInputElement>('[data-search]');
-    const cats = [...root.querySelectorAll<HTMLButtonElement>('[data-cat]')];
-    const apps = [...root.querySelectorAll<HTMLButtonElement>('[data-app]')];
-    const empty = root.querySelector<HTMLElement>('[data-launch-empty]');
-
-    const filter = () => {
-      const query = (search?.value ?? '').trim().toLowerCase();
-      let shown = 0;
-      for (const cat of cats) {
-        const hit = !query || (cat.textContent ?? '').toLowerCase().includes(query);
-        cat.hidden = !hit;
-        if (hit) shown += 1;
-      }
-      for (const app of apps) {
-        const hit = !query || (app.textContent ?? '').toLowerCase().includes(query);
-        app.hidden = !hit;
-        if (hit) shown += 1;
-      }
-      if (empty) empty.hidden = shown > 0;
     };
 
-    search?.addEventListener('input', filter);
+    drawCalendar();
 
-    for (const cat of cats) {
-      cat.addEventListener('click', () => {
-        for (const other of cats) {
-          other.classList.toggle('is-active', other === cat);
-          other.setAttribute('aria-pressed', String(other === cat));
+    for (const step of qa<HTMLButtonElement>('[data-cal-step]')) {
+      step.addEventListener('click', () => {
+        calMonth += Number(step.dataset.calStep);
+        if (calMonth < 0) {
+          calMonth = 11;
+          calYear -= 1;
+        } else if (calMonth > 11) {
+          calMonth = 0;
+          calYear += 1;
         }
+        drawCalendar();
+        say(new Date(calYear, calMonth, 1).toLocaleDateString('en', { month: 'long', year: 'numeric' }));
       });
     }
 
-    for (const app of apps) {
-      app.addEventListener('click', () => {
-        say(`${app.textContent?.trim()} is not installed in this demo.`);
+    /* ---- Dashboard extras -------------------------------------------- */
+    for (const ring of qa<HTMLButtonElement>('[data-ring]')) {
+      ring.addEventListener('click', () => {
+        const what = ring.dataset.ring;
+        if (what === 'settings') {
+          say('Dashboard settings live in Nexus.');
+          return;
+        }
+        say(what === 'capture' ? 'Screenshot · the demo cannot capture your screen.' : 'Recording · the demo cannot capture your screen.');
       });
     }
 
-    /* ---- Utilities --------------------------------------------------- */
-    for (const toggle of root.querySelectorAll<HTMLButtonElement>('.toggle')) {
+    for (const btn of qa<HTMLButtonElement>('[data-capture]')) {
+      btn.addEventListener('click', () => {
+        say(
+          btn.dataset.capture === 'record'
+            ? 'Screen recording · the demo cannot capture your screen.'
+            : 'Screenshot · the demo cannot capture your screen.',
+        );
+      });
+    }
+
+    /* Performance reads what the browser exposes about this tab. */
+    const forecast = q('[data-forecast]');
+    if (forecast) {
+      const days = ['Today', ...Array.from({ length: 6 }, (_, i) => new Date(Date.now() + (i + 1) * 864e5).toLocaleDateString('en', { weekday: 'short' }))];
+      forecast.innerHTML = days
+        .map((day, i) => `<span class="weather-day"><span>${day}</span><span class="icon" aria-hidden="true">${i ? 'cloud' : 'sunny'}</span><b>—</b></span>`)
+        .join('');
+    }
+
+    const perf = {
+      cpu: { value: q('[data-perf="cpu"]'), bar: q('[data-perf-bar="cpu"]'), sub: q('[data-perf-sub="cpu"]') },
+      memory: { value: q('[data-perf="memory"]'), bar: q('[data-perf-bar="memory"]'), sub: q('[data-perf-sub="memory"]') },
+      storage: { value: q('[data-perf="storage"]'), bar: q('[data-perf-bar="storage"]'), sub: q('[data-perf-sub="storage"]') },
+      battery: { value: q('[data-perf="battery"]'), bar: q('[data-perf-bar="battery"]'), sub: q('[data-perf-sub="battery"]') },
+    };
+
+    const setPerf = (key: keyof typeof perf, value: string, pct: number, sub: string) => {
+      const slot = perf[key];
+      if (slot.value) slot.value.textContent = value;
+      if (slot.bar) slot.bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      if (slot.sub) slot.sub.textContent = sub;
+    };
+
+    let frameMs = 16.7;
+    const sampleFrames = (last: number) => {
+      requestAnimationFrame((now) => {
+        frameMs = frameMs * 0.9 + (now - last) * 0.1;
+        sampleFrames(now);
+      });
+    };
+    requestAnimationFrame((now) => sampleFrames(now));
+
+    const frameLog: number[] = [];
+    const perfLine = root.querySelector<SVGPolylineElement>('[data-perf-line]');
+
+    const drawPerf = async () => {
+      const cores = navigator.hardwareConcurrency || 0;
+      if (!frameLog.length) frameLog.push(...Array<number>(30).fill(frameMs));
+      frameLog.push(frameMs);
+      if (frameLog.length > 60) frameLog.shift();
+      if (perfLine) {
+        const peak = Math.max(20, ...frameLog);
+        perfLine.setAttribute(
+          'points',
+          frameLog.map((ms, i) => `${(i / 59) * 100},${32 - (ms / peak) * 30}`).join(' '),
+        );
+      }
+      setPerf('cpu', `${cores} threads`, Math.min(100, (frameMs / 16.7) * 100), `frame ${frameMs.toFixed(1)} ms`);
+
+      const mem = (performance as unknown as { memory?: { usedJSHeapSize: number; jsHeapSizeLimit: number } }).memory;
+      if (mem) {
+        const pct = (mem.usedJSHeapSize / mem.jsHeapSizeLimit) * 100;
+        setPerf('memory', `${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%`, pct, `${(mem.usedJSHeapSize / 1048576).toFixed(0)} of ${(mem.jsHeapSizeLimit / 1048576).toFixed(0)} MB`);
+      } else {
+        setPerf('memory', '—', 0, 'not exposed by this browser');
+      }
+
+      if (navigator.storage?.estimate) {
+        const { usage = 0, quota = 0 } = await navigator.storage.estimate();
+        const pct = quota ? (usage / quota) * 100 : 0;
+        setPerf('storage', `${pct.toFixed(1)}%`, pct, `${(usage / 1048576).toFixed(1)} of ${(quota / 1073741824).toFixed(1)} GB`);
+      } else {
+        setPerf('storage', '—', 0, 'not exposed by this browser');
+      }
+
+      const battery = await (navigator as unknown as { getBattery?: () => Promise<{ level: number; charging: boolean }> }).getBattery?.().catch(() => null);
+      if (battery) {
+        setPerf('battery', `${Math.round(battery.level * 100)}%`, battery.level * 100, battery.charging ? 'charging' : 'on battery');
+      } else {
+        setPerf('battery', '—', 0, 'not exposed by this browser');
+      }
+    };
+
+    drawPerf();
+    window.setInterval(drawPerf, 2000);
+
+    /* ---- Notes -------------------------------------------------------- */
+    type Note = { id: string; title: string; body: string };
+    const NOTE_KEY = 'caelestia-demo-notes';
+    const notesList = q('[data-notes-list]');
+    const notesEmpty = q('[data-notes-empty]');
+    const notesEditor = q('[data-note-editor]');
+    const noteTitle = q<HTMLInputElement>('[data-note-title]');
+    const noteBody = q<HTMLTextAreaElement>('[data-note-body]');
+    let notes: Note[] = [];
+    let activeNote: string | null = null;
+
+    try {
+      notes = JSON.parse(localStorage.getItem(NOTE_KEY) ?? '[]') as Note[];
+      if (!Array.isArray(notes)) notes = [];
+    } catch {
+      notes = [];
+    }
+
+    const saveNotes = () => {
+      try {
+        localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+      } catch {
+        /* A blocked store just means the demo does not remember. */
+      }
+    };
+
+    const drawNotes = () => {
+      if (!notesList) return;
+      notesList.innerHTML = notes
+        .map(
+          (note) =>
+            `<li><button type="button" data-note="${note.id}" aria-current="${note.id === activeNote}"><span>${note.title.trim() || 'Untitled'}</span><span>${note.body.trim().replace(/\s+/g, ' ') || 'No additional text'}</span></button></li>`,
+        )
+        .join('');
+      if (notesEmpty) notesEmpty.hidden = notes.length > 0;
+      const note = notes.find((n) => n.id === activeNote);
+      if (notesEditor) notesEditor.hidden = !note;
+      if (note) {
+        if (noteTitle) noteTitle.value = note.title;
+        if (noteBody) noteBody.value = note.body;
+      }
+    };
+
+    q('[data-note-add]')?.addEventListener('click', () => {
+      const note: Note = { id: String(Date.now()), title: '', body: '' };
+      notes = [note, ...notes];
+      activeNote = note.id;
+      saveNotes();
+      drawNotes();
+      noteTitle?.focus();
+    });
+
+    notesList?.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-note]');
+      if (!button) return;
+      activeNote = button.dataset.note ?? null;
+      drawNotes();
+    });
+
+    const syncNote = () => {
+      const note = notes.find((n) => n.id === activeNote);
+      if (!note) return;
+      note.title = noteTitle?.value ?? '';
+      note.body = noteBody?.value ?? '';
+      saveNotes();
+      const label = notesList?.querySelector<HTMLElement>(`[data-note="${note.id}"] > span`);
+      if (label) label.textContent = note.title.trim() || 'Untitled';
+    };
+
+    noteTitle?.addEventListener('input', syncNote);
+    noteBody?.addEventListener('input', syncNote);
+
+    q('[data-note-delete]')?.addEventListener('click', () => {
+      notes = notes.filter((n) => n.id !== activeNote);
+      activeNote = null;
+      saveNotes();
+      drawNotes();
+      say('Note deleted.');
+    });
+
+    drawNotes();
+
+    /* ---- Notifications ------------------------------------------------ */
+    const notifList = q('[data-notif-list]');
+    const notifEmpty = q('[data-notif-empty]');
+    const notifCount = q('[data-notif-count]');
+
+    const drawNotifs = () => {
+      const items = qa('[data-notif]');
+      if (notifEmpty) notifEmpty.hidden = items.length > 0;
+      if (notifCount) notifCount.textContent = `${items.length} notification${items.length === 1 ? '' : 's'}`;
+    };
+
+    notifList?.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const dismiss = target.closest<HTMLButtonElement>('[data-notif-dismiss]');
+      if (dismiss) {
+        dismiss.closest('[data-notif]')?.remove();
+        drawNotifs();
+        say('Notification dismissed.');
+        return;
+      }
+      const toggle = target.closest<HTMLButtonElement>('[data-notif-toggle]');
+      if (toggle) {
+        const body = toggle.closest('[data-notif]')?.querySelector<HTMLElement>('[data-notif-body]');
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        if (body) body.hidden = !open;
+        return;
+      }
+      say('Opening this notification is outside the demo.');
+    });
+
+    q('[data-notif-clear]')?.addEventListener('click', () => {
+      for (const item of qa('[data-notif]')) item.remove();
+      drawNotifs();
+      say('All notifications cleared.');
+    });
+
+    const notifSearch = q<HTMLInputElement>('[data-notif-search]');
+    q('[data-notif-find]')?.addEventListener('click', () => {
+      if (!notifSearch) return;
+      notifSearch.hidden = !notifSearch.hidden;
+      if (!notifSearch.hidden) notifSearch.focus();
+      else notifSearch.value = '';
+    });
+
+    notifSearch?.addEventListener('input', () => {
+      const term = notifSearch.value.trim().toLowerCase();
+      for (const item of qa('[data-notif]')) {
+        item.hidden = Boolean(term) && !(item.textContent ?? '').toLowerCase().includes(term);
+      }
+    });
+
+    drawNotifs();
+
+    q('[data-side-mode-close]')?.addEventListener('click', () => {
+      const card = q('[data-side-mode]');
+      if (card) card.hidden = true;
+      say('Card closed.');
+    });
+
+    /* ---- Assistant and news ------------------------------------------- */
+    const aiForm = q<HTMLFormElement>('[data-ai-form]');
+    const aiInput = q<HTMLInputElement>('[data-ai-input]');
+    const aiLog = q('[data-ai-log]');
+    const aiEmpty = q('[data-ai-empty]');
+
+    aiForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = (aiInput?.value ?? '').trim();
+      if (!text || !aiLog) return;
+      aiEmpty?.remove();
+      const mine = document.createElement('p');
+      mine.className = 'ai-msg ai-msg--me';
+      mine.textContent = text;
+      const reply = document.createElement('p');
+      reply.className = 'ai-msg';
+      reply.textContent = 'This demo has no model attached. Install Caelestia and it talks to the one in Nexus.';
+      aiLog.append(mine, reply);
+      aiLog.scrollTop = aiLog.scrollHeight;
+      if (aiInput) aiInput.value = '';
+    });
+
+    q('[data-news-refresh]')?.addEventListener('click', () => {
+      say('News needs a feed URL, which lives in the shell config.');
+    });
+
+    /* ---- Utilities ---------------------------------------------------- */
+    for (const toggle of qa<HTMLButtonElement>('.toggle')) {
       toggle.addEventListener('click', () => {
         const on = !toggle.classList.contains('is-on');
         toggle.classList.toggle('is-on', on);
@@ -562,35 +1113,222 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       });
     }
 
-    const timerText = root.querySelector<HTMLElement>('[data-timer]');
-    const timerBtn = root.querySelector<HTMLButtonElement>('[data-timer-start]');
-    let timerId = 0;
+    for (const dot of qa<HTMLButtonElement>('[data-toggle-goto]')) {
+      dot.addEventListener('click', () => {
+        const page = dot.dataset.toggleGoto;
+        for (const other of qa<HTMLButtonElement>('[data-toggle-goto]')) {
+          other.classList.toggle('is-active', other === dot);
+        }
+        for (const group of qa('[data-toggle-page]')) {
+          group.hidden = group.dataset.togglePage !== page;
+        }
+      });
+    }
 
-    timerBtn?.addEventListener('click', () => {
-      window.clearInterval(timerId);
-      let left = 60;
-      const draw = () => {
-        if (timerText) timerText.textContent = `${Math.floor(left / 60)}:${pad(left % 60)} remaining`;
-        if (left <= 0) {
-          window.clearInterval(timerId);
-          if (timerText) timerText.textContent = 'Nothing running';
+    const timerList = q('[data-timer-list]');
+    const timerEmpty = q('[data-timer-empty]');
+    type Timer = { id: number; left: number; handle: number };
+    const timers: Timer[] = [];
+
+    const drawTimers = () => {
+      if (timerEmpty) timerEmpty.hidden = timers.length > 0;
+      if (!timerList) return;
+      timerList.innerHTML = timers
+        .map(
+          (t) =>
+            `<li><span class="icon" aria-hidden="true">timer</span>${Math.floor(t.left / 60)}:${pad(t.left % 60)}<button class="timer-cancel" type="button" data-timer-cancel="${t.id}" aria-label="Cancel timer"><span class="icon" aria-hidden="true">close</span></button></li>`,
+        )
+        .join('');
+    };
+
+    q('[data-timer-start]')?.addEventListener('click', () => {
+      const timer: Timer = { id: Date.now(), left: 60, handle: 0 };
+      timer.handle = window.setInterval(() => {
+        timer.left -= 1;
+        if (timer.left <= 0) {
+          window.clearInterval(timer.handle);
+          timers.splice(timers.indexOf(timer), 1);
+          drawTimers();
           say('Timer finished.');
           return;
         }
-        left -= 1;
-      };
-      draw();
-      timerId = window.setInterval(draw, 1000);
+        drawTimers();
+      }, 1000);
+      timers.push(timer);
+      drawTimers();
       say('One minute timer started.');
     });
+
+    timerList?.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-timer-cancel]');
+      if (!button) return;
+      const index = timers.findIndex((t) => String(t.id) === button.dataset.timerCancel);
+      if (index >= 0) {
+        window.clearInterval(timers[index].handle);
+        timers.splice(index, 1);
+        drawTimers();
+        say('Timer cancelled.');
+      }
+    });
+
+    /* ---- Tray, session, bar ------------------------------------------- */
+    for (const row of qa<HTMLButtonElement>('[data-tray-item]')) {
+      row.addEventListener('click', () => say(`${row.dataset.trayItem} · this is a tray entry in the shell.`));
+    }
+
+    for (const row of qa<HTMLButtonElement>('[data-session]')) {
+      row.addEventListener('click', () => say(`${row.dataset.session} · the demo cannot touch your session.`));
+    }
+
+    for (const pip of qa<HTMLButtonElement>('[data-ws]')) {
+      pip.addEventListener('click', () => {
+        for (const other of qa<HTMLButtonElement>('[data-ws]')) {
+          const on = other === pip;
+          other.setAttribute('aria-pressed', String(on));
+          other.classList.toggle('ws-active', on);
+          other.classList.toggle('ws-dot', !on);
+        }
+        say(`Workspace ${Number(pip.dataset.ws) + 1}.`);
+      });
+    }
+
+    /* ---- Launcher ------------------------------------------------------ */
+    type App = { name: string; icon: string; tone?: string };
+    const APPS: Record<string, App[]> = {
+      Favorites: [
+        { name: 'Dolphin', icon: 'folder', tone: '#9ec6ff' },
+        { name: 'Firefox', icon: 'local_fire_department', tone: '#ff7a45' },
+      ],
+      'All Applications': [
+        { name: 'Dolphin', icon: 'folder', tone: '#9ec6ff' },
+        { name: 'Firefox', icon: 'local_fire_department', tone: '#ff7a45' },
+        { name: 'Konsole', icon: 'terminal' },
+        { name: 'Kate', icon: 'edit_note' },
+        { name: 'Spectacle', icon: 'screenshot_monitor' },
+        { name: 'System Settings', icon: 'settings' },
+      ],
+      'Audio & Video': [
+        { name: 'VLC', icon: 'play_circle' },
+        { name: 'Elisa', icon: 'music_note' },
+        { name: 'Haruna', icon: 'movie' },
+      ],
+      Development: [
+        { name: 'Kate', icon: 'edit_note' },
+        { name: 'Konsole', icon: 'terminal' },
+        { name: 'KDevelop', icon: 'code' },
+      ],
+      Graphics: [
+        { name: 'GIMP', icon: 'image' },
+        { name: 'Gwenview', icon: 'photo_library' },
+        { name: 'Spectacle', icon: 'screenshot_monitor' },
+      ],
+      Network: [
+        { name: 'Firefox', icon: 'local_fire_department', tone: '#ff7a45' },
+        { name: 'KDE Connect', icon: 'smartphone' },
+        { name: 'Konversation', icon: 'forum' },
+      ],
+      Settings: [
+        { name: 'System Settings', icon: 'settings' },
+        { name: 'Discover', icon: 'storefront' },
+      ],
+      System: [
+        { name: 'Dolphin', icon: 'folder', tone: '#9ec6ff' },
+        { name: 'Konsole', icon: 'terminal' },
+        { name: 'System Monitor', icon: 'monitoring' },
+      ],
+      Utilities: [
+        { name: 'Ark', icon: 'folder_zip' },
+        { name: 'KCalc', icon: 'calculate' },
+        { name: 'Spectacle', icon: 'screenshot_monitor' },
+      ],
+    };
+
+    const COMMANDS: App[] = [
+      { name: 'caelestia shell', icon: 'terminal' },
+      { name: 'caelestia scheme', icon: 'palette' },
+      { name: 'caelestia wallpaper', icon: 'image' },
+      { name: 'caelestia toggle', icon: 'toggle_on' },
+      { name: 'caelestia screenshot', icon: 'screenshot_monitor' },
+      { name: 'caelestia emoji', icon: 'mood' },
+    ];
+
+    const tiles = qa<HTMLButtonElement>('[data-tile]');
+    const cats = qa<HTMLButtonElement>('[data-cat]');
+    const search = q<HTMLInputElement>('[data-search]');
+    const launchEmpty = q('[data-launch-empty]');
+    let activeCat = 'Favorites';
+
+    const renderApps = () => {
+      const term = (search?.value ?? '').trim();
+      const commandMode = term.startsWith('>');
+      const query = commandMode ? term.slice(1).trim().toLowerCase() : term.toLowerCase();
+      const source = commandMode ? COMMANDS : APPS[activeCat] ?? [];
+      const list = source.filter((app) => !query || app.name.toLowerCase().includes(query));
+      tiles.forEach((tile, index) => {
+        const app = list[index];
+        tile.hidden = !app;
+        if (!app) return;
+        tile.dataset.app = app.name;
+        tile.setAttribute('aria-label', `${commandMode ? 'Run' : 'Open'} ${app.name}`);
+        const icon = tile.querySelector<HTMLElement>('.tile-icon');
+        if (icon) {
+          icon.textContent = app.icon;
+          icon.style.color = app.tone ?? '';
+        }
+        const label = tile.querySelector<HTMLElement>('.tile-label');
+        if (label) label.textContent = app.name;
+        const heart = tile.querySelector<HTMLElement>('.tile-heart');
+        if (heart) heart.hidden = commandMode || !(APPS.Favorites ?? []).some((fav) => fav.name === app.name);
+      });
+      for (const cat of cats) cat.hidden = commandMode;
+      if (launchEmpty) launchEmpty.hidden = list.length > 0;
+    };
+
+    for (const cat of cats) {
+      cat.addEventListener('click', () => {
+        activeCat = cat.dataset.cat ?? 'Favorites';
+        for (const other of cats) {
+          other.classList.toggle('is-active', other === cat);
+          other.setAttribute('aria-pressed', String(other === cat));
+        }
+        if (search) search.value = '';
+        renderApps();
+      });
+    }
+
+    qa('[data-tile]').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const name = tile.dataset.app ?? 'That app';
+        setOpen(null);
+        say(
+          name.startsWith('caelestia')
+            ? `That runs ${name} in the shell.`
+            : `${name} would launch here; a web page cannot start a Linux app.`,
+        );
+      });
+    });
+
+    search?.addEventListener('input', renderApps);
+    renderApps();
+
+    /* ---- Session link --------------------------------------------------- */
+    for (const app of qa<HTMLButtonElement>('[data-app]')) {
+      app.addEventListener('click', () => {
+        const name = app.dataset.app ?? 'That app';
+        say(`${name} would launch here; a web page cannot start a Linux app.`);
+      });
+    }
 
     /* The frame's own motion follows the preference, as everywhere else. */
     if (reduced.matches) root.dataset.reduced = 'true';
 
     /* `#launcher`, `#dashboard`, `#utilities`, `#sidebar` open that surface on
        load, so a link can point at one. */
-    const linked = window.location.hash.slice(1);
-    if (linked && surfaces.some((surface) => surface.dataset.surface === linked)) setOpen(linked);
+    const [linked, linkedTab] = window.location.hash.slice(1).split(':');
+    if (linked && surfaces.some((surface) => surface.dataset.surface === linked)) {
+      setOpen(linked);
+      if (linked === 'dashboard' && linkedTab) selectDash(linkedTab);
+    }
   }
 </script>
 
@@ -2044,6 +2782,797 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     color: #ffd9ea;
   }
 
+  /* ---- Controls that are now real controls --------------------------- */
+  .stage button.dash-tab,
+  .stage button.side-tab,
+  .stage button.cal-step,
+  .stage button.ring,
+  .stage button.ws-active,
+  .stage button.ws-dot,
+  .stage button.dock-item,
+  .stage button.chip--count,
+  .stage button.notif-x,
+  .stage button.side-clear,
+  .stage button.page-dot {
+    border: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .cal-step {
+    display: grid;
+    place-items: center;
+    padding: calc(4 * var(--u));
+    background: none;
+    color: var(--d-muted);
+    border-radius: calc(8 * var(--u));
+  }
+
+  .cal-step .icon {
+    font-size: calc(26 * var(--u));
+  }
+
+  .cal-step:hover {
+    color: var(--d-text);
+  }
+
+  .ring {
+    background: color-mix(in oklab, white 6%, transparent);
+    color: var(--d-text);
+  }
+
+  .ring:hover {
+    background: color-mix(in oklab, white 12%, transparent);
+  }
+
+  .ws-active,
+  .ws-dot {
+    padding: 0;
+  }
+
+  .ws-dot:hover {
+    background: color-mix(in oklab, var(--d-primary) 60%, #47464f);
+  }
+
+  .ws-active[aria-pressed='false'] {
+    background: color-mix(in oklab, white 14%, transparent);
+  }
+
+  .ws-active[aria-pressed='false'] i {
+    background: transparent;
+  }
+
+  .dock-item {
+    background: color-mix(in oklab, white 10%, transparent);
+  }
+
+  .dock-item:hover {
+    background: color-mix(in oklab, white 20%, transparent);
+  }
+
+  .notif-x {
+    display: grid;
+    place-items: center;
+    width: calc(34 * var(--u));
+    height: calc(34 * var(--u));
+    background: none;
+    border-radius: calc(17 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .notif-x:hover {
+    color: var(--d-text);
+    background: color-mix(in oklab, white 10%, transparent);
+  }
+
+  .chip--count {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(4 * var(--u));
+    padding: 0 calc(12 * var(--u));
+  }
+
+  .chip--count[aria-expanded='false'] .icon {
+    rotate: 180deg;
+  }
+
+  .side-clear {
+    background: none;
+    color: var(--d-text);
+  }
+
+  .side-clear:hover {
+    color: var(--d-primary);
+  }
+
+  .side-empty {
+    padding: calc(20 * var(--u)) calc(26 * var(--u));
+    font-size: calc(28 * var(--u));
+    color: var(--d-muted);
+  }
+
+  /* ---- Dashboard tabs ----------------------------------------------- */
+  .dash-panels {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .dash-panel {
+    display: none;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .dash-panel[data-active='true'] {
+    display: block;
+  }
+
+  .dash-panel[hidden] {
+    display: none;
+  }
+
+  .dash-tab.is-active {
+    color: var(--d-text);
+  }
+
+  /* ---- Media page --------------------------------------------------- */
+  .media-page {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: calc(40 * var(--u));
+    height: 100%;
+    padding: calc(20 * var(--u)) calc(30 * var(--u));
+  }
+
+  .media-cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(250 * var(--u));
+    height: calc(250 * var(--u));
+    border-radius: calc(30 * var(--u));
+    background: color-mix(in oklab, white 8%, transparent);
+  }
+
+  .media-cover .cover-box {
+    padding: calc(28 * var(--u)) calc(30 * var(--u));
+  }
+
+  .media-cover .cover-box .icon {
+    font-size: calc(52 * var(--u));
+  }
+
+  .media-meta {
+    display: grid;
+    gap: calc(6 * var(--u));
+    align-content: center;
+  }
+
+  .media-headline {
+    font-size: calc(40 * var(--u));
+    color: var(--d-text);
+  }
+
+  .media-sub {
+    font-size: calc(28 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .media-track {
+    display: block;
+    height: calc(6 * var(--u));
+    margin: calc(18 * var(--u)) 0 calc(14 * var(--u));
+    border-radius: calc(3 * var(--u));
+    background: color-mix(in oklab, white 12%, transparent);
+  }
+
+  .media-track i {
+    display: block;
+    width: 0;
+    height: 100%;
+  }
+
+  .media-actions {
+    display: flex;
+    align-items: center;
+    gap: calc(14 * var(--u));
+  }
+
+  .media-btn {
+    display: grid;
+    place-items: center;
+    width: calc(56 * var(--u));
+    height: calc(56 * var(--u));
+    border-radius: calc(28 * var(--u));
+    background: color-mix(in oklab, white 10%, transparent);
+    color: var(--d-muted);
+  }
+
+  .media-btn .icon {
+    font-size: calc(26 * var(--u));
+  }
+
+  .media-btn--play {
+    width: calc(72 * var(--u));
+    height: calc(72 * var(--u));
+    background: color-mix(in oklab, white 16%, transparent);
+    color: var(--d-text);
+  }
+
+  .media-btn:disabled {
+    cursor: default;
+    opacity: 0.75;
+  }
+
+  /* ---- Performance -------------------------------------------------- */
+  .perf-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: calc(20 * var(--u));
+    padding: calc(20 * var(--u)) 0 calc(10 * var(--u));
+  }
+
+  .perf-card {
+    display: grid;
+    gap: calc(8 * var(--u));
+    padding: calc(22 * var(--u));
+    border-radius: calc(24 * var(--u));
+    background: var(--d-card);
+  }
+
+  .perf-label {
+    font-size: calc(24 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .perf-value {
+    font-size: calc(44 * var(--u));
+    color: var(--d-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .perf-bar {
+    display: block;
+    height: calc(8 * var(--u));
+    border-radius: calc(4 * var(--u));
+    background: color-mix(in oklab, white 12%, transparent);
+    overflow: hidden;
+  }
+
+  .perf-bar i {
+    display: block;
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--d-primary);
+    transition: width var(--fx-time) linear;
+  }
+
+  .perf-sub {
+    font-size: calc(22 * var(--u));
+    color: var(--d-faint);
+  }
+
+  .perf-note {
+    font-size: calc(22 * var(--u));
+    color: var(--d-faint);
+  }
+
+  .dash-panel[data-dpanel='performance'] {
+    display: none;
+  }
+
+  .dash-panel[data-dpanel='performance'][data-active='true'] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .perf-chart {
+    flex: 1;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: calc(10 * var(--u));
+    margin: calc(16 * var(--u)) 0 calc(12 * var(--u));
+    padding: calc(18 * var(--u)) calc(22 * var(--u));
+    border-radius: calc(24 * var(--u));
+    background: var(--d-card);
+    min-height: 0;
+  }
+
+  .perf-chart-title {
+    font-size: calc(24 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .perf-svg {
+    width: 100%;
+    height: 100%;
+    min-height: calc(90 * var(--u));
+  }
+
+  /* ---- Weather ------------------------------------------------------ */
+  .weather-page {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+      'hero forecast'
+      'rows forecast';
+    gap: calc(18 * var(--u)) calc(30 * var(--u));
+    padding: calc(18 * var(--u)) 0;
+    height: 100%;
+  }
+
+  .weather-hero {
+    grid-area: hero;
+    display: flex;
+    align-items: center;
+    gap: calc(24 * var(--u));
+    padding: calc(22 * var(--u)) calc(26 * var(--u));
+    border-radius: calc(24 * var(--u));
+    background: var(--d-card);
+  }
+
+  .weather-hero-icon {
+    font-size: calc(80 * var(--u));
+  }
+
+  .weather-city {
+    font-size: calc(26 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .weather-big {
+    font-size: calc(56 * var(--u));
+    color: var(--d-text);
+    line-height: 1.05;
+  }
+
+  .weather-pair {
+    display: grid;
+    gap: calc(8 * var(--u));
+    margin-left: auto;
+    font-size: calc(22 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .weather-pair span {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+  }
+
+  .weather-pair b {
+    margin-left: auto;
+    color: var(--d-text);
+    font-weight: 500;
+  }
+
+  .weather-pair .icon {
+    font-size: calc(22 * var(--u));
+  }
+
+  .weather-rows {
+    grid-area: rows;
+    display: grid;
+    gap: calc(10 * var(--u));
+    padding: calc(20 * var(--u)) calc(26 * var(--u));
+    border-radius: calc(24 * var(--u));
+    background: var(--d-card);
+    font-size: calc(24 * var(--u));
+  }
+
+  .weather-rows p {
+    display: flex;
+    gap: calc(10 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .weather-rows b {
+    margin-left: auto;
+    color: var(--d-text);
+    font-weight: 500;
+  }
+
+  .weather-rows .weather-note {
+    color: var(--d-faint);
+    font-size: calc(21 * var(--u));
+  }
+
+  .weather-forecast {
+    grid-area: forecast;
+    display: grid;
+    align-content: start;
+    gap: calc(12 * var(--u));
+    padding: calc(20 * var(--u)) calc(22 * var(--u));
+    border-radius: calc(24 * var(--u));
+    background: var(--d-card);
+  }
+
+  .weather-forecast-title {
+    font-size: calc(24 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .weather-days {
+    display: grid;
+    grid-auto-flow: column;
+    gap: calc(16 * var(--u));
+  }
+
+  .weather-day {
+    display: grid;
+    justify-items: center;
+    gap: calc(6 * var(--u));
+    font-size: calc(21 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .weather-day b {
+    color: var(--d-text);
+    font-weight: 500;
+  }
+
+  .weather-day .icon {
+    font-size: calc(26 * var(--u));
+  }
+
+  /* ---- Notes -------------------------------------------------------- */
+  .notes-page {
+    display: grid;
+    grid-template-columns: calc(340 * var(--u)) 1fr;
+    gap: calc(20 * var(--u));
+    height: 100%;
+    padding: calc(18 * var(--u)) 0;
+    min-height: 0;
+  }
+
+  .notes-list {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: calc(10 * var(--u));
+    padding: calc(18 * var(--u));
+    border-radius: calc(24 * var(--u));
+    background: var(--d-card);
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .notes-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .notes-title {
+    font-size: calc(30 * var(--u));
+    color: var(--d-text);
+  }
+
+  .notes {
+    display: grid;
+    align-content: start;
+    gap: calc(8 * var(--u));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .notes li button {
+    display: grid;
+    gap: calc(2 * var(--u));
+    width: 100%;
+    padding: calc(12 * var(--u)) calc(14 * var(--u));
+    border-radius: calc(14 * var(--u));
+    background: none;
+    text-align: left;
+    color: var(--d-muted);
+  }
+
+  .notes li button > :first-child {
+    font-size: calc(24 * var(--u));
+    color: var(--d-text);
+  }
+
+  .notes li button > :last-child {
+    font-size: calc(20 * var(--u));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .notes li button[aria-current='true'] {
+    background: color-mix(in oklab, var(--d-primary) 22%, transparent);
+  }
+
+  .notes-empty {
+    align-self: start;
+    font-size: calc(24 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .notes-empty[hidden],
+  .notes[hidden] {
+    display: none;
+  }
+
+  .notes-editor {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: calc(12 * var(--u));
+    padding: calc(18 * var(--u));
+    border-radius: calc(24 * var(--u));
+    background: var(--d-card);
+    min-height: 0;
+  }
+
+  .notes-editor[hidden] {
+    display: none;
+  }
+
+  .note-title,
+  .note-body {
+    width: 100%;
+    border: 0;
+    background: none;
+    color: var(--d-text);
+    font: inherit;
+    outline: none;
+  }
+
+  .note-title {
+    font-size: calc(30 * var(--u));
+  }
+
+  .note-body {
+    font-size: calc(24 * var(--u));
+    color: var(--d-muted);
+    resize: none;
+  }
+
+  .note-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    justify-self: start;
+    padding: calc(8 * var(--u)) calc(16 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: color-mix(in oklab, white 8%, transparent);
+    color: var(--d-muted);
+  }
+
+  .note-delete .icon {
+    font-size: calc(22 * var(--u));
+  }
+
+  .note-delete:hover {
+    color: var(--d-text);
+  }
+
+  /* ---- Sidebar panels ----------------------------------------------- */
+  .side-panels {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .side-panel {
+    display: none;
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: auto 1fr;
+  }
+
+  .side-panel[data-active='true'] {
+    display: grid;
+  }
+
+  .side-panel[hidden] {
+    display: none;
+  }
+
+  .ai-log {
+    display: grid;
+    align-content: start;
+    gap: calc(12 * var(--u));
+    padding: 0 calc(26 * var(--u));
+    overflow: auto;
+  }
+
+  .ai-msg {
+    padding: calc(14 * var(--u)) calc(18 * var(--u));
+    border-radius: calc(18 * var(--u));
+    font-size: calc(26 * var(--u));
+    background: color-mix(in oklab, white 8%, transparent);
+    color: var(--d-text);
+  }
+
+  .ai-msg--me {
+    background: color-mix(in oklab, var(--d-primary) 26%, transparent);
+    justify-self: end;
+  }
+
+  .ai-form {
+    display: flex;
+    gap: calc(10 * var(--u));
+    padding: calc(12 * var(--u)) calc(20 * var(--u)) calc(18 * var(--u));
+  }
+
+  .ai-input {
+    flex: 1;
+    height: calc(58 * var(--u));
+    padding: 0 calc(20 * var(--u));
+    border-radius: calc(29 * var(--u));
+    border: calc(2 * var(--u)) solid color-mix(in oklab, white 20%, transparent);
+    background: none;
+    color: var(--d-text);
+    font: inherit;
+    font-size: calc(24 * var(--u));
+  }
+
+  .ai-input:focus {
+    outline: none;
+    border-color: var(--d-primary);
+  }
+
+  .ai-send {
+    display: grid;
+    place-items: center;
+    width: calc(58 * var(--u));
+    height: calc(58 * var(--u));
+    border-radius: calc(29 * var(--u));
+    background: var(--d-primary);
+    color: var(--d-on-primary);
+  }
+
+  .ai-send .icon {
+    font-size: calc(26 * var(--u));
+  }
+
+  .notif-body-group[hidden] {
+    display: none;
+  }
+
+  /* ---- Timers and toggle pages -------------------------------------- */
+  .timer-list {
+    display: grid;
+    gap: calc(4 * var(--u));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .timer-list li {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    font-size: calc(26 * var(--u));
+    color: var(--d-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-cancel {
+    display: grid;
+    place-items: center;
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
+    border-radius: calc(15 * var(--u));
+    background: color-mix(in oklab, white 10%, transparent);
+    color: var(--d-muted);
+  }
+
+  .timer-cancel .icon {
+    font-size: calc(18 * var(--u));
+  }
+
+  .timer-list:empty {
+    display: none;
+  }
+
+  .ucard--toggles .ucard-head {
+    margin-bottom: calc(4 * var(--u));
+  }
+
+  .toggle-pages {
+    display: grid;
+  }
+
+  .toggle-pages .toggles[hidden] {
+    display: none;
+  }
+
+  .page-dot {
+    width: calc(8 * var(--u));
+    height: calc(8 * var(--u));
+    padding: 0;
+    border-radius: calc(4 * var(--u));
+    background: color-mix(in oklab, white 22%, transparent);
+  }
+
+  .page-dot.is-active {
+    width: calc(34 * var(--u));
+    background: var(--d-text);
+  }
+
+  /* ---- Tray and session --------------------------------------------- */
+  .pane--tray,
+  .pane--session {
+    width: calc(340 * var(--u));
+    bottom: calc(100 * var(--u));
+    right: calc(30 * var(--u));
+    padding: calc(18 * var(--u));
+    display: grid;
+    gap: calc(10 * var(--u));
+    --pane-closed: translateY(calc(40 * var(--u)));
+  }
+
+  .pane--session {
+    right: calc(90 * var(--u));
+    width: calc(320 * var(--u));
+  }
+
+  .tray-title {
+    font-size: calc(24 * var(--u));
+    color: var(--d-muted);
+    padding: 0 calc(8 * var(--u));
+  }
+
+  .tray-rows {
+    display: grid;
+    gap: calc(2 * var(--u));
+  }
+
+  .tray-row {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    height: calc(56 * var(--u));
+    padding: 0 calc(14 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: none;
+    color: var(--d-text);
+    font: inherit;
+    font-size: calc(26 * var(--u));
+  }
+
+  .tray-row .icon {
+    font-size: calc(24 * var(--u));
+    color: var(--d-muted);
+  }
+
+  .tray-row:hover {
+    background: color-mix(in oklab, white 8%, transparent);
+  }
+
+  /* ---- Toast -------------------------------------------------------- */
+  .toast {
+    position: absolute;
+    z-index: 4;
+    bottom: calc(104 * var(--u));
+    left: calc(40 * var(--u));
+    max-width: calc(760 * var(--u));
+    padding: calc(14 * var(--u)) calc(24 * var(--u));
+    border-radius: calc(18 * var(--u));
+    background: color-mix(in oklab, var(--d-bg) 88%, white);
+    box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgb(0 0 0 / 0.45);
+    font-size: calc(26 * var(--u));
+    color: var(--d-text);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--fx-time) var(--fx-curve);
+  }
+
+  .toast[data-show='true'] {
+    opacity: 1;
+  }
+
+  .toast[hidden] {
+    display: none;
+  }
   /* ---- The reader's settings --------------------------------------- */
   /* The shell itself zeroes every duration when animations are switched off,
      rather than swapping in a gentler curve. */
