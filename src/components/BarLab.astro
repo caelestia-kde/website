@@ -56,10 +56,11 @@ const used = new Set(Object.values(barDefaults).flat());
                   type="button"
                   data-add={item.id}
                   data-zone-home={item.zone}
+                  data-label={item.label}
                   aria-pressed={used.has(item.id) ? 'true' : 'false'}
                 >
                   <span class="icon" aria-hidden="true">{item.icon}</span>
-                  {item.label}
+                  <span class="lib-label">{item.label}</span>
                   <span class="icon lib-plus" aria-hidden="true">{used.has(item.id) ? 'check' : 'add'}</span>
                 </button>
               </li>
@@ -87,7 +88,7 @@ const used = new Set(Object.values(barDefaults).flat());
     const reset = root.querySelector<HTMLButtonElement>('[data-reset]');
 
     const iconOf = (id: string) => library.find((b) => b.dataset.add === id)?.querySelector('.icon')?.textContent ?? '';
-    const labelOf = (id: string) => (library.find((b) => b.dataset.add === id)?.textContent ?? '').replace(/add|check/g, '').trim();
+    const labelOf = (id: string) => library.find((b) => b.dataset.add === id)?.dataset.label ?? id;
     const say = (text: string) => {
       if (announce) announce.textContent = text;
     };
@@ -100,7 +101,7 @@ const used = new Set(Object.values(barDefaults).flat());
       const ids = new Set([...root!.querySelectorAll('.chip')].map((c) => (c as HTMLElement).dataset.id));
       for (const button of library) {
         const used = ids.has(button.dataset.add!);
-        const label = (button.textContent ?? '').replace(/add|check/g, '').trim();
+        const label = button.dataset.label ?? button.dataset.add!;
         button.classList.toggle('is-used', used);
         button.setAttribute('aria-pressed', String(used));
         button.setAttribute('aria-label', used ? `Remove ${label} from the bar` : `Add ${label} to the bar`);
