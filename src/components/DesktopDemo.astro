@@ -391,12 +391,18 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       if (status) status.textContent = text;
     };
 
+    /* The panes ship with `hidden` so they are inert before script runs; from
+       here the closed state is CSS, because the shell animates the way out as
+       well as the way in. */
+    for (const surface of surfaces) {
+      surface.hidden = false;
+      surface.dataset.open = 'false';
+    }
+
     const setOpen = (name: string | null) => {
       current = name;
       for (const surface of surfaces) {
-        const on = surface.dataset.surface === name;
-        surface.hidden = !on;
-        surface.dataset.open = on ? 'true' : 'false';
+        surface.dataset.open = surface.dataset.surface === name ? 'true' : 'false';
       }
       for (const trigger of triggers) {
         trigger.setAttribute('aria-expanded', String(trigger.dataset.open === name));
@@ -425,6 +431,32 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       const back = root.querySelector<HTMLButtonElement>(`[data-open="${current}"]`);
       setOpen(null);
       back?.focus({ preventScroll: true });
+    });
+
+    /* ---- Press ripple ------------------------------------------------- */
+    /* StateLayer.press() in the shell: a circle from the point pressed, out to
+       the furthest corner times 1.3, 600ms on the standard curve at 10%, then
+       300ms of fade once it has covered the control. */
+    const stage = root.querySelector<HTMLElement>('.stage');
+
+    stage?.addEventListener('pointerdown', (event) => {
+      if (reduced.matches || event.button !== 0) return;
+      const button = (event.target as HTMLElement).closest('button');
+      if (!button) return;
+      const rect = button.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const radius = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y)) * 1.3;
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.width = `${radius * 2}px`;
+      ripple.style.height = `${radius * 2}px`;
+      ripple.style.left = `${x - radius}px`;
+      ripple.style.top = `${y - radius}px`;
+      ripple.addEventListener('animationend', () => ripple.remove());
+      button.append(ripple);
+      /* If the tab is hidden mid-ripple the event can be missed. */
+      window.setTimeout(() => ripple.remove(), 950);
     });
 
     /* ---- Clock ------------------------------------------------------- */
@@ -606,6 +638,13 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     /* One `u` is one pixel of the 2880x1920 capture the layout was measured
        from, so every value below can be read straight off that image. */
     --u: calc(100cqw / 2880);
+    /* Motion tokens, straight out of the shell's Tokens: DefaultSpatial for
+       things that move, DefaultEffects for things that only change colour. */
+    --pane-time: 500ms;
+    --pane-curve: cubic-bezier(0.38, 1.21, 0.22, 1);
+    --fx-time: 200ms;
+    --fx-curve: cubic-bezier(0.34, 0.8, 0.34, 1);
+    --pane-drop: calc(104 * var(--u));
     --d-bg: #131318;
     --d-surface: #1f1f25;
     --d-card: #2b2a31;
@@ -713,6 +752,11 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   }
 
   /* ---- Shared surfaces ---------------------------------------------- */
+  /* The shell opens every drawer by animating one value, `offsetScale`, from 1
+     to 0 with `Behavior { Anim {} }` — DefaultSpatial, 500ms on the
+     cubic-bezier(0.38, 1.21, 0.22, 1) token — and hangs opacity 1 - offsetScale
+     and one edge margin off it, so the fade and the travel share a clock. What
+     differs per surface is only which edge it moves from. */
   .pane {
     position: absolute;
     z-index: 2;
@@ -720,22 +764,83 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     background: var(--d-surface);
     box-shadow: 0 calc(18 * var(--u)) calc(50 * var(--u)) rgb(0 0 0 / 0.45);
     overflow: hidden;
-    transform-origin: center top;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: var(--pane-closed, none);
+    transition:
+      opacity var(--pane-time) var(--pane-curve),
+      transform var(--pane-time) var(--pane-curve),
+      visibility 0s linear var(--pane-time);
   }
 
   .pane[data-open='true'] {
-    animation: pane-in 220ms var(--ease-out, ease-out) both;
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--pane-time) var(--pane-curve),
+      transform var(--pane-time) var(--pane-curve),
+      visibility 0s linear 0s;
   }
 
   .pane[hidden] {
     display: none;
   }
 
-  @keyframes pane-in {
-    from {
-      opacity: 0;
-      transform: translateY(calc(14 * var(--u))) scale(0.985);
+  /* Buttons carry the shell's two layers: a hover wash of 8% onSurface that
+     fades over DefaultEffects, and a press ripple that grows from the point you
+     pressed across two SlowEffects, then fades out. */
+  .stage button {
+    position: relative;
+    overflow: hidden;
+    transition:
+      background-color var(--fx-time) var(--fx-curve),
+      color var(--fx-time) var(--fx-curve),
+      border-color var(--fx-time) var(--fx-curve);
+  }
+
+  /* Built by script, so it carries no scope attribute. */
+  :global(.ripple) {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, var(--d-text) 0%, color-mix(in oklab, var(--d-text) 60%, transparent) 58%, transparent 72%);
+    opacity: 0.1;
+    transform: scale(0.001);
+    animation:
+      ripple-grow 600ms cubic-bezier(0.2, 0, 0, 1) forwards,
+      ripple-fade 300ms cubic-bezier(0.34, 0.88, 0.34, 1) 600ms forwards;
+  }
+
+  @keyframes ripple-grow {
+    to {
+      transform: scale(1);
     }
+  }
+
+  @keyframes ripple-fade {
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* Dashboard and utilities drop from above the screen edge, five units clear. */
+  .pane--dash,
+  .pane--util {
+    --pane-closed: translateY(calc(-100% - 5 * var(--u)));
+  }
+
+  /* The launcher has the bar under it, so it grows up out of the bar instead:
+     its top edge starts level with the bottom of the screen. */
+  .pane--launcher {
+    --pane-closed: translateY(calc(100% + var(--pane-drop)));
+  }
+
+  /* The sidebar slides in from the off-screen right. */
+  .pane--side {
+    --pane-closed: translateX(calc(100% + 5 * var(--u)));
   }
 
   .round-btn {
@@ -1509,7 +1614,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     background: var(--d-card);
     color: var(--d-muted);
     cursor: pointer;
-    transition: background 140ms ease, color 140ms ease;
+    transition: background-color var(--fx-time) var(--fx-curve), color var(--fx-time) var(--fx-curve);
   }
 
   .toggle .icon {
@@ -1940,19 +2045,12 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   }
 
   /* ---- The reader's settings --------------------------------------- */
+  /* The shell itself zeroes every duration when animations are switched off,
+     rather than swapping in a gentler curve. */
   @media (prefers-reduced-motion: reduce) {
-    .pane[data-open='true'] {
-      animation: pane-fade 120ms linear both;
-    }
-
-    .toggle {
-      transition: none;
-    }
-  }
-
-  @keyframes pane-fade {
-    from {
-      opacity: 0;
+    .stage {
+      --pane-time: 1ms;
+      --fx-time: 1ms;
     }
   }
 
@@ -1981,6 +2079,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
     .stage {
       --u: calc(100cqw / 620);
+      --pane-drop: calc(84 * var(--u));
     }
 
     .wall {
