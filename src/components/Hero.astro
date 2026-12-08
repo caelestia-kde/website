@@ -5,6 +5,12 @@ import { withBase } from '../lib/paths';
 import { links, release } from '../lib/site';
 
 const tokenKeys = ['primary', 'tertiary', 'glow'];
+
+/* The command is 120 characters: on one line it forces a field wide enough to
+   read as a banner. Split after the flags the way a README writes it, and keep
+   the copy button handing out the single-line form. */
+const commandDisplay =
+  "curl -fsSL --proto '=https' --tlsv1.2 <br />https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh";
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -29,7 +35,7 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
       <p class="lede">Caelestia, ported to Plasma.</p>
 
       <div class="hero-install">
-        <CopyCommand />
+        <CopyCommand display={commandDisplay} />
 
         <div class="hero-install-foot">
           <a class="btn btn-tonal hero-cta" href={withBase('/install')} data-magnetic>
@@ -186,13 +192,13 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
     max-width: 46ch;
   }
 
-  /* The installer gets its own wider column so the command fits on one line
-     instead of wrapping into a three-line block with a dangling pipe. */
+  /* The installer sits on the prose column, not a banner: two lines, split
+     after the flags, so the block stays proportionate to the type above it. */
   .hero-install {
     display: grid;
     gap: 0.7rem;
     width: 100%;
-    max-width: 66rem;
+    max-width: 46rem;
   }
 
   .hero-install :global(.cmd) {

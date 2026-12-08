@@ -35,41 +35,6 @@ export const navItems = [
   { href: '/gallery', label: 'Gallery' },
 ];
 
-// The bar is assembled from named entries in shell.json. This is the subset the
-// builder offers, with the icon each one draws in the shell.
-export const barZones = [
-  { id: 'left', label: 'Left' },
-  { id: 'center', label: 'Center' },
-  { id: 'right', label: 'Right' },
-];
-
-export const barLibrary = [
-  { id: 'logo', label: 'Logo', icon: 'flare', zone: 'left' },
-  { id: 'workspaces', label: 'Workspaces', icon: 'space_dashboard', zone: 'left' },
-  { id: 'greeter', label: 'Greeter', icon: 'waving_hand', zone: 'left' },
-  { id: 'dock', label: 'Dock', icon: 'call_to_action', zone: 'center' },
-  { id: 'media', label: 'Media', icon: 'music_note', zone: 'center' },
-  { id: 'clock', label: 'Clock', icon: 'schedule', zone: 'center' },
-  { id: 'weather', label: 'Weather', icon: 'partly_cloudy_day', zone: 'center' },
-  { id: 'notes', label: 'Notes', icon: 'sticky_note_2', zone: 'center' },
-  { id: 'shortcuts', label: 'Shortcuts', icon: 'keyboard', zone: 'center' },
-  { id: 'performance', label: 'Performance', icon: 'monitoring', zone: 'center' },
-  { id: 'tray', label: 'System tray', icon: 'apps', zone: 'right' },
-  { id: 'updateIndicator', label: 'Updates', icon: 'system_update', zone: 'right' },
-  { id: 'keepawake', label: 'Keep awake', icon: 'local_cafe', zone: 'right' },
-  { id: 'screencapture', label: 'Screen capture', icon: 'photo_camera', zone: 'right' },
-  { id: 'notifications', label: 'Notifications', icon: 'notifications', zone: 'right' },
-  { id: 'showDesktop', label: 'Show desktop', icon: 'desktop_windows', zone: 'right' },
-  { id: 'wallpaperDepth', label: 'Wallpaper depth', icon: 'layers', zone: 'right' },
-  { id: 'power', label: 'Power', icon: 'power_settings_new', zone: 'right' },
-];
-
-export const barDefaults = {
-  left: ['logo', 'workspaces', 'greeter'],
-  center: ['dock', 'media', 'clock', 'weather'],
-  right: ['tray', 'notifications', 'power'],
-};
-
 export const keybinds = [
   { group: 'Launch', keys: ['Meta'], action: 'Launcher' },
   { group: 'Launch', keys: ['Meta', 'Space'], action: 'Launcher, without releasing' },

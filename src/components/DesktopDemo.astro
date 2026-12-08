@@ -1,0 +1,1080 @@
+---
+import { withBase } from '../lib/paths';
+
+/* Everything below is real: the app names, the toggles and the clock are the
+   ones the shell binds or draws. Nothing here reports invented telemetry, and
+   every control changes something on screen. */
+const apps = [
+  { name: 'Kitty', icon: 'terminal' },
+  { name: 'Firefox', icon: 'public' },
+  { name: 'Code OSS', icon: 'code' },
+  { name: 'Nemo', icon: 'folder' },
+  { name: 'Discord', icon: 'forum' },
+  { name: 'Spotify', icon: 'graphic_eq' },
+  { name: 'GIMP', icon: 'image' },
+  { name: 'System Settings', icon: 'settings' },
+];
+
+const toggles = [
+  { id: 'wifi', label: 'Wi-Fi', icon: 'wifi', on: true },
+  { id: 'bluetooth', label: 'Bluetooth', icon: 'bluetooth', on: true },
+  { id: 'nightlight', label: 'Night light', icon: 'nightlight', on: false },
+  { id: 'dnd', label: 'Do not disturb', icon: 'do_not_disturb_on', on: false },
+];
+
+---
+
+<section class="demo section" aria-labelledby="demo-title">
+  <div class="shell">
+    <div class="demo-head">
+      <h2 class="h2" id="demo-title" data-reveal>Use it before you install it.</h2>
+      <p class="lede" data-reveal style="--i:2">
+        A working build of the shell's surfaces. Click the bar, open the launcher, start a timer,
+        lock the screen. Escape closes whatever is open.
+      </p>
+    </div>
+
+    <div class="frame" data-desktop data-reveal style="--i:3">
+      <div class="screen">
+        <div class="wall" aria-hidden="true"></div>
+        <div class="wall-wash" aria-hidden="true"></div>
+
+        <div class="desk-clock" aria-hidden="true">
+          <span class="desk-time" data-desk-time>--:--</span>
+          <span class="desk-date" data-desk-date>—</span>
+        </div>
+
+        <!-- Launcher -->
+        <div class="surface surface--launcher" data-surface="launcher" hidden>
+          <div class="launcher-search">
+            <span class="icon" aria-hidden="true">search</span>
+            <input
+              type="search"
+              class="launcher-input"
+              data-launcher-input
+              placeholder="Search apps"
+              aria-label="Search apps"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <kbd>Esc</kbd>
+          </div>
+          <ul class="app-grid" data-app-grid>
+            {
+              apps.map((app) => (
+                <li>
+                  <button class="app" type="button" data-app={app.name}>
+                    <span class="app-icon icon" aria-hidden="true">
+                      {app.icon}
+                    </span>
+                    <span class="app-name">{app.name}</span>
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="launcher-empty" data-launcher-empty hidden>No app matches that.</p>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="surface surface--dashboard" data-surface="dashboard" hidden>
+          <div class="dash-head">
+            <div>
+              <p class="dash-time" data-dash-time>--:--</p>
+              <p class="dash-date" data-dash-date>—</p>
+            </div>
+            <span class="icon dash-mark" aria-hidden="true">partly_cloudy_day</span>
+          </div>
+
+          <div class="calendar" data-calendar>
+            <div class="cal-head" data-cal-head></div>
+            <div class="cal-week" aria-hidden="true">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+            <div class="cal-grid" data-cal-grid></div>
+          </div>
+
+          <div class="dash-media">
+            <span class="icon" aria-hidden="true">music_note</span>
+            <div>
+              <p class="dash-media-title">Nothing playing</p>
+              <p class="dash-media-note">Start something and the card fills in.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Utilities -->
+        <div class="surface surface--utilities" data-surface="utilities" hidden>
+          <p class="surface-title">Quick toggles</p>
+          <div class="toggle-grid">
+            {
+              toggles.map((toggle) => (
+                <button
+                  class="toggle"
+                  type="button"
+                  data-toggle={toggle.id}
+                  aria-pressed={toggle.on ? 'true' : 'false'}
+                >
+                  <span class="icon" aria-hidden="true">
+                    {toggle.icon}
+                  </span>
+                  {toggle.label}
+                </button>
+              ))
+            }
+          </div>
+
+          <p class="surface-title">Timer</p>
+          <div class="timer">
+            <span class="timer-value" data-timer-value>0:00</span>
+            <div class="timer-actions">
+              <button class="chip-btn" type="button" data-timer-set="60">1 min</button>
+              <button class="chip-btn" type="button" data-timer-set="300">5 min</button>
+              <button class="chip-btn" type="button" data-timer-set="1500">25 min</button>
+              <button class="chip-btn chip-btn--accent" type="button" data-timer-toggle>Start</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="surface surface--sidebar" data-surface="sidebar" hidden>
+          <div class="side-tabs" role="tablist" aria-label="Sidebar">
+            <button class="side-tab is-on" type="button" role="tab" aria-selected="true">
+              Notifications
+            </button>
+            <button class="side-tab" type="button" role="tab" aria-selected="false" tabindex="-1">
+              Assistant
+            </button>
+            <button class="side-tab" type="button" role="tab" aria-selected="false" tabindex="-1">
+              News
+            </button>
+          </div>
+          <div class="side-body">
+            <span class="icon side-mark" aria-hidden="true">notifications_off</span>
+            <p class="side-title">No notifications</p>
+            <p class="side-note">
+              Nothing has arrived. Dismissed items stay in history, and <kbd>Meta</kbd> <kbd>Shift</kbd> <kbd>N</kbd> turns on do not disturb.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bar -->
+        <div class="bar" role="toolbar" aria-label="Demo bar">
+          <div class="bar-zone">
+            <button class="bar-btn" type="button" data-open="launcher" aria-expanded="false">
+              <span class="icon" aria-hidden="true">flare</span>
+              <span class="sr-only">Open the launcher</span>
+            </button>
+            <span class="ws-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span>
+            <span class="greeter" data-greeter aria-hidden="true">Hello</span>
+          </div>
+
+          <div class="bar-zone bar-zone--center">
+            <button class="bar-clock" type="button" data-open="dashboard" aria-expanded="false">
+              <span class="bar-clock-time" data-bar-time>--:--</span>
+              <span class="sr-only">Open the dashboard</span>
+            </button>
+          </div>
+
+          <div class="bar-zone bar-zone--end">
+            <span class="tray" aria-hidden="true">
+              <span class="icon">wifi</span>
+              <span class="icon">volume_up</span>
+              <span class="icon">battery_5_bar</span>
+            </span>
+            <button class="bar-btn" type="button" data-open="utilities" aria-expanded="false">
+              <span class="icon" aria-hidden="true">tune</span>
+              <span class="sr-only">Open utilities</span>
+            </button>
+            <button class="bar-btn" type="button" data-open="sidebar" aria-expanded="false">
+              <span class="icon" aria-hidden="true">notifications</span>
+              <span class="sr-only">Open the sidebar</span>
+            </button>
+            <button class="bar-btn" type="button" data-open="lock" aria-expanded="false">
+              <span class="icon" aria-hidden="true">lock</span>
+              <span class="sr-only">Lock the screen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lock screen -->
+        <div class="lock" data-lock hidden>
+          <span class="lock-time" data-lock-time>--:--</span>
+          <span class="lock-date" data-lock-date>—</span>
+          <button class="lock-pill" type="button" data-unlock>
+            <span class="icon" aria-hidden="true">lock_open</span>
+            Unlock
+          </button>
+        </div>
+
+        <p class="sr-only" role="status" aria-live="polite" data-demo-status></p>
+      </div>
+    </div>
+
+    <p class="demo-foot" data-reveal>
+      Every surface here is HTML and the clock is your clock, so the panels behave the way the
+      shell's do. <a class="link" href={withBase('/install')}>Install it for real</a>.
+    </p>
+  </div>
+</section>
+
+<script>
+  const maybeRoot = document.querySelector<HTMLElement>('[data-desktop]');
+
+  if (maybeRoot) {
+    const root: HTMLElement = maybeRoot;
+    const status = root.querySelector<HTMLElement>('[data-demo-status]');
+    const surfaces = [...root.querySelectorAll<HTMLElement>('[data-surface]')];
+    const openers = [...root.querySelectorAll<HTMLButtonElement>('[data-open]')];
+    const lock = root.querySelector<HTMLElement>('[data-lock]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current: string | null = null;
+
+    const say = (text: string) => {
+      if (status) status.textContent = text;
+    };
+
+    /* One surface at a time, the way the shell does it: opening one closes the
+       others, and the bar button stays the way back out. */
+    function open(name: string | null) {
+      current = name;
+      for (const surface of surfaces) {
+        const on = surface.dataset.surface === name;
+        surface.hidden = !on;
+        if (on) surface.dataset.state = 'in';
+        else delete surface.dataset.state;
+      }
+      for (const opener of openers) {
+        opener.setAttribute('aria-expanded', String(opener.dataset.open === name));
+      }
+      if (lock) lock.hidden = name !== 'lock';
+
+      if (name === 'launcher') {
+        const input = root.querySelector<HTMLInputElement>('[data-launcher-input]');
+        input?.focus({ preventScroll: true });
+      }
+      say(name ? `${name} open.` : 'Closed.');
+    }
+
+    root.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      const opener = target.closest<HTMLButtonElement>('[data-open]');
+      if (opener) {
+        const name = opener.dataset.open!;
+        open(current === name ? null : name);
+        return;
+      }
+
+      if (target.closest('[data-unlock]')) {
+        open(null);
+        say('Unlocked.');
+        return;
+      }
+
+      // Clicking the wallpaper dismisses, like clicking the desktop.
+      if (target.closest('.wall, .wall-wash') && current) open(null);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !current) return;
+      open(null);
+      root.querySelector<HTMLButtonElement>('[data-open="launcher"]')?.focus({ preventScroll: true });
+    });
+
+    /* ---- Clock --------------------------------------------------------- */
+    const timeFmt = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' });
+    const dateFmt = new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+
+    function tick() {
+      const now = new Date();
+      const time = timeFmt.format(now);
+      const date = dateFmt.format(now);
+      for (const node of root.querySelectorAll<HTMLElement>('[data-desk-time], [data-bar-time], [data-dash-time], [data-lock-time]')) {
+        node.textContent = time;
+      }
+      for (const node of root.querySelectorAll<HTMLElement>('[data-desk-date], [data-dash-date], [data-lock-date]')) {
+        node.textContent = date;
+      }
+      const greeter = root.querySelector<HTMLElement>('[data-greeter]');
+      if (greeter) {
+        const hour = now.getHours();
+        greeter.textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+      }
+    }
+    tick();
+    setInterval(tick, 15000);
+
+    /* ---- Launcher ------------------------------------------------------ */
+    const grid = root.querySelector<HTMLElement>('[data-app-grid]');
+    const empty = root.querySelector<HTMLElement>('[data-launcher-empty]');
+    const input = root.querySelector<HTMLInputElement>('[data-launcher-input]');
+    const rows = grid ? [...grid.querySelectorAll<HTMLElement>('li')] : [];
+
+    input?.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const row of rows) {
+        const name = (row.textContent ?? '').toLowerCase();
+        const match = name.includes(query);
+        row.hidden = !match;
+        if (match) shown += 1;
+      }
+      if (empty) empty.hidden = shown > 0;
+    });
+
+    grid?.addEventListener('click', (event) => {
+      const app = (event.target as Element).closest<HTMLElement>('[data-app]');
+      if (!app) return;
+      open(null);
+      say(`${app.dataset.app} is a demo entry; the real launcher would start it.`);
+    });
+
+    /* ---- Utilities ----------------------------------------------------- */
+    root.addEventListener('click', (event) => {
+      const toggle = (event.target as Element).closest<HTMLButtonElement>('[data-toggle]');
+      if (!toggle) return;
+      const on = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(on));
+      say(`${toggle.textContent?.trim()} ${on ? 'on' : 'off'}.`);
+    });
+
+    let remaining = 0;
+    let ticking: number | null = null;
+    const timerValue = root.querySelector<HTMLElement>('[data-timer-value]');
+    const timerButton = root.querySelector<HTMLButtonElement>('[data-timer-toggle]');
+
+    const paintTimer = () => {
+      const total = Math.max(0, Math.round(remaining));
+      const minutes = Math.floor(total / 60);
+      const seconds = total % 60;
+      if (timerValue) timerValue.textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
+      if (timerButton) timerButton.textContent = ticking ? 'Pause' : 'Start';
+      if (total === 0 && ticking) {
+        window.clearInterval(ticking);
+        ticking = null;
+        if (timerButton) timerButton.textContent = 'Start';
+        say('Timer finished.');
+      }
+    };
+
+    root.addEventListener('click', (event) => {
+      const preset = (event.target as Element).closest<HTMLButtonElement>('[data-timer-set]');
+      if (preset) {
+        remaining = Number(preset.dataset.timerSet);
+        if (ticking) {
+          window.clearInterval(ticking);
+          ticking = null;
+        }
+        paintTimer();
+        say(`Timer set to ${preset.textContent?.trim()}.`);
+        return;
+      }
+
+      if ((event.target as Element).closest('[data-timer-toggle]')) {
+        if (ticking) {
+          window.clearInterval(ticking);
+          ticking = null;
+        } else if (remaining > 0) {
+          ticking = window.setInterval(() => {
+            remaining -= 1;
+            paintTimer();
+          }, 1000);
+        } else {
+          remaining = 60;
+        }
+        paintTimer();
+      }
+    });
+    paintTimer();
+
+    /* ---- Calendar ------------------------------------------------------ */
+    const calHead = root.querySelector<HTMLElement>('[data-cal-head]');
+    const calGrid = root.querySelector<HTMLElement>('[data-cal-grid]');
+    if (calHead && calGrid) {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const first = new Date(year, month, 1);
+      const days = new Date(year, month + 1, 0).getDate();
+      const lead = (first.getDay() + 6) % 7; // Monday-first
+      calHead.textContent = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(now);
+      const cells: string[] = [];
+      for (let i = 0; i < lead; i += 1) cells.push('<span></span>');
+      for (let day = 1; day <= days; day += 1) {
+        const today = day === now.getDate();
+        cells.push(`<span${today ? ' class="is-today"' : ''}>${day}</span>`);
+      }
+      calGrid.innerHTML = cells.join('');
+    }
+
+    /* Put the frame's own motion behind the reduced-motion preference. */
+    if (reduced.matches) root.dataset.reduced = 'true';
+  }
+</script>
+
+<style>
+  .demo {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .demo-head {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    max-width: 44rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  /* The frame is a screen: one surface, a hairline, and a shadow deep enough to
+     read as an object standing off the page. */
+  .frame {
+    border-radius: var(--r-xl);
+    padding: 0.55rem;
+    background: var(--surface-low);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+    box-shadow: 0 50px 90px -60px rgb(0 0 0 / 0.95);
+  }
+
+  .screen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: calc(var(--r-xl) - 0.55rem);
+    overflow: hidden;
+    isolation: isolate;
+    container-type: inline-size;
+  }
+
+  .wall {
+    position: absolute;
+    inset: 0;
+    background-image: var(--hero-wallpaper, none);
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.02);
+  }
+
+  .wall-wash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface-lowest) 30%, transparent),
+      transparent 40%,
+      color-mix(in oklab, var(--surface-lowest) 55%, transparent)
+    );
+  }
+
+  .desk-clock {
+    position: absolute;
+    top: clamp(0.9rem, 4cqw, 2rem);
+    left: clamp(0.9rem, 4cqw, 2rem);
+    display: grid;
+    gap: 0.1rem;
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+  }
+
+  .desk-time {
+    font-size: clamp(1.6rem, 7cqw, 3.2rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+
+  .desk-date {
+    font-size: clamp(0.6rem, 1.6cqw, 0.8125rem);
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  /* ---- Bar ------------------------------------------------------------ */
+  .bar {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(0.55rem, 2cqw, 1rem);
+    translate: -50% 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: clamp(0.4rem, 2cqw, 1.25rem);
+    width: min(94%, 46rem);
+    padding: 0.32rem 0.5rem;
+    border-radius: var(--r-md);
+    background: color-mix(in oklab, var(--surface-lowest) 72%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 16%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .bar-zone {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .bar-zone--center {
+    justify-content: center;
+  }
+
+  .bar-zone--end {
+    justify-content: flex-end;
+  }
+
+  .bar-btn,
+  .bar-clock {
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding-inline: 0.35rem;
+    border-radius: var(--r-sm);
+    color: var(--on-surface);
+    transition:
+      background-color 160ms var(--ease-standard),
+      color 160ms var(--ease-standard);
+  }
+
+  .bar-btn .icon {
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+
+  .bar-btn:hover,
+  .bar-clock:hover {
+    background: color-mix(in oklab, var(--on-surface) 12%, transparent);
+  }
+
+  .bar-btn[aria-expanded='true'] {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+
+  .bar-btn[aria-expanded='true'] .icon {
+    color: var(--primary);
+  }
+
+  .bar-clock-time {
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--on-surface);
+    padding-inline: 0.35rem;
+  }
+
+  .ws-dots {
+    display: flex;
+    gap: 3px;
+    padding-inline: 0.25rem;
+  }
+
+  .ws-dots i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--on-surface) 34%, transparent);
+  }
+
+  .ws-dots i.is-on {
+    background: var(--primary);
+  }
+
+  .greeter {
+    font-size: var(--text-xs);
+    color: color-mix(in oklab, var(--on-surface) 70%, transparent);
+    white-space: nowrap;
+  }
+
+  .tray {
+    display: flex;
+    gap: 0.3rem;
+    color: var(--on-surface-variant);
+    padding-inline: 0.2rem;
+  }
+
+  .tray .icon {
+    font-size: 0.95rem;
+  }
+
+  /* ---- Surfaces ------------------------------------------------------- */
+  .surface {
+    position: absolute;
+    padding: clamp(0.6rem, 1.6cqw, 0.9rem);
+    border-radius: var(--r-lg);
+    background: color-mix(in oklab, var(--surface-container) 88%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 14%, transparent);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    backdrop-filter: blur(26px) saturate(150%);
+    box-shadow: 0 30px 60px -40px rgb(0 0 0 / 0.95);
+    transform-origin: bottom center;
+    animation: surface-in 220ms var(--ease-out) both;
+  }
+
+  @keyframes surface-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+    }
+  }
+
+  .surface--launcher {
+    left: 50%;
+    bottom: calc(clamp(0.55rem, 2cqw, 1rem) + 46px);
+    translate: -50% 0;
+    width: min(84%, 30rem);
+    display: grid;
+    gap: 0.5rem;
+    max-height: calc(100% - 90px);
+  }
+
+  .launcher-search {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--r-sm);
+    background: color-mix(in oklab, var(--on-surface) 8%, transparent);
+    color: var(--on-surface-variant);
+  }
+
+  .launcher-search .icon {
+    font-size: 1rem;
+  }
+
+  .launcher-input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: 0;
+    color: var(--on-surface);
+    font: inherit;
+    font-size: var(--text-sm);
+    outline: none;
+  }
+
+  .launcher-input::placeholder {
+    color: color-mix(in oklab, var(--on-surface) 46%, transparent);
+  }
+
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 0.1rem 0.3rem;
+    border-radius: var(--r-xs);
+    background: color-mix(in oklab, var(--on-surface) 10%, transparent);
+    color: var(--on-surface-faint);
+    white-space: nowrap;
+  }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+  }
+
+  .app {
+    display: grid;
+    justify-items: center;
+    gap: 0.3rem;
+    width: 100%;
+    padding: 0.5rem 0.2rem;
+    border-radius: var(--r-sm);
+    color: var(--on-surface-variant);
+    transition:
+      background-color 150ms var(--ease-standard),
+      color 150ms var(--ease-standard);
+  }
+
+  .app:hover,
+  .app:focus-visible {
+    background: color-mix(in oklab, var(--on-surface) 10%, transparent);
+    color: var(--on-surface);
+  }
+
+  .app-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--r-sm);
+    background: color-mix(in oklab, var(--primary) 18%, transparent);
+    color: var(--primary);
+    font-size: 1rem;
+  }
+
+  .app-name {
+    font-size: 0.68rem;
+    line-height: 1.25;
+    text-align: center;
+    max-width: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .launcher-empty {
+    font-size: var(--text-xs);
+    color: var(--on-surface-faint);
+    padding: 0.4rem 0.2rem;
+  }
+
+  .surface--dashboard,
+  .surface--utilities {
+    right: clamp(0.55rem, 2cqw, 1rem);
+    bottom: calc(clamp(0.55rem, 2cqw, 1rem) + 46px);
+    width: min(64%, 20rem);
+    display: grid;
+    gap: 0.6rem;
+    transform-origin: bottom right;
+  }
+
+  .surface--utilities {
+    gap: 0.7rem;
+  }
+
+  /* Ends above the bar so the controls that opened it stay reachable. */
+  .surface--sidebar {
+    right: 0;
+    top: 0;
+    bottom: calc(clamp(0.55rem, 2cqw, 1rem) + 46px);
+    width: min(52%, 17rem);
+    border-radius: var(--r-lg) 0 0 var(--r-lg);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 0.6rem;
+    transform-origin: right center;
+  }
+
+  .surface-title {
+    font-size: var(--text-xs);
+    color: var(--on-surface-faint);
+  }
+
+  .dash-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .dash-time {
+    font-size: clamp(1.3rem, 4cqw, 1.9rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dash-date {
+    font-size: var(--text-xs);
+    color: var(--on-surface-variant);
+    margin-top: 0.15rem;
+  }
+
+  .dash-mark {
+    font-size: 1.3rem;
+    color: var(--tertiary);
+  }
+
+  .calendar {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .cal-head {
+    font-size: 0.68rem;
+    color: var(--on-surface-variant);
+  }
+
+  .cal-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    font-size: 0.55rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    color: color-mix(in oklab, var(--on-surface-variant) 70%, transparent);
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    font-size: 0.6rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cal-grid span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: var(--r-xs);
+    color: var(--on-surface-variant);
+  }
+
+  .cal-grid .is-today {
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+  }
+
+  .dash-media {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.55rem;
+    border-radius: var(--r-sm);
+    background: color-mix(in oklab, var(--on-surface) 7%, transparent);
+    color: var(--on-surface-variant);
+  }
+
+  .dash-media .icon {
+    font-size: 1.1rem;
+    color: var(--on-surface-faint);
+  }
+
+  .dash-media-title {
+    font-size: var(--text-xs);
+    color: var(--on-surface);
+  }
+
+  .dash-media-note {
+    font-size: 0.65rem;
+    color: var(--on-surface-faint);
+  }
+
+  .toggle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: var(--r-sm);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+    font-size: 0.68rem;
+    color: var(--on-surface-variant);
+    text-align: left;
+    transition:
+      background-color 160ms var(--ease-standard),
+      border-color 160ms var(--ease-standard),
+      color 160ms var(--ease-standard);
+  }
+
+  .toggle .icon {
+    font-size: 0.95rem;
+  }
+
+  .toggle[aria-pressed='true'] {
+    background: color-mix(in oklab, var(--primary) 26%, transparent);
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    color: var(--on-surface);
+  }
+
+  .toggle[aria-pressed='true'] .icon {
+    color: var(--primary);
+  }
+
+  .timer {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .timer-value {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--on-surface);
+  }
+
+  .timer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .chip-btn {
+    height: 24px;
+    padding-inline: 0.45rem;
+    border-radius: var(--r-xs);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 14%, transparent);
+    font-size: 0.65rem;
+    color: var(--on-surface-variant);
+  }
+
+  .chip-btn:hover {
+    color: var(--on-surface);
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+
+  .chip-btn--accent {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+    border-color: transparent;
+    color: var(--on-surface);
+  }
+
+  .side-tabs {
+    display: flex;
+    gap: 0.2rem;
+  }
+
+  .side-tab {
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--r-xs);
+    font-size: 0.68rem;
+    color: var(--on-surface-faint);
+  }
+
+  .side-tab.is-on {
+    background: color-mix(in oklab, var(--on-surface) 10%, transparent);
+    color: var(--on-surface);
+  }
+
+  .side-body {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.4rem;
+    text-align: center;
+    padding: 0.5rem;
+  }
+
+  .side-mark {
+    font-size: 1.6rem;
+    color: color-mix(in oklab, var(--on-surface) 34%, transparent);
+  }
+
+  .side-title {
+    font-size: var(--text-sm);
+    color: var(--on-surface);
+  }
+
+  .side-note {
+    font-size: 0.68rem;
+    line-height: 1.5;
+    color: var(--on-surface-faint);
+    max-width: 22ch;
+  }
+
+  /* ---- Lock ----------------------------------------------------------- */
+  .lock {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.35rem;
+    background: color-mix(in oklab, var(--surface-lowest) 44%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+  }
+
+  .lock-time {
+    font-size: clamp(2.2rem, 9cqw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+
+  .lock-date {
+    font-size: clamp(0.65rem, 1.8cqw, 0.8125rem);
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .lock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--r-full);
+    background: color-mix(in oklab, var(--on-surface) 92%, transparent);
+    color: var(--surface-lowest);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    animation: pill-in 260ms var(--ease-out) both;
+  }
+
+  @keyframes pill-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+
+  .lock-pill .icon {
+    font-size: 1rem;
+  }
+
+  .demo-foot {
+    margin-top: 1rem;
+    font-size: var(--text-xs);
+    color: var(--on-surface-faint);
+    max-width: 62ch;
+  }
+
+  @container (max-width: 560px) {
+    .surface--launcher,
+    .surface--dashboard,
+    .surface--utilities {
+      width: 94%;
+      left: 3%;
+      right: 3%;
+      translate: 0 0;
+      transform-origin: bottom center;
+    }
+
+    .surface--sidebar {
+      width: 84%;
+    }
+
+    .greeter,
+    .ws-dots {
+      display: none;
+    }
+  }
+
+  /* A 16:10 screen at phone width is 200px tall, which leaves no room to use a
+     panel. Turn the frame portrait while it is this narrow so the desktop still
+     has a middle to open things into. */
+  @media (max-width: 640px) {
+    .screen {
+      aspect-ratio: 4 / 5;
+    }
+
+    .bar {
+      width: 96%;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .bar,
+    .surface,
+    .lock {
+      background: var(--surface-container);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .surface,
+    .lock-pill {
+      animation: surface-fade 120ms linear both;
+    }
+  }
+
+  @keyframes surface-fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

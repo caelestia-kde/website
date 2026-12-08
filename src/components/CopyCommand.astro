@@ -4,11 +4,13 @@ import { installCommand } from '../lib/site';
 interface Props {
   command?: string;
   label?: string;
+  /** HTML for the visible line; falls back to the command broken at slashes. */
+  display?: string;
 }
-const { command = installCommand, label = 'Copy install command' } = Astro.props;
+const { command = installCommand, label = 'Copy install command', display } = Astro.props;
 // Break at slashes before breaking mid-word, so a wrapped URL still reads as a
 // path. `<wbr>` carries no text, so selecting or copying is unaffected.
-const displayCommand = command.split('/').join('/<wbr />');
+const displayCommand = display ?? command.split('/').join('/<wbr />');
 ---
 
 <div class="cmd" data-cmd>
