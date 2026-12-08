@@ -4,13 +4,64 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { withBase } from '../lib/paths';
 import { links } from '../lib/site';
-import shellShot from '../assets/shots/shell.png';
-import lockscreenShot from '../assets/shots/lockscreen.png';
-import autumnShot from '../assets/shots/autumn.png';
+import launcherShot from '../assets/shots/shot-launcher.png';
+import dashboardShot from '../assets/shots/shot-dashboard.png';
+import utilitiesShot from '../assets/shots/shot-utilities.png';
+import sidebarShot from '../assets/shots/shot-sidebar.png';
+import nexusShot from '../assets/shots/shot-nexus.png';
+import desktopShot from '../assets/shots/shot-desktop.png';
 
-const shellFull = await getImage({ src: shellShot, width: 1920, format: 'avif' });
-const lockFull = await getImage({ src: lockscreenShot, width: 1920, format: 'avif' });
-const autumnFull = await getImage({ src: autumnShot, width: 1366, format: 'avif' });
+const launcherFull = await getImage({ src: launcherShot, width: 1920, format: 'avif' });
+const dashboardFull = await getImage({ src: dashboardShot, width: 1920, format: 'avif' });
+const utilitiesFull = await getImage({ src: utilitiesShot, width: 1920, format: 'avif' });
+const sidebarFull = await getImage({ src: sidebarShot, width: 1920, format: 'avif' });
+const nexusFull = await getImage({ src: nexusShot, width: 1920, format: 'avif' });
+const desktopFull = await getImage({ src: desktopShot, width: 1920, format: 'avif' });
+
+const shots = [
+  {
+    key: 'desktop',
+    full: desktopFull,
+    src: desktopShot,
+    title: 'Desktop',
+    alt: 'The Caelestia desktop on Plasma over a sunset wallpaper: an oversized clock with a hairline divider above the date, and a bar along the bottom with the launcher, workspace dots, a greeter, the dock, and the status cluster.',
+  },
+  {
+    key: 'launcher',
+    full: launcherFull,
+    src: launcherShot,
+    title: 'Launcher',
+    alt: 'The Caelestia launcher: a dark panel over a sunset wallpaper, a greeting above a category list on the left and pinned apps on the right, with a search field along the bottom.',
+  },
+  {
+    key: 'dashboard',
+    full: dashboardFull,
+    src: dashboardShot,
+    title: 'Dashboard',
+    alt: 'The Caelestia dashboard: a tab bar over a bento of glass cards holding a weather reading, an uptime note, the time, a month calendar and three ring gauges, with a media card on the right.',
+  },
+  {
+    key: 'utilities',
+    full: utilitiesFull,
+    src: utilitiesShot,
+    title: 'Utilities',
+    alt: 'The Caelestia utilities panel: a timer card with nothing running, a screen capture card with capture buttons, and a grid of quick toggles where the enabled ones are filled.',
+  },
+  {
+    key: 'sidebar',
+    full: sidebarFull,
+    src: sidebarShot,
+    title: 'Sidebar',
+    alt: 'The Caelestia notification sidebar on the right edge, with Notifications, AI Assistant and News tabs above a grouped notification list.',
+  },
+  {
+    key: 'nexus',
+    full: nexusFull,
+    src: nexusShot,
+    title: 'Nexus, toggle and rearrange',
+    alt: 'Nexus on its Toggle and rearrange page: a category rail on the left, active bar components in the middle that can be dragged, and a library of components with add buttons on the right.',
+  },
+];
 
 const details = [
   {
@@ -54,71 +105,36 @@ const details = [
 >
   <PageHeader
     title="Every state, at full size."
-    lede="The desktop, the lock screen and the panels in between."
+    lede="The desktop and the panels that float over it."
   />
 
   <section class="gallery section" aria-label="Screenshots">
     <div class="shell">
       <div class="stack">
-        {/* Above the fold on purpose: these are the page's first impression and
-            must not wait on an intersection observer. The panel grid below
-            staggers in, because it is met while scrolling. */}
-        <figure class="shot">
-          <button class="shot-frame glass" type="button" data-zoom={shellFull.src}>
-            <Image
-              src={shellShot}
-              alt="The Caelestia desktop on Plasma with a vertical dock, oversized clock and a bottom visualizer over a canyon wallpaper."
-              widths={[900, 1320, 1920]}
-              sizes="(min-width: 1100px) 1140px, 92vw"
-              format="avif"
-              loading="eager"
-            />
-            <span class="shot-zoom" aria-hidden="true">
-              <span class="icon">zoom_in</span>
-            </span>
-          </button>
-          <figcaption>
-            <span class="cap-title">Desktop</span>
-          </figcaption>
-        </figure>
-
-        <figure class="shot">
-          <button class="shot-frame glass" type="button" data-zoom={lockFull.src}>
-            <Image
-              src={lockscreenShot}
-              alt="The Caelestia lock screen with frosted cards for weather, system information, media and notifications around a large clock."
-              widths={[900, 1320, 1920]}
-              sizes="(min-width: 1100px) 1140px, 92vw"
-              format="avif"
-              loading="lazy"
-            />
-            <span class="shot-zoom" aria-hidden="true">
-              <span class="icon">zoom_in</span>
-            </span>
-          </button>
-          <figcaption>
-            <span class="cap-title">Lock screen</span>
-          </figcaption>
-        </figure>
-
-        <figure class="shot">
-          <button class="shot-frame glass" type="button" data-zoom={autumnFull.src}>
-            <Image
-              src={autumnShot}
-              alt="Caelestia over an autumn wallpaper with a maple tree at sunset, an audio visualizer across the lower third and a media widget in the corner."
-              widths={[900, 1366]}
-              sizes="(min-width: 1100px) 1140px, 92vw"
-              format="avif"
-              loading="lazy"
-            />
-            <span class="shot-zoom" aria-hidden="true">
-              <span class="icon">zoom_in</span>
-            </span>
-          </button>
-          <figcaption>
-            <span class="cap-title">Media session</span>
-          </figcaption>
-        </figure>
+        {/* Every frame is a live capture of 2.8.0 at 1.7 scale, so the bar and
+            the panels are the ones the shell actually draws. */}
+        {
+          shots.map((shot, index) => (
+            <figure class="shot">
+              <button class="shot-frame glass" type="button" data-zoom={shot.full.src}>
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  widths={[900, 1320, 1920]}
+                  sizes="(min-width: 1100px) 1140px, 92vw"
+                  format="avif"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                />
+                <span class="shot-zoom" aria-hidden="true">
+                  <span class="icon">zoom_in</span>
+                </span>
+              </button>
+              <figcaption>
+                <span class="cap-title">{shot.title}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
       </div>
     </div>
   </section>

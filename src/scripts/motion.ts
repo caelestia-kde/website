@@ -81,17 +81,28 @@ if (finePointer) {
 
 /* Condensing nav ------------------------------------------------------ */
 const nav = document.querySelector<HTMLElement>('[data-nav]');
+const hero = document.querySelector<HTMLElement>('.hero');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-if (nav) {
+if (nav || hero) {
   const update = () => {
     const y = window.scrollY;
 
-    nav.classList.toggle('is-condensed', y > 32);
+    nav?.classList.toggle('is-condensed', y > 32);
 
     // The accent line under the bar doubles as reading position.
     const span = document.documentElement.scrollHeight - window.innerHeight;
     const progress = span > 0 ? Math.min(y / span, 1) : 0;
-    nav.style.setProperty('--nav-progress', progress.toFixed(4));
+    nav?.style.setProperty('--nav-progress', progress.toFixed(4));
+
+    /* Overview pulls the whole desktop into a rounded card; the hero does the
+       same on the way out, so the fold is a surface that recedes rather than a
+       wallpaper that just scrolls away. */
+    if (hero && !reduced.matches) {
+      const distance = Math.max(hero.offsetHeight * 0.6, 1);
+      const p = Math.min(Math.max(y / distance, 0), 1);
+      hero.style.setProperty('--hero-card', p.toFixed(3));
+    }
   };
 
   update();

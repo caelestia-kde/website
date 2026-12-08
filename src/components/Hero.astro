@@ -2,7 +2,7 @@
 import CopyCommand from '../components/CopyCommand.astro';
 import { defaultWallpaper, wallpapers } from '../lib/palettes';
 import { withBase } from '../lib/paths';
-import { links } from '../lib/site';
+import { links, release } from '../lib/site';
 
 const tokenKeys = ['primary', 'tertiary', 'glow'];
 ---
@@ -27,6 +27,12 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
 
     <div class="hero-copy">
       <p class="lede">Caelestia, ported to Plasma.</p>
+
+      <p class="hero-release">
+        <a class="link" href={withBase('/changelog')}>
+          {release.version}, {release.label}
+        </a>
+      </p>
 
       <div class="hero-actions">
         <CopyCommand />
@@ -88,13 +94,23 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
     padding-top: clamp(7rem, 12vh, 9rem);
     padding-bottom: clamp(2.5rem, 5vh, 3.5rem);
     overflow: clip;
+    background: var(--surface-lowest);
   }
 
   .hero-field {
     position: absolute;
-    inset: 0;
-    z-index: -1;
+    inset: calc(var(--hero-card, 0) * 1.25rem);
+    z-index: 0;
     overflow: clip;
+    border-radius: calc(var(--hero-card, 0) * var(--r-xl));
+    transition: border-radius 120ms linear;
+  }
+
+  /* The content sits above the wallpaper layer now that the section paints its
+     own background behind it. */
+  .hero-inner {
+    position: relative;
+    z-index: 1;
   }
 
   .hero-wallpaper {
@@ -197,6 +213,19 @@ const tokenKeys = ['primary', 'tertiary', 'glow'];
     line-height: 1.5;
     color: var(--on-surface-faint);
     margin-top: -0.55rem;
+  }
+
+  /* The dateline is a fact the page can be held to: the release that is
+     actually running upstream, linking to what changed in it. */
+  .hero-release {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--on-surface-faint);
+    margin-top: -0.35rem;
+  }
+
+  .hero-release .link {
+    color: var(--on-surface-variant);
   }
 
   /* The palette control is the hero's stage: the page behind it is the

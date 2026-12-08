@@ -1,0 +1,536 @@
+---
+import { barDefaults, barLibrary, barZones } from '../lib/site';
+import { withBase } from '../lib/paths';
+
+const byId = new Map(barLibrary.map((item) => [item.id, item]));
+const placed = (zone: string) => (barDefaults as Record<string, string[]>)[zone].map((id) => byId.get(id)!);
+const used = new Set(Object.values(barDefaults).flat());
+---
+
+<section class="barlab section" aria-labelledby="barlab-title">
+  <div class="shell">
+    <div class="barlab-head">
+      <h2 class="h2" id="barlab-title" data-reveal>Build the bar.</h2>
+      <p class="lede" data-reveal style="--i:2">
+        The bar is a list of named entries in one JSON file, and Nexus lets you move them between
+        three zones. Drag a piece onto the bar, drag it between zones, or drop it outside to remove
+        it.
+      </p>
+    </div>
+
+    <div class="stage" data-barlab data-reveal style="--i:3">
+      <div class="stage-wall" aria-hidden="true"></div>
+
+      <div class="bar" data-bar>
+        {
+          barZones.map((zone) => (
+            <div class="zone" data-zone={zone.id} data-drop>
+              <p class="zone-label">{zone.label}</p>
+              <ul class="zone-items" aria-label={`${zone.label} zone`}>
+                {placed(zone.id).map((item) => (
+                  <li class="chip is-draggable" data-id={item.id}>
+                    <span class="icon" aria-hidden="true">{item.icon}</span>
+                    <span class="chip-label">{item.label}</span>
+                    <button class="chip-remove" type="button" aria-label={`Remove ${item.label}`}>
+                      <span class="icon" aria-hidden="true">close</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="library">
+        <p class="library-head">
+          Library
+          <span class="library-count" data-count>{used.size} / {barLibrary.length}</span>
+        </p>
+        <ul class="library-list">
+          {
+            barLibrary.map((item) => (
+              <li>
+                <button
+                  class:list={['lib-item', { 'is-used': used.has(item.id) }]}
+                  type="button"
+                  data-add={item.id}
+                  data-zone-home={item.zone}
+                  aria-pressed={used.has(item.id) ? 'true' : 'false'}
+                >
+                  <span class="icon" aria-hidden="true">{item.icon}</span>
+                  {item.label}
+                  <span class="icon lib-plus" aria-hidden="true">{used.has(item.id) ? 'check' : 'add'}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="library-foot">
+          <a class="link" href={withBase('/features')}>How Nexus composes it</a>
+          <button class="reset" type="button" data-reset>Reset</button>
+        </div>
+      </div>
+
+      <p class="sr-only" role="status" aria-live="polite" data-announce></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-barlab]');
+  if (root) {
+    const zones = [...root.querySelectorAll<HTMLElement>('[data-zone]')];
+    const library = [...root.querySelectorAll<HTMLButtonElement>('[data-add]')];
+    const announce = root.querySelector<HTMLElement>('[data-announce]');
+    const counter = root.querySelector<HTMLElement>('[data-count]');
+    const reset = root.querySelector<HTMLButtonElement>('[data-reset]');
+
+    const iconOf = (id: string) => library.find((b) => b.dataset.add === id)?.querySelector('.icon')?.textContent ?? '';
+    const labelOf = (id: string) => (library.find((b) => b.dataset.add === id)?.textContent ?? '').replace(/add|check/g, '').trim();
+    const say = (text: string) => {
+      if (announce) announce.textContent = text;
+    };
+
+    /* The DOM is the state: moving a node is the edit, so nothing has to be
+       serialised and a reload always shows what the markup shipped with. */
+    const initial = new Map(zones.map((zone) => [zone.dataset.zone!, zone.querySelector('ul')!.innerHTML]));
+
+    function syncLibrary() {
+      const ids = new Set([...root!.querySelectorAll('.chip')].map((c) => (c as HTMLElement).dataset.id));
+      for (const button of library) {
+        const used = ids.has(button.dataset.add!);
+        const label = (button.textContent ?? '').replace(/add|check/g, '').trim();
+        button.classList.toggle('is-used', used);
+        button.setAttribute('aria-pressed', String(used));
+        button.setAttribute('aria-label', used ? `Remove ${label} from the bar` : `Add ${label} to the bar`);
+        const plus = button.querySelector<HTMLElement>('.lib-plus');
+        if (plus) plus.textContent = used ? 'check' : 'add';
+      }
+      if (counter) counter.textContent = `${ids.size} / ${library.length}`;
+    }
+
+    function makeChip(id: string) {
+      const li = document.createElement('li');
+      li.className = 'chip is-draggable';
+      li.dataset.id = id;
+      li.innerHTML = `<span class="icon" aria-hidden="true">${iconOf(id)}</span>
+        <span class="chip-label">${labelOf(id)}</span>
+        <button class="chip-remove" type="button" aria-label="Remove ${labelOf(id)}">
+          <span class="icon" aria-hidden="true">close</span>
+        </button>`;
+      return li;
+    }
+
+    function add(id: string, zoneId?: string) {
+      if (root!.querySelector(`.chip[data-id="${id}"]`)) return;
+      const zone = zones.find((z) => z.dataset.zone === zoneId) ?? zones.find((z) => z.dataset.zone === library.find((b) => b.dataset.add === id)?.dataset.zoneHome);
+      zone?.querySelector('ul')?.append(makeChip(id));
+      syncLibrary();
+      say(`${labelOf(id)} added to the ${zone?.dataset.zone} zone.`);
+    }
+
+    function remove(chip: HTMLElement) {
+      const label = chip.querySelector('.chip-label')?.textContent ?? '';
+      chip.remove();
+      syncLibrary();
+      say(`${label} removed from the bar.`);
+    }
+
+    root.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      const removeBtn = target.closest('.chip-remove');
+      if (removeBtn) {
+        const chip = removeBtn.closest<HTMLElement>('.chip');
+        if (chip) remove(chip);
+        return;
+      }
+      const addBtn = target.closest<HTMLButtonElement>('[data-add]');
+      if (addBtn) {
+        const id = addBtn.dataset.add!;
+        const existing = root!.querySelector<HTMLElement>(`.chip[data-id="${id}"]`);
+        if (existing) remove(existing);
+        else add(id);
+      }
+    });
+
+    reset?.addEventListener('click', () => {
+      for (const zone of zones) {
+        const list = zone.querySelector('ul');
+        if (list) list.innerHTML = initial.get(zone.dataset.zone!) ?? '';
+      }
+      syncLibrary();
+      say('Bar reset to the defaults.');
+    });
+
+    /* Pointer drag. A chip that leaves the bar is removed; a chip that lands in
+       another third of the bar moves. Buttons above already do the same job for
+       keyboards, so this layer is enhancement only. The zone is resolved from
+       the pointer's position against the bar's own box, so a ghost element or
+       an overlapping panel can never swallow the drop. */
+    let drag: { id: string; fromBar: boolean; ghost: HTMLElement | null } | null = null;
+
+    function zoneAt(x: number, y: number): HTMLElement | null {
+      const bar = root!.querySelector<HTMLElement>('.bar');
+      if (!bar) return null;
+      const box = bar.getBoundingClientRect();
+      const stacked = window.matchMedia('(max-width: 719px)').matches;
+      if (stacked) {
+        if (x < box.left || x > box.right || y < box.top || y > box.bottom) return null;
+        // Stacked layout: the zones are rows, so vertical position picks one.
+        const index = Math.min(zones.length - 1, Math.max(0, Math.floor(((y - box.top) / box.height) * zones.length)));
+        return zones[index] ?? null;
+      }
+      if (x < box.left || x > box.right || y < box.top || y > box.bottom) return null;
+      const index = Math.min(zones.length - 1, Math.max(0, Math.floor(((x - box.left) / box.width) * zones.length)));
+      return zones[index] ?? null;
+    }
+
+    function highlight(zone: HTMLElement | null) {
+      for (const candidate of zones) candidate.classList.toggle('is-over', candidate === zone);
+    }
+
+    root.addEventListener('pointerdown', (event) => {
+      const pointer = event as PointerEvent;
+      if (pointer.button !== 0) return;
+      const target = pointer.target as Element;
+      if (target.closest('.chip-remove, [data-add], [data-reset], a')) return;
+
+      const chip = target.closest<HTMLElement>('.chip');
+      const libBtn = target.closest<HTMLElement>('[data-add]');
+      if (!chip && !libBtn) return;
+      const id = chip?.dataset.id ?? libBtn?.dataset.add;
+      if (!id) return;
+
+      drag = { id, fromBar: Boolean(chip), ghost: null };
+      root.setPointerCapture(pointer.pointerId);
+    });
+
+    root.addEventListener('pointermove', (event) => {
+      const pointer = event as PointerEvent;
+      if (!drag) return;
+      if (!drag.ghost) {
+        const chip = root!.querySelector<HTMLElement>(`.chip[data-id="${drag.id}"]`);
+        const ghost = (chip ?? makeChip(drag.id)).cloneNode(true) as HTMLElement;
+        ghost.classList.add('chip-ghost');
+        ghost.style.position = 'fixed';
+        ghost.style.pointerEvents = 'none';
+        document.body.append(ghost);
+        drag.ghost = ghost;
+        chip?.classList.add('is-taken');
+      }
+      drag.ghost.style.left = `${pointer.clientX + 10}px`;
+      drag.ghost.style.top = `${pointer.clientY - 18}px`;
+      highlight(zoneAt(pointer.clientX, pointer.clientY));
+    });
+
+    root.addEventListener('pointerup', (event) => {
+      const pointer = event as PointerEvent;
+      if (!drag) return;
+      const { id, ghost } = drag;
+      const zone = zoneAt(pointer.clientX, pointer.clientY);
+      ghost?.remove();
+      root!.querySelector('.chip.is-taken')?.classList.remove('is-taken');
+      highlight(null);
+      drag = null;
+
+      const chip = root!.querySelector<HTMLElement>(`.chip[data-id="${id}"]`);
+
+      if (!zone) {
+        if (chip) remove(chip);
+        return;
+      }
+      if (chip) {
+        zone.querySelector('ul')?.append(chip);
+        syncLibrary();
+        say(`${labelOf(id)} moved to the ${zone.dataset.zone} zone.`);
+      } else {
+        add(id, zone.dataset.zone);
+      }
+    });
+
+    syncLibrary();
+  }
+</script>
+
+<style>
+  .barlab {
+    border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  }
+
+  .barlab-head {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    max-width: 44rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(0.9rem, 1.6vw, 1.25rem);
+    border-radius: var(--r-xl);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 9%, transparent);
+    background: var(--surface-low);
+    overflow: hidden;
+  }
+
+  /* A slice of the wallpaper, not a picture of one: the same asset the shell
+     paints, cropped to the bar's height. */
+  .stage-wall {
+    position: absolute;
+    inset: 0;
+    background-image: var(--hero-wallpaper, none);
+    background-size: cover;
+    background-position: center 30%;
+    opacity: 0.5;
+    filter: saturate(115%);
+  }
+
+  .bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
+    gap: 0.5rem;
+    padding: 0.4rem;
+    border-radius: var(--r-lg);
+    background: color-mix(in oklab, var(--surface-lowest) 82%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    min-height: 62px;
+  }
+
+  .zone {
+    display: grid;
+    align-content: center;
+    gap: 0.15rem;
+    padding: 0.2rem 0.35rem;
+    border-radius: var(--r-md);
+    border: 1px dashed transparent;
+    transition:
+      border-color 180ms var(--ease-standard),
+      background-color 180ms var(--ease-standard);
+  }
+
+  .zone.is-over {
+    border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+  }
+
+  .zone:nth-child(2) {
+    justify-items: center;
+  }
+
+  .zone:nth-child(3) {
+    justify-items: end;
+  }
+
+  .zone-label {
+    font-size: var(--text-xs);
+    color: var(--on-surface-faint);
+    padding-inline: 0.2rem;
+  }
+
+  .zone-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-height: 30px;
+  }
+
+  .zone:nth-child(2) .zone-items {
+    justify-content: center;
+  }
+
+  .zone:nth-child(3) .zone-items {
+    justify-content: flex-end;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 30px;
+    padding-inline: 0.5rem;
+    border-radius: var(--r-sm);
+    background: color-mix(in oklab, var(--on-surface) 10%, transparent);
+    font-size: var(--text-xs);
+    color: var(--on-surface);
+    cursor: grab;
+    touch-action: none;
+    transition:
+      background-color 160ms var(--ease-standard),
+      opacity 160ms var(--ease-standard);
+  }
+
+  .chip:hover {
+    background: color-mix(in oklab, var(--on-surface) 16%, transparent);
+  }
+
+  .chip.is-taken {
+    opacity: 0.35;
+  }
+
+  .chip .icon {
+    font-size: 0.95rem;
+    color: var(--primary);
+  }
+
+  .chip-remove {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-inline-end: -0.2rem;
+    border-radius: var(--r-xs);
+    color: var(--on-surface-faint);
+  }
+
+  .chip-remove:hover {
+    background: color-mix(in oklab, var(--on-surface) 14%, transparent);
+    color: var(--on-surface);
+  }
+
+  .chip-remove .icon {
+    font-size: 0.85rem;
+    color: inherit;
+  }
+
+  .chip-ghost {
+    z-index: 80;
+    box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.9);
+    cursor: grabbing;
+  }
+
+  .library {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 0.2rem;
+  }
+
+  .library-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--on-surface-variant);
+  }
+
+  .library-count {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--on-surface-faint);
+  }
+
+  .library-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lib-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 34px;
+    padding-inline: 0.6rem;
+    border-radius: var(--r-sm);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 13%, transparent);
+    background: color-mix(in oklab, var(--surface-high) 40%, transparent);
+    font-size: var(--text-xs);
+    color: var(--on-surface-variant);
+    touch-action: none;
+    transition:
+      border-color 160ms var(--ease-standard),
+      color 160ms var(--ease-standard),
+      background-color 160ms var(--ease-standard);
+  }
+
+  .lib-item .icon {
+    font-size: 1rem;
+  }
+
+  .lib-item:hover {
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    color: var(--on-surface);
+  }
+
+  .lib-item.is-used {
+    color: var(--on-surface-faint);
+    border-style: dashed;
+    background: transparent;
+  }
+
+  .lib-item.is-used .icon:first-child {
+    color: var(--on-surface-faint);
+  }
+
+  .lib-plus {
+    font-size: 0.9rem !important;
+    color: var(--on-surface-faint);
+    margin-inline-start: 0.1rem;
+  }
+
+  .library-foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: var(--text-xs);
+    color: var(--on-surface-faint);
+  }
+
+  .reset {
+    height: 30px;
+    padding-inline: 0.7rem;
+    border-radius: var(--r-sm);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 13%, transparent);
+    font-size: var(--text-xs);
+    color: var(--on-surface-variant);
+  }
+
+  .reset:hover {
+    color: var(--on-surface);
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+
+  @media (max-width: 719px) {
+    .bar {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.35rem;
+    }
+
+    .zone {
+      justify-items: start;
+      padding-block: 0.3rem;
+    }
+
+    .zone:nth-child(2),
+    .zone:nth-child(3) {
+      justify-items: start;
+    }
+
+    .zone:nth-child(2) .zone-items,
+    .zone:nth-child(3) .zone-items {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chip-ghost {
+      display: none;
+    }
+  }
+</style>
