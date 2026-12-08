@@ -973,6 +973,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       if (notesEmpty) notesEmpty.hidden = notes.length > 0;
       const note = notes.find((n) => n.id === activeNote);
       if (notesEditor) notesEditor.hidden = !note;
+      q('.notes-page')?.classList.toggle('is-empty', !note);
       if (note) {
         if (noteTitle) noteTitle.value = note.title;
         if (noteBody) noteBody.value = note.body;
@@ -3229,6 +3230,11 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     height: 100%;
     padding: calc(18 * var(--u)) 0;
     min-height: 0;
+  }
+
+  /* With nothing selected there is no editor to sit beside the list. */
+  .notes-page.is-empty {
+    grid-template-columns: 1fr;
   }
 
   .notes-list {
