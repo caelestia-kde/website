@@ -4,10 +4,16 @@
    as base64 fallbacks, which cost bytes and are the only `data:` font the CSP
    would otherwise have to allow. */
 @import '@fontsource/cascadia-code/latin-400.css';
+/* The shell draws with the system face, and on a stock KDE that is Noto Sans.
+   The demo uses it so the reproduction is not a Rubik rendition of it. */
+@import '@fontsource/noto-sans/latin-400.css';
+@import '@fontsource/noto-sans/latin-500.css';
+@import '@fontsource/noto-sans/latin-600.css';
 @import 'material-symbols/rounded.css';
 
 @theme {
   --font-sans: 'Rubik Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-demo: 'Noto Sans', 'Rubik Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Cascadia Code', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --color-primary: var(--primary);
