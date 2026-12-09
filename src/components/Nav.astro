@@ -90,9 +90,6 @@ const isActive = (href: string) => path.startsWith(href);
     sheet.inert = !open;
     nav?.classList.toggle('is-open', open);
     document.documentElement.classList.toggle('nav-sheet-open', open);
-    // The smooth-scroll instance owns the scroll position, so it has to be told
-    // to stand down as well; overflow:hidden alone does not stop it.
-    document.dispatchEvent(new CustomEvent('caelestia:nav-sheet', { detail: { open } }));
     if (open) sheet.querySelector<HTMLElement>('a')?.focus();
   }
 
@@ -122,29 +119,25 @@ const isActive = (href: string) => path.startsWith(href);
 </script>
 
 <style>
-  /* One height at every scroll position: the bar is a fixed strip, so nothing
-     reflows as it takes on a surface. */
+  /* The bar always carries its own surface: content never shows through it.
+     Scrolling only steps the tone, so the strip reads as raised rather than
+     becoming a different material. */
   .nav {
     position: fixed;
     inset-inline: 0;
     top: 0;
     z-index: 50;
     pointer-events: none;
+    background: var(--surface-lowest);
     border-bottom: 1px solid transparent;
     transition:
       background-color 300ms var(--ease-soft),
-      border-color 300ms var(--ease-soft),
-      -webkit-backdrop-filter 300ms var(--ease-soft),
-      backdrop-filter 300ms var(--ease-soft);
+      border-color 300ms var(--ease-soft);
   }
 
-  /* At rest the strip is part of the page so the wallpaper reaches the top
-     edge; once content passes behind it, it steps up a tone and frosts. */
   .nav.is-condensed {
-    background: color-mix(in oklab, var(--surface-lowest) 88%, transparent);
+    background: var(--surface-container);
     border-bottom-color: color-mix(in oklab, var(--on-surface) 9%, transparent);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    backdrop-filter: blur(20px) saturate(140%);
   }
 
   .nav-inner {

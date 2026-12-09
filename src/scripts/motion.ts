@@ -1,35 +1,9 @@
-import Lenis from 'lenis';
-
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-if (!reduceMotion) {
-  const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 1 });
-
-  // The mobile nav sheet locks the page while it is open.
-  document.addEventListener('caelestia:nav-sheet', (event) => {
-    const open = (event as CustomEvent<{ open: boolean }>).detail?.open;
-    if (open) lenis.stop();
-    else lenis.start();
-  });
-
-  const frame = (time: number) => {
-    lenis.raf(time);
-    requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-
-  document.addEventListener('click', (event) => {
-    const anchor = (event.target as Element | null)?.closest?.('a[href^="#"]');
-    if (!anchor) return;
-    const id = anchor.getAttribute('href');
-    if (!id || id === '#') return;
-    const target = document.querySelector(id);
-    if (!target) return;
-    event.preventDefault();
-    lenis.scrollTo(target as HTMLElement, { offset: -80 });
-  });
-}
+/* Scrolling is the browser's. Nothing here reads the wheel or writes the
+   scroll position: anchor jumps use the native `scroll-padding-top` that
+   clears the bar, and trackpad momentum stays exactly as the OS sends it. */
 
 /* Staggered ingress --------------------------------------------------- */
 const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');

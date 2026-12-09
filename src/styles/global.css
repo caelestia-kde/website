@@ -91,8 +91,8 @@
     -webkit-tap-highlight-color: transparent;
     scrollbar-width: thin;
     scrollbar-color: color-mix(in oklab, var(--on-surface) 18%, transparent) transparent;
-    /* An in-page anchor should clear the floating bar, with or without the
-       smooth-scroll script running. */
+    /* An in-page anchor should clear the bar, since the jump is the browser's
+       own: no script intercepts the click. */
     scroll-padding-top: 6rem;
   }
 
@@ -635,13 +635,8 @@
     background: color-mix(in oklab, var(--surface-high) 92%, transparent) !important;
   }
 
-  /* The bar is transparent at rest and goes solid once condensed, instead of
-     blurring what passes behind it. */
-  .nav.is-condensed {
-    background: color-mix(in oklab, var(--surface-lowest) 97%, transparent) !important;
-  }
-
-  /* A menu sits over live content; it stays opaque in every mode. */
+  /* The bar is opaque in every mode, so only the sheet and the controls need
+     anything here. */
   .nav-sheet {
     background: var(--surface-high) !important;
   }

@@ -12,8 +12,9 @@ panels, text, accents, the hero backdrop and the browser theme color.
 - Astro 7, static output
 - Tailwind v4 (via `@tailwindcss/vite`) plus a hand-written design system in
   `src/styles/global.css`
-- Lenis for smooth scroll; reveals, pointer specular, the spring-driven drag reel and the clock are
-  hand-rolled. The script bundle is 24 kB raw, 7 kB gzipped, with no animation library.
+- Native scrolling, untouched: nothing listens to the wheel or writes the scroll position. Reveals,
+  pointer specular, the spring-driven drag reel and the clock are hand-rolled. The script bundle is
+  24 kB raw, 7 kB gzipped, with no animation library.
 - `@material/material-color-utilities` + `sharp` for the palette pipeline
 - Self-hosted Rubik (variable), Cascadia Code and Material Symbols
 
