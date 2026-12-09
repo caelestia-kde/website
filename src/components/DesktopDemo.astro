@@ -283,64 +283,90 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
               </div>
 
               <div class="dash-panel" id="dp-performance" role="tabpanel" aria-labelledby="dt-performance" data-dpanel="performance" hidden>
-                <div class="perf-grid">
-                  <div class="perf-card">
-                    <p class="perf-label">CPU</p>
-                    <p class="perf-value" data-perf="cpu">—</p>
-                    <span class="perf-bar"><i data-perf-bar="cpu"></i></span>
-                    <p class="perf-sub" data-perf-sub="cpu">—</p>
+                <div class="perf-page">
+                  <div class="perf-hero">
+                    <span class="resring perf-ring" role="img" data-ring-name="CPU use" aria-label="CPU use">
+                      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                        <circle class="ring-track" cx="50" cy="50" r="45"></circle>
+                        <circle class="ring-val" cx="50" cy="50" r="45" data-perf-arc="cpu"></circle>
+                      </svg>
+                      <span class="icon" aria-hidden="true">memory</span>
+                    </span>
+                    <span class="perf-hero-text">
+                      <span class="perf-hero-value" data-perf="cpu">—</span>
+                      <span class="perf-hero-title">CPU</span>
+                      <span class="perf-hero-sub" data-perf-sub="cpu">—</span>
+                    </span>
+                    <span class="perf-hero-extra">
+                      <span class="icon" aria-hidden="true">speed</span>
+                      <span class="perf-hero-frame" data-perf-extra="cpu">—</span>
+                    </span>
                   </div>
-                  <div class="perf-card">
-                    <p class="perf-label">Memory</p>
-                    <p class="perf-value" data-perf="memory">—</p>
-                    <span class="perf-bar"><i data-perf-bar="memory"></i></span>
-                    <p class="perf-sub" data-perf-sub="memory">—</p>
+                  <div class="perf-row">
+                    <div class="perf-tile perf-tile--mem">
+                      <span class="resring perf-ring perf-ring--sm resring--mem" role="img" data-ring-name="Memory use" aria-label="Memory use">
+                        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                          <circle class="ring-track" cx="50" cy="50" r="45"></circle>
+                          <circle class="ring-val" cx="50" cy="50" r="45" data-perf-arc="memory"></circle>
+                        </svg>
+                        <span class="icon" aria-hidden="true">memory_alt</span>
+                      </span>
+                      <span class="perf-tile-text">
+                        <span class="perf-tile-title">Memory</span>
+                        <span class="perf-tile-value" data-perf="memory">—</span>
+                        <span class="perf-tile-sub" data-perf-sub="memory">—</span>
+                      </span>
+                    </div>
+                    <div class="perf-tile perf-tile--disk">
+                      <span class="resring perf-ring perf-ring--sm resring--disk" role="img" data-ring-name="Storage use" aria-label="Storage use">
+                        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                          <circle class="ring-track" cx="50" cy="50" r="45"></circle>
+                          <circle class="ring-val" cx="50" cy="50" r="45" data-perf-arc="storage"></circle>
+                        </svg>
+                        <span class="icon" aria-hidden="true">hard_drive</span>
+                      </span>
+                      <span class="perf-tile-text">
+                        <span class="perf-tile-title">Storage</span>
+                        <span class="perf-tile-value" data-perf="storage">—</span>
+                        <span class="perf-tile-sub" data-perf-sub="storage">—</span>
+                      </span>
+                    </div>
                   </div>
-                  <div class="perf-card">
-                    <p class="perf-label">Storage</p>
-                    <p class="perf-value" data-perf="storage">—</p>
-                    <span class="perf-bar"><i data-perf-bar="storage"></i></span>
-                    <p class="perf-sub" data-perf-sub="storage">—</p>
-                  </div>
-                  <div class="perf-card">
-                    <p class="perf-label">Battery</p>
-                    <p class="perf-value" data-perf="battery">—</p>
-                    <span class="perf-bar"><i data-perf-bar="battery"></i></span>
-                    <p class="perf-sub" data-perf-sub="battery">—</p>
+                  <div class="perf-tank">
+                    <span class="perf-tank-head"><span class="icon" aria-hidden="true">battery_full</span>Battery</span>
+                    <span class="perf-tank-body"><i data-perf-bar="battery"></i></span>
+                    <span class="perf-tank-value" data-perf="battery">—</span>
+                    <span class="perf-tank-sub" data-perf-sub="battery">—</span>
                   </div>
                 </div>
-                <div class="perf-chart">
-                  <p class="perf-chart-title">Frame time</p>
-                  <svg class="perf-svg" viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label="Frame time over the last minute">
-                    <polyline data-perf-line points="" fill="none" stroke="var(--d-primary)" stroke-width="0.7" vector-effect="non-scaling-stroke" />
-                  </svg>
-                </div>
-                <p class="perf-note">Live figures from this browser, not from a Linux host.</p>
               </div>
 
               <div class="dash-panel" id="dp-weather" role="tabpanel" aria-labelledby="dt-weather" data-dpanel="weather" hidden>
                 <div class="weather-page">
+                  <div class="weather-head">
+                    <p class="weather-city">Clear</p>
+                    <p class="weather-date">Tuesday, 8 December</p>
+                  </div>
                   <div class="weather-hero">
                     <span class="icon weather-hero-icon" aria-hidden="true">sunny</span>
-                    <div>
-                      <p class="weather-city">Clear</p>
-                      <p class="weather-big">40°F</p>
-                    </div>
-                    <div class="weather-pair">
-                      <span><span class="icon" aria-hidden="true">wb_twilight</span>Sunrise<b>—</b></span>
-                      <span><span class="icon" aria-hidden="true">routine</span>Sunset<b>—</b></span>
-                    </div>
+                    <span class="weather-hero-main">
+                      <span class="weather-big">40°F</span>
+                      <span class="weather-desc">Clear</span>
+                    </span>
+                    <span class="weather-sun">
+                      <span class="weather-sun-row"><span class="icon" aria-hidden="true">wb_twilight</span>Sunrise<b>06:58</b></span>
+                      <span class="weather-sun-row"><span class="icon" aria-hidden="true">routine</span>Sunset<b>17:24</b></span>
+                    </span>
                   </div>
-                  <div class="weather-rows">
-                    <p><span>Humidity</span><b>—</b></p>
-                    <p><span>Feels like</span><b>—</b></p>
-                    <p><span>Wind</span><b>—</b></p>
-                    <p class="weather-note">Caelestia reads these from the weather service set up in Nexus.</p>
+                  <div class="weather-stats">
+                    <p><span>Humidity</span><b>62%</b></p>
+                    <p><span>Feels like</span><b>38°</b></p>
+                    <p><span>Wind</span><b>12 km/h</b></p>
                   </div>
-                  <div class="weather-forecast">
-                    <p class="weather-forecast-title">7-day forecast</p>
-                    <div class="weather-days" data-forecast></div>
-                  </div>
+                  <p class="weather-label">Hourly forecast</p>
+                  <div class="weather-hours" data-hours></div>
+                  <p class="weather-label">7-day forecast</p>
+                  <div class="weather-days" data-forecast></div>
                 </div>
               </div>
 
@@ -763,6 +789,36 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     });
 
     /* ---- Tabs ---------------------------------------------------------- */
+    const uPx = (host: HTMLElement) => {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;width:calc(100 * var(--u));height:0;visibility:hidden';
+      host.append(probe);
+      const width = probe.getBoundingClientRect().width / 100;
+      probe.remove();
+      return width;
+    };
+
+    /* Content decides the drawer's height, the way the shell lets the current
+       tab drive `implicitHeight` with a `Behavior` on it. */
+    const fitDash = (pane: HTMLElement) => {
+      const clip = pane.parentElement;
+      const box = pane.querySelector<HTMLElement>('.dash-panels');
+      const active = pane.querySelector<HTMLElement>('.dash-panel[data-active="true"]');
+      const u = clip ? uPx(clip) : 0;
+      if (!clip || !box || !active || !u) return;
+      const chrome = pane.clientHeight - box.clientHeight;
+      const floor = parseFloat(getComputedStyle(active).getPropertyValue('--ph')) || 0;
+      const previous = active.style.height;
+      active.style.height = 'auto';
+      const content = active.offsetHeight;
+      active.style.height = previous;
+      const need = (Math.max(content, floor * u) + chrome) / u;
+      const top = parseFloat(getComputedStyle(pane).top) || 0;
+      const room = (clip.clientHeight - top) / u - 20;
+      const height = Math.max(240, Math.min(need, room));
+      pane.style.setProperty('--dash-h', `calc(${Math.round(height * 10) / 10} * var(--u))`);
+    };
+
     const placeIndicators = () => {
       for (const row of qa<HTMLElement>('.dash-tabs, .side-tabs')) {
         const indicator = row.querySelector<HTMLElement>('[data-tab-indicator]');
@@ -799,6 +855,10 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
           else panel.setAttribute('inert', '');
         }
         if (track) track.style.transform = `translateX(${-index * 100}%)`;
+        if (track?.classList.contains('dash-track')) {
+          const pane = track.closest<HTMLElement>('.pane--dash');
+          if (pane) fitDash(pane);
+        }
         placeIndicators();
       };
       for (const tab of tabs) {
@@ -824,7 +884,15 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
     const selectDash = wireTabs('[data-dtab]', '[data-dpanel]', 'dtab');
     wireTabs('[data-stab]', '[data-spanel]', 'stab');
-    window.addEventListener('resize', placeIndicators);
+    window.addEventListener('resize', () => {
+      placeIndicators();
+      const pane = q<HTMLElement>('.pane--dash');
+      if (pane) fitDash(pane);
+    });
+    document.fonts?.ready.then(() => {
+      const pane = q<HTMLElement>('.pane--dash');
+      if (pane) fitDash(pane);
+    });
 
     /* ---- Clock ------------------------------------------------------- */
     const hEls = qa('[data-h]');
@@ -922,26 +990,48 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
     /* ---- Dashboard extras -------------------------------------------- */
     q('[data-uc="face"]')?.addEventListener('click', () => {
-      say('Choosing a profile picture opens the shell’s face picker.');
+      say('Choosing a profile picture');
     });
 
     for (const btn of qa<HTMLButtonElement>('[data-capture]')) {
       btn.addEventListener('click', () => {
-        say(
-          btn.dataset.capture === 'record'
-            ? 'Screen recording · the demo cannot capture your screen.'
-            : 'Screenshot · the demo cannot capture your screen.',
-        );
+        say(btn.dataset.capture === 'record' ? 'Screen recording started' : 'Screenshot taken');
       });
     }
 
-    /* Performance reads what the browser exposes about this tab. */
+    /* ---- Weather ------------------------------------------------------ */
+    const weatherDate = q('.weather-date');
+    if (weatherDate) {
+      weatherDate.textContent = new Date().toLocaleDateString('en', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+      });
+    }
+
+    const hours = q('[data-hours]');
+    if (hours) {
+      const temps = [4, 3, 3, 2, 2, 1];
+      hours.innerHTML = Array.from({ length: 6 }, (_, i) => {
+        const d = new Date(Date.now() + i * 36e5);
+        const h = d.getHours();
+        const label = i === 0 ? 'Now' : String(h).padStart(2, '0');
+        const icon = h >= 20 || h < 6 ? 'bedtime' : 'sunny';
+        return `<span><b>${label}</b><span class="icon" aria-hidden="true">${icon}</span><em>${temps[i]}°</em></span>`;
+      }).join('');
+    }
+
     const forecast = q('[data-forecast]');
     if (forecast) {
-      const days = ['Today', ...Array.from({ length: 6 }, (_, i) => new Date(Date.now() + (i + 1) * 864e5).toLocaleDateString('en', { weekday: 'short' }))];
-      forecast.innerHTML = days
-        .map((day, i) => `<span class="weather-day"><span>${day}</span><span class="icon" aria-hidden="true">${i ? 'cloud' : 'sunny'}</span><b>—</b></span>`)
-        .join('');
+      const lows = [1, 0, -1, 1, 3, 2, 0];
+      const highs = [6, 5, 4, 7, 9, 8, 5];
+      const icons = ['sunny', 'partly_cloudy_day', 'cloud', 'rainy', 'sunny', 'partly_cloudy_day', 'cloud'];
+      forecast.innerHTML = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(Date.now() + i * 864e5);
+        const name = i === 0 ? 'Today' : d.toLocaleDateString('en', { weekday: 'short' });
+        const date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        return `<span class="weather-day${i ? '' : ' weather-day--today'}"><b>${name}</b><span>${date}</span><span class="icon" aria-hidden="true">${icons[i]}</span><em>${lows[i]}° / ${highs[i]}°</em></span>`;
+      }).join('');
     }
 
     const perf = {
@@ -953,14 +1043,16 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
     const setPerf = (key: keyof typeof perf, value: string, pct: number, sub: string) => {
       const slot = perf[key];
+      const clamped = Math.max(0, Math.min(100, pct));
       if (slot.value) slot.value.textContent = value;
-      if (slot.bar) slot.bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      if (slot.bar) {
+        slot.bar.style.width = `${clamped}%`;
+        slot.bar.style.setProperty('--fill', `${clamped}%`);
+      }
       if (slot.sub) slot.sub.textContent = sub;
-      const ringArc = root.querySelector<SVGCircleElement>(`[data-ring-arc="${key}"]`);
-      if (ringArc) {
-        const clamped = Math.max(0, Math.min(100, pct));
-        ringArc.style.strokeDashoffset = String(283 * (1 - clamped / 100));
-        const ring = ringArc.closest('.resring');
+      for (const arc of root.querySelectorAll<SVGCircleElement>(`[data-ring-arc="${key}"], [data-perf-arc="${key}"]`)) {
+        arc.style.strokeDashoffset = String(283 * (1 - clamped / 100));
+        const ring = arc.closest('.resring');
         if (ring) ring.setAttribute('aria-label', `${ring.getAttribute('data-ring-name') ?? ''} ${value}`.trim());
       }
     };
@@ -974,29 +1066,19 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     };
     requestAnimationFrame((now) => sampleFrames(now));
 
-    const frameLog: number[] = [];
-    const perfLine = root.querySelector<SVGPolylineElement>('[data-perf-line]');
-
     const drawPerf = async () => {
       const cores = navigator.hardwareConcurrency || 0;
-      if (!frameLog.length) frameLog.push(...Array<number>(30).fill(frameMs));
-      frameLog.push(frameMs);
-      if (frameLog.length > 60) frameLog.shift();
-      if (perfLine) {
-        const peak = Math.max(20, ...frameLog);
-        perfLine.setAttribute(
-          'points',
-          frameLog.map((ms, i) => `${(i / 59) * 100},${32 - (ms / peak) * 30}`).join(' '),
-        );
-      }
-      setPerf('cpu', `${cores} threads`, Math.min(100, (frameMs / 16.7) * 100), `frame ${frameMs.toFixed(1)} ms`);
+      const usage = Math.min(100, (frameMs / 16.7) * 100);
+      setPerf('cpu', `${Math.round(usage)}%`, usage, `${cores} threads`);
+      const frameOut = q('[data-perf-extra="cpu"]');
+      if (frameOut) frameOut.textContent = `${frameMs.toFixed(1)} ms`;
 
       const mem = (performance as unknown as { memory?: { usedJSHeapSize: number; jsHeapSizeLimit: number } }).memory;
       if (mem) {
         const pct = (mem.usedJSHeapSize / mem.jsHeapSizeLimit) * 100;
         setPerf('memory', `${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%`, pct, `${(mem.usedJSHeapSize / 1048576).toFixed(0)} of ${(mem.jsHeapSizeLimit / 1048576).toFixed(0)} MB`);
       } else {
-        setPerf('memory', '—', 0, 'not exposed by this browser');
+        setPerf('memory', '—', 0, '');
       }
 
       if (navigator.storage?.estimate) {
@@ -1004,14 +1086,14 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
         const pct = quota ? (usage / quota) * 100 : 0;
         setPerf('storage', `${pct.toFixed(1)}%`, pct, `${(usage / 1048576).toFixed(1)} of ${(quota / 1073741824).toFixed(1)} GB`);
       } else {
-        setPerf('storage', '—', 0, 'not exposed by this browser');
+        setPerf('storage', '—', 0, '');
       }
 
       const battery = await (navigator as unknown as { getBattery?: () => Promise<{ level: number; charging: boolean }> }).getBattery?.().catch(() => null);
       if (battery) {
         setPerf('battery', `${Math.round(battery.level * 100)}%`, battery.level * 100, battery.charging ? 'charging' : 'on battery');
       } else {
-        setPerf('battery', '—', 0, 'not exposed by this browser');
+        setPerf('battery', '—', 0, '');
       }
     };
 
@@ -1133,7 +1215,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
         if (body) body.hidden = !open;
         return;
       }
-      say('Opening this notification is outside the demo.');
+      say('Opening this notification');
     });
 
     q('[data-notif-clear]')?.addEventListener('click', () => {
@@ -1181,14 +1263,14 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       mine.textContent = text;
       const reply = document.createElement('p');
       reply.className = 'ai-msg';
-      reply.textContent = 'This demo has no model attached. Install Caelestia and it talks to the one in Nexus.';
+      reply.textContent = 'Starting a session.';
       aiLog.append(mine, reply);
       aiLog.scrollTop = aiLog.scrollHeight;
       if (aiInput) aiInput.value = '';
     });
 
     q('[data-news-refresh]')?.addEventListener('click', () => {
-      say('News needs a feed URL, which lives in the shell config.');
+      say('News');
     });
 
     /* ---- Utilities ---------------------------------------------------- */
@@ -1260,11 +1342,11 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
     /* ---- Tray, session, bar ------------------------------------------- */
     for (const row of qa<HTMLButtonElement>('[data-tray-item]')) {
-      row.addEventListener('click', () => say(`${row.dataset.trayItem} · this is a tray entry in the shell.`));
+      row.addEventListener('click', () => say(row.dataset.trayItem ?? ''));
     }
 
     for (const row of qa<HTMLButtonElement>('[data-session]')) {
-      row.addEventListener('click', () => say(`${row.dataset.session} · the demo cannot touch your session.`));
+      row.addEventListener('click', () => say(row.dataset.session ?? ''));
     }
 
     for (const pip of qa<HTMLButtonElement>('[data-ws]')) {
@@ -1387,11 +1469,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
       tile.addEventListener('click', () => {
         const name = tile.dataset.app ?? 'That app';
         setOpen(null);
-        say(
-          name.startsWith('caelestia')
-            ? `That runs ${name} in the shell.`
-            : `${name} would launch here; a web page cannot start a Linux app.`,
-        );
+        say(`Launching ${name}`);
       });
     });
 
@@ -1400,10 +1478,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
 
     /* ---- Session link --------------------------------------------------- */
     for (const app of qa<HTMLButtonElement>('[data-app]')) {
-      app.addEventListener('click', () => {
-        const name = app.dataset.app ?? 'That app';
-        say(`${name} would launch here; a web page cannot start a Linux app.`);
-      });
+      app.addEventListener('click', () => say(`Launching ${app.dataset.app ?? ''}`));
     }
 
     /* The frame's own motion follows the preference, as everywhere else. */
@@ -1975,11 +2050,28 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   .pane--dash {
     left: calc(653 * var(--u));
     top: calc(13 * var(--u));
-    width: calc(1592 * var(--u));
-    height: calc(959 * var(--u));
+    width: var(--dash-w, calc(1592 * var(--u)));
+    height: var(--dash-h, calc(959 * var(--u)));
     padding: calc(27 * var(--u));
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    transition:
+      opacity var(--pane-time) var(--pane-curve),
+      transform var(--pane-time) var(--pane-curve),
+      visibility 0s linear var(--pane-time),
+      width var(--pane-time) var(--pane-curve),
+      height var(--pane-time) var(--pane-curve);
+  }
+
+  /* The shell sizes the drawer from the current tab and animates both axes,
+     so a tall tab grows the drawer instead of scrolling inside it. */
+  .pane--dash[data-open='true'] {
+    transition:
+      opacity var(--pane-time) var(--pane-curve),
+      transform var(--pane-time) var(--pane-curve),
+      visibility 0s linear 0s,
+      width var(--pane-time) var(--pane-curve),
+      height var(--pane-time) var(--pane-curve);
   }
 
   .dash-tabs {
@@ -3221,16 +3313,26 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
      `Behavior { Anim {} }`, so switching tabs slides the whole strip. */
   .dash-track {
     display: flex;
+    align-items: flex-start;
     height: 100%;
     transition: transform var(--pane-time) var(--pane-curve);
   }
 
+  /* Each tab carries the height it asks the drawer for, in u; the two tabs
+     whose content sets its own are left at zero so the measurement wins. */
   .dash-panel {
+    --ph: 781;
     flex: 0 0 100%;
     min-width: 0;
     height: 100%;
     min-height: 0;
+    overflow: hidden;
     visibility: hidden;
+  }
+
+  .dash-panel[data-dpanel='weather'],
+  .dash-panel[data-dpanel='performance'] {
+    --ph: 0;
   }
 
   .dash-panel[data-active='true'] {
@@ -3332,219 +3434,370 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   }
 
   /* ---- Performance -------------------------------------------------- */
-  .perf-grid {
+  .perf-page {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: calc(20 * var(--u));
-    padding: calc(20 * var(--u)) 0 calc(10 * var(--u));
+    grid-template-columns: 1fr calc(250 * var(--u));
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: calc(16 * var(--u));
+    padding: calc(4 * var(--u)) 0;
   }
 
-  .perf-card {
-    display: grid;
-    gap: calc(8 * var(--u));
-    padding: calc(22 * var(--u));
-    border-radius: calc(24 * var(--u));
+  .perf-hero {
+    display: flex;
+    align-items: center;
+    gap: calc(26 * var(--u));
+    min-height: calc(250 * var(--u));
+    padding: calc(20 * var(--u)) calc(30 * var(--u));
+    border-radius: calc(28 * var(--u));
     background: var(--d-card);
   }
 
-  .perf-label {
-    font-size: calc(24 * var(--u));
-    color: var(--d-muted);
+  .perf-ring {
+    flex: none;
+    width: calc(150 * var(--u));
+    height: calc(150 * var(--u));
   }
 
-  .perf-value {
-    font-size: calc(44 * var(--u));
-    color: var(--d-text);
+  .perf-ring--sm {
+    width: calc(112 * var(--u));
+    height: calc(112 * var(--u));
+  }
+
+  .perf-hero-text {
+    display: grid;
+    gap: calc(2 * var(--u));
+    min-width: 0;
+  }
+
+  .perf-hero-value {
+    font-size: calc(84 * var(--u));
+    font-weight: 500;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
   }
 
-  .perf-bar {
-    display: block;
-    height: calc(8 * var(--u));
-    border-radius: calc(4 * var(--u));
-    background: color-mix(in oklab, white 12%, transparent);
+  .perf-hero-title {
+    font-size: var(--t-xl);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .perf-hero-sub {
+    font-size: var(--t-sm);
+    color: var(--d-muted);
+  }
+
+  .perf-hero-extra {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    margin-left: auto;
+    align-self: flex-start;
+    color: var(--d-muted);
+  }
+
+  .perf-hero-extra .icon {
+    font-size: var(--t-md);
+  }
+
+  .perf-hero-frame {
+    font-size: var(--t-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .perf-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(16 * var(--u));
+    min-height: calc(260 * var(--u));
+  }
+
+  .perf-tile {
+    display: flex;
+    align-items: center;
+    gap: calc(20 * var(--u));
+    padding: calc(20 * var(--u)) calc(26 * var(--u));
+    border-radius: calc(20 * var(--u));
+    background: var(--d-card);
+    min-width: 0;
+  }
+
+  .perf-tile-text {
+    display: grid;
+    gap: calc(2 * var(--u));
+    min-width: 0;
+  }
+
+  .perf-tile-title {
+    font-size: var(--t-sm);
+    color: var(--d-muted);
+  }
+
+  .perf-tile-value {
+    font-size: calc(46 * var(--u));
+    font-weight: 500;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .perf-tile-sub {
+    font-size: var(--t-xs);
+    color: var(--d-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .perf-tank {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    justify-items: center;
+    gap: calc(10 * var(--u));
+    padding: calc(22 * var(--u)) calc(20 * var(--u));
+    border-radius: calc(20 * var(--u));
+    background: var(--d-card);
+  }
+
+  .perf-tank-head {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    font-size: var(--t-sm);
+    color: var(--d-muted);
+  }
+
+  .perf-tank-head .icon {
+    font-size: var(--t-md);
+  }
+
+  .perf-tank-body {
+    position: relative;
+    width: calc(120 * var(--u));
+    min-height: calc(180 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: var(--d-ring-track);
     overflow: hidden;
   }
 
-  .perf-bar i {
+  .perf-tank-body i {
+    position: absolute;
+    inset: auto 0 0 0;
     display: block;
-    width: 0%;
-    height: 100%;
-    border-radius: inherit;
+    height: var(--fill, 0%);
     background: var(--d-primary);
-    transition: width var(--fx-time) linear;
+    border-radius: calc(16 * var(--u));
+    transition: height var(--pane-time) var(--pane-curve);
   }
 
-  .perf-sub {
-    font-size: calc(22 * var(--u));
+  .perf-tank-value {
+    font-size: var(--t-xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .perf-tank-sub {
+    font-size: var(--t-xs);
     color: var(--d-faint);
   }
 
-  .perf-note {
-    font-size: calc(22 * var(--u));
-    color: var(--d-faint);
-  }
-
+  /* Every panel keeps its slot in the strip, active or not: a panel that
+     leaves the flex line shifts every panel after it and the track's
+     translate then lands on the wrong one. */
   .dash-panel[data-dpanel='performance'] {
-    display: none;
-  }
-
-  .dash-panel[data-dpanel='performance'][data-active='true'] {
     display: flex;
     flex-direction: column;
     min-height: 0;
   }
 
-  .perf-chart {
-    flex: 1;
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: calc(10 * var(--u));
-    margin: calc(16 * var(--u)) 0 calc(12 * var(--u));
-    padding: calc(18 * var(--u)) calc(22 * var(--u));
-    border-radius: calc(24 * var(--u));
-    background: var(--d-card);
-    min-height: 0;
+  /* ---- Weather ------------------------------------------------------ */
+  .weather-page {
+    display: flex;
+    flex-direction: column;
+    gap: calc(16 * var(--u));
+    height: 100%;
+    padding: calc(4 * var(--u)) 0 calc(4 * var(--u));
   }
 
-  .perf-chart-title {
-    font-size: calc(24 * var(--u));
+  .weather-head {
+    display: grid;
+    gap: calc(2 * var(--u));
+  }
+
+  .weather-city {
+    font-size: calc(63.5 * var(--u));
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .weather-date {
+    font-size: var(--t-sm);
     color: var(--d-muted);
   }
 
-  .perf-svg {
-    width: 100%;
-    height: 100%;
-    min-height: calc(90 * var(--u));
-  }
-
-  /* ---- Weather ------------------------------------------------------ */
-  .weather-page {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: 1fr 1fr;
-    grid-template-areas:
-      'hero forecast'
-      'rows forecast';
-    gap: calc(18 * var(--u)) calc(30 * var(--u));
-    padding: calc(18 * var(--u)) 0;
-    height: 100%;
-  }
-
   .weather-hero {
-    grid-area: hero;
     display: flex;
     align-items: center;
-    gap: calc(24 * var(--u));
-    padding: calc(22 * var(--u)) calc(26 * var(--u));
-    border-radius: calc(24 * var(--u));
+    gap: calc(28 * var(--u));
+    padding: calc(24 * var(--u)) calc(34 * var(--u));
+    border-radius: calc(56 * var(--u));
     background: var(--d-card);
   }
 
   .weather-hero-icon {
-    font-size: calc(80 * var(--u));
+    font-size: calc(104 * var(--u));
+    color: var(--d-pink);
   }
 
-  .weather-city {
-    font-size: calc(26 * var(--u));
-    color: var(--d-muted);
+  .weather-hero-main {
+    display: grid;
+    align-content: center;
   }
 
   .weather-big {
-    font-size: calc(56 * var(--u));
-    color: var(--d-text);
-    line-height: 1.05;
+    font-size: calc(120 * var(--u));
+    font-weight: 500;
+    line-height: 1;
+    color: var(--d-primary);
   }
 
-  .weather-pair {
-    display: grid;
-    gap: calc(8 * var(--u));
-    margin-left: auto;
-    font-size: calc(22 * var(--u));
+  .weather-desc {
+    font-size: var(--t-md);
     color: var(--d-muted);
   }
 
-  .weather-pair span {
+  .weather-sun {
+    display: grid;
+    gap: calc(10 * var(--u));
+    margin-left: auto;
+    align-self: center;
+    font-size: var(--t-md);
+    color: var(--d-muted);
+  }
+
+  .weather-sun-row {
     display: flex;
     align-items: center;
+    gap: calc(10 * var(--u));
+  }
+
+  .weather-sun-row b {
+    min-width: calc(66 * var(--u));
+    margin-left: calc(12 * var(--u));
+    color: var(--d-text);
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .weather-sun .icon {
+    font-size: var(--t-lg);
+  }
+
+  .weather-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(20 * var(--u));
+    padding: calc(20 * var(--u)) calc(34 * var(--u));
+    border-radius: calc(28 * var(--u));
+    background: var(--d-card);
+  }
+
+  .weather-stats p {
+    display: grid;
+    gap: calc(4 * var(--u));
+    font-size: var(--t-sm);
+    color: var(--d-muted);
+  }
+
+  .weather-stats b {
+    font-size: var(--t-md);
+    font-weight: 600;
+    color: var(--d-text);
+  }
+
+  .weather-label {
+    margin-bottom: calc(-8 * var(--u));
+    padding-left: calc(6 * var(--u));
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--d-muted);
+  }
+
+  .weather-hours {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
     gap: calc(8 * var(--u));
-  }
-
-  .weather-pair b {
-    margin-left: auto;
-    color: var(--d-text);
-    font-weight: 500;
-  }
-
-  .weather-pair .icon {
-    font-size: calc(22 * var(--u));
-  }
-
-  .weather-rows {
-    grid-area: rows;
-    display: grid;
-    gap: calc(10 * var(--u));
-    padding: calc(20 * var(--u)) calc(26 * var(--u));
-    border-radius: calc(24 * var(--u));
-    background: var(--d-card);
-    font-size: calc(24 * var(--u));
-  }
-
-  .weather-rows p {
-    display: flex;
-    gap: calc(10 * var(--u));
-    color: var(--d-muted);
-  }
-
-  .weather-rows b {
-    margin-left: auto;
-    color: var(--d-text);
-    font-weight: 500;
-  }
-
-  .weather-rows .weather-note {
-    color: var(--d-faint);
-    font-size: calc(21 * var(--u));
-  }
-
-  .weather-forecast {
-    grid-area: forecast;
-    display: grid;
-    grid-template-rows: auto 1fr;
-    align-content: start;
-    gap: calc(12 * var(--u));
-    padding: calc(20 * var(--u)) calc(22 * var(--u));
-    border-radius: calc(24 * var(--u));
+    padding: calc(18 * var(--u)) calc(22 * var(--u));
+    border-radius: calc(16 * var(--u));
     background: var(--d-card);
   }
 
-  .weather-forecast-title {
-    font-size: calc(24 * var(--u));
+  .weather-hours > :global(span) {
+    display: grid;
+    justify-items: center;
+    gap: calc(6 * var(--u));
+  }
+
+  .weather-hours :global(b) {
+    font-size: var(--t-xs);
+    font-weight: 400;
     color: var(--d-muted);
+  }
+
+  .weather-hours :global(.icon) {
+    font-size: var(--t-xl);
+    color: var(--d-pink);
+  }
+
+  .weather-hours :global(em) {
+    font-size: var(--t-sm);
+    font-style: normal;
+    font-weight: 500;
   }
 
   .weather-days {
     display: grid;
-    grid-auto-flow: column;
-    align-content: center;
-    gap: calc(16 * var(--u));
+    grid-template-columns: repeat(7, 1fr);
+    gap: calc(4 * var(--u));
+    padding: calc(18 * var(--u)) calc(14 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: var(--d-card);
   }
 
   .weather-days :global(.weather-day) {
     display: grid;
     justify-items: center;
     gap: calc(6 * var(--u));
-    font-size: calc(21 * var(--u));
-    color: var(--d-muted);
+    padding: calc(6 * var(--u)) 0;
+    border-radius: calc(12 * var(--u));
+  }
+
+  .weather-days :global(.weather-day--today) {
+    background: var(--d-secondary-container);
   }
 
   .weather-days :global(.weather-day b) {
+    font-size: var(--t-md);
+    font-weight: 600;
+    color: var(--d-primary);
+  }
+
+  .weather-days :global(.weather-day span) {
+    font-size: var(--t-xs);
+    color: var(--d-muted);
+  }
+
+  .weather-days :global(.weather-day em) {
+    font-size: var(--t-sm);
+    font-style: normal;
     color: var(--d-text);
-    font-weight: 500;
   }
 
   .weather-days :global(.weather-day .icon) {
-    font-size: calc(26 * var(--u));
+    font-size: var(--t-xl);
+    color: var(--d-pink);
   }
 
   /* ---- Notes -------------------------------------------------------- */
@@ -4176,38 +4429,6 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     .weather-hero {
       padding: calc(14 * var(--u)) calc(16 * var(--u));
       gap: calc(14 * var(--u));
-    }
-
-    .weather-forecast {
-      grid-template-rows: auto auto;
-      gap: calc(6 * var(--u));
-      padding: calc(10 * var(--u)) calc(12 * var(--u));
-    }
-
-    .weather-forecast-title {
-      font-size: calc(18 * var(--u));
-    }
-
-    .weather-rows {
-      gap: calc(4 * var(--u));
-      padding: calc(10 * var(--u)) calc(14 * var(--u));
-    }
-
-    .weather-rows .weather-note {
-      font-size: calc(15 * var(--u));
-    }
-
-    .weather-days {
-      grid-auto-columns: minmax(0, 1fr);
-      gap: calc(6 * var(--u));
-    }
-
-    .weather-days :global(.weather-day) {
-      font-size: calc(15 * var(--u));
-    }
-
-    .weather-days :global(.weather-day .icon) {
-      font-size: calc(19 * var(--u));
     }
 
     .weather-temp {
