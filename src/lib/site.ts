@@ -24,8 +24,8 @@ export const installCommand =
   "curl -fsSL --proto '=https' --tlsv1.2 https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh";
 
 export const navItems = [
-  { href: '/features', label: 'Features' },
-  { href: '/gallery', label: 'Gallery' },
+  { href: '/features', label: 'Features', icon: 'auto_awesome' },
+  { href: '/gallery', label: 'Gallery', icon: 'photo_library' },
 ];
 
 export const keybinds = [
