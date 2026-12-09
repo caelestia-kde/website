@@ -2923,10 +2923,15 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     display: flex;
     align-items: center;
     gap: calc(12 * var(--u));
+    min-width: 0;
   }
 
   .notif-app {
+    min-width: 0;
+    overflow: hidden;
     font-size: var(--t-md);
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .notif-age {
@@ -2941,7 +2946,7 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     font-size: calc(26 * var(--u));
   }
 
-  .notif-x {
+  button.notif-x {
     font-size: calc(26 * var(--u));
     color: var(--d-muted);
   }
@@ -2954,8 +2959,11 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   }
 
   .notif-body span:first-child {
+    min-width: 0;
+    overflow: hidden;
     color: var(--d-text);
     white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .notif-more {
@@ -3209,7 +3217,6 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
   .stage button.ws-dot,
   .stage button.dock-item,
   .stage button.chip--count,
-  .stage button.notif-x,
   .stage button.side-clear,
   .stage button.page-dot {
     border: 0;
@@ -3261,11 +3268,13 @@ const wallLarge = withBase('/shots/wall-truck-1400.avif');
     background: color-mix(in oklab, white 20%, transparent);
   }
 
+  /* An icon button, so it keeps the symbol face the button reset drops. */
   .notif-x {
     display: grid;
     place-items: center;
     width: calc(34 * var(--u));
     height: calc(34 * var(--u));
+    border: 0;
     background: none;
     border-radius: calc(17 * var(--u));
     color: var(--d-muted);
