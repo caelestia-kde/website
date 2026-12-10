@@ -2,27 +2,61 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import KeybindBoard from '../components/KeybindBoard.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { links } from '../lib/site';
 import { withBase } from '../lib/paths';
+import overviewShot from '../assets/shots/overview.webp';
+import lockscreenShot from '../assets/shots/lock-screen.webp';
 
-const blocks = [
+interface Block {
+  id: string;
+  title: string;
+  body: string;
+  points: string[];
+  image?: { src: ImageMetadata; alt: string };
+}
+
+const blocks: Block[] = [
   {
     id: 'nexus',
     title: 'Nexus',
-    body: 'Nexus is the settings app, one page per area: appearance, panels, desktop, shortcuts and plugins. Change a radius and the bar redraws under the cursor.',
-    points: ['Appearance: wallpaper, colors, fonts, slideshow', 'Panels: every bar element, dashboard, launcher', 'Shortcuts: rebind anything or add a command'],
+    body: 'Nexus is the settings app, one page per area: appearance, panels, displays, network, updates and plugins. Change a radius and the bar redraws under the cursor.',
+    points: [
+      'Appearance: wallpaper, colors, fonts, slideshow',
+      'Panels and displays: bar elements, dashboard, launcher',
+      'Updates: pick main or dev from the same page',
+    ],
   },
   {
     id: 'launcher',
-    title: 'Meta, then anything',
-    body: 'One keystroke from anywhere, and results refill in place as you type.',
-    points: ['Fuzzy application search', 'Inline calculator and unit conversion', 'Recent files and custom quick actions'],
+    title: 'Meta, then a command',
+    body: 'One keystroke from anywhere. Results refill in place as you type, and a leading > turns the surface into commands.',
+    points: [
+      'Fuzzy application search',
+      '> for commands, unit conversion and schemes',
+      'Recent files and custom quick actions',
+    ],
+  },
+  {
+    id: 'overview',
+    title: 'Every window, on one surface',
+    body: 'Overview shows live thumbnails of the open windows over the wallpaper, with the workspace switcher along the bottom. Timers and desktop widgets share the surface, and you edit them in place.',
+    points: ['Live window thumbnails', 'Workspace switcher', 'Timers and editable desktop widgets'],
+    image: {
+      src: overviewShot,
+      alt: 'Overview: Dolphin, Kate and a terminal held as three live previews above the workspace strip.',
+    },
   },
   {
     id: 'sidebar',
     title: 'One edge for everything transient',
-    body: 'Notifications you missed, the last few clipboard entries and the emoji you used yesterday all sit one keystroke from the edge, grouped newest first.',
-    points: ['Notification history with per-app grouping', 'Clipboard and emoji in the same surface', 'Quick toggles: Wi-Fi, Bluetooth, night light'],
+    body: 'Notifications you missed, the last few clipboard entries and the emoji you used yesterday sit one keystroke from the edge, grouped newest first. Volume and brightness changes land in the same corner as an on-screen display.',
+    points: [
+      'Notification center with per-app grouping',
+      'Clipboard and emoji in the same surface',
+      'On-screen display for volume and brightness',
+    ],
   },
   {
     id: 'schemes',
@@ -32,9 +66,23 @@ const blocks = [
   },
   {
     id: 'plugins',
-    title: 'Plugins and tiling',
-    body: 'A plugin is a file the shell loads at runtime: a bar widget, a panel or a behavior. The store lists what other people published, and a path in shell.json does the same job for one you wrote.',
-    points: ['Live plugin store', 'Bar widgets and panels as plugins', 'Krohnkite, a KWin tiling script, configured in the shell'],
+    title: 'Plugins, tiling and KWin',
+    body: 'A plugin is a file the shell loads at runtime: a bar widget, a panel or a behavior. Krohnkite tiles the windows, and KWin carries the rest: blur behind panels, global shortcuts, window rules and special workspaces.',
+    points: [
+      'Live plugin store',
+      'Krohnkite layouts, gaps and focus bindings',
+      'Blur, window rules and special workspaces',
+    ],
+  },
+  {
+    id: 'lock-screen',
+    title: 'A lock screen, not a curtain',
+    body: 'The lock screen is a Plasma 6 shell of its own: clock, media and notifications over the wallpaper, with password or fingerprint unlock.',
+    points: ['Fingerprint or password unlock', 'Media and notification cards', 'The same scheme as the desktop'],
+    image: {
+      src: lockscreenShot,
+      alt: 'The lock screen over a blurred wallpaper, with frosted cards for weather, system information, media, and seven notifications around a password prompt.',
+    },
   },
 ];
 
@@ -58,7 +106,7 @@ const shellConfig = `{
 >
   <PageHeader
     title="A whole desktop, in pieces you can move."
-    lede="One Quickshell process draws the whole desktop: bar, dashboard, launcher, sidebar and settings."
+    lede="One Quickshell process draws the whole desktop: bar, dock, dashboard, launcher, overview, sidebar, lock screen and settings."
   />
 
   <div class="features">
@@ -79,6 +127,19 @@ const shellConfig = `{
             </div>
 
             <div class="feature-visual" data-reveal style="--i:2">
+              {block.image && (
+                <figure class="feature-shot">
+                  <Image
+                    src={block.image.src}
+                    alt={block.image.alt}
+                    widths={[760, 1300, 1695]}
+                    sizes="(min-width: 900px) 48vw, 92vw"
+                    format="avif"
+                    loading="lazy"
+                  />
+                </figure>
+              )}
+
               {block.id === 'nexus' && (
                 <div class="mock glass" aria-hidden="true">
                   <div class="mock-nav">
@@ -341,6 +402,24 @@ const shellConfig = `{
 
   .feature-visual {
     min-width: 0;
+  }
+
+  /* Captured surfaces --------------------------------------------------- */
+  /* One opaque frame and a hairline: a translucent pane under a 1695px image
+     is a full-viewport backdrop filter for nothing. */
+  .feature-shot {
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: var(--r-xl);
+    background: color-mix(in oklab, var(--surface-high) 40%, transparent);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 10%, transparent);
+  }
+
+  .feature-shot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--r-xl) - 0.5rem);
   }
 
   /* Mock panels --------------------------------------------------- */
