@@ -4,46 +4,80 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { withBase } from '../lib/paths';
 import { links } from '../lib/site';
-import shellShot from '../assets/shots/shell.png';
-import lockscreenShot from '../assets/shots/lockscreen.png';
-import autumnShot from '../assets/shots/autumn.png';
+import desktopShot from '../assets/shots/desktop.webp';
+import lockscreenShot from '../assets/shots/lock-screen.webp';
+import launcherShot from '../assets/shots/launcher.webp';
+import overviewShot from '../assets/shots/overview.webp';
+import dashboardShot from '../assets/shots/dashboard.webp';
+import nexusShot from '../assets/shots/nexus.webp';
+import utilitiesShot from '../assets/shots/utilities.webp';
+import windowsShot from '../assets/shots/windows.webp';
 
-const shellFull = await getImage({ src: shellShot, width: 1920, format: 'avif' });
-const lockFull = await getImage({ src: lockscreenShot, width: 1920, format: 'avif' });
-const autumnFull = await getImage({ src: autumnShot, width: 1366, format: 'avif' });
+const fullWidth = 1695;
+
+const shots = [
+  {
+    id: 'desktop',
+    label: 'Desktop',
+    src: desktopShot,
+    full: await getImage({ src: desktopShot, width: fullWidth, format: 'avif' }),
+    alt: 'The Caelestia desktop: the clock set large over a purple mountain sunset, with the bar along the bottom edge.',
+  },
+  {
+    id: 'lock-screen',
+    label: 'Lock screen',
+    src: lockscreenShot,
+    full: await getImage({ src: lockscreenShot, width: fullWidth, format: 'avif' }),
+    alt: 'The lock screen over a blurred wallpaper, with frosted cards for weather, system information, media, and seven notifications around a password prompt.',
+  },
+  {
+    id: 'launcher',
+    label: 'Launcher',
+    src: launcherShot,
+    full: await getImage({ src: launcherShot, width: fullWidth, format: 'avif' }),
+    alt: 'The launcher open over the wallpaper, greeting Camus, with favorites, category filters, and a type-a-command field.',
+  },
+  {
+    id: 'overview',
+    label: 'Overview',
+    src: overviewShot,
+    full: await getImage({ src: overviewShot, width: fullWidth, format: 'avif' }),
+    alt: 'Overview: Dolphin, Kate and a terminal held as three live previews above the workspace strip.',
+  },
+];
 
 const details = [
   {
-    id: 'clock',
-    title: 'Clock and date',
-    note: 'Rubik Light, tabular figures, no chrome',
-    w: 640,
-    h: 427,
-    alt: 'The Caelestia clock panel: a large, light-weight time above the date, with no window chrome around it.',
+    id: 'dashboard',
+    title: 'Dashboard',
+    note: 'Weather, media, calendar and controls on one surface',
+    src: dashboardShot,
+    full: await getImage({ src: dashboardShot, width: fullWidth, format: 'avif' }),
+    alt: 'The dashboard panel with tabs across the top, showing weather, the current media session, a December 2026 calendar, and a clock beside playback and volume controls.',
   },
   {
-    id: 'fetch',
-    title: 'caelestiafetch',
-    note: 'System info, rendered as a panel',
-    w: 390,
-    h: 260,
-    alt: 'The caelestiafetch panel: system information listed the way a fastfetch readout would be, styled as a glass panel.',
+    id: 'nexus',
+    title: 'Nexus',
+    note: 'Appearance, one page among ten',
+    src: nexusShot,
+    full: await getImage({ src: nexusShot, width: fullWidth, format: 'avif' }),
+    alt: 'The Nexus settings window on its Appearance page, with a sidebar listing every settings page and rows for wallpaper, lock screen, colors, theme and performance.',
   },
   {
-    id: 'notifications',
-    title: 'Notification center',
-    note: 'The dino game, on an empty list',
-    w: 390,
-    h: 260,
-    alt: 'The Caelestia notification center with an empty list, showing a playable dinosaur game in place of the missing notifications.',
+    id: 'utilities',
+    title: 'Utilities',
+    note: 'Quick toggles and screen capture, one panel away',
+    src: utilitiesShot,
+    full: await getImage({ src: utilitiesShot, width: fullWidth, format: 'avif' }),
+    alt: 'The quick toggles panel open at the top right of the desktop, with Wi-Fi and Bluetooth switches, three compact toggles, and a screen capture row.',
   },
   {
-    id: 'media',
-    title: 'Media card',
-    note: '',
-    w: 390,
-    h: 260,
-    alt: 'The Caelestia media card: album artwork with track title and playback controls.',
+    id: 'windows',
+    title: 'Windows',
+    note: 'Krohnkite tiling, with a terminal docked under the editor',
+    src: windowsShot,
+    full: await getImage({ src: windowsShot, width: fullWidth, format: 'avif' }),
+    alt: 'Dolphin and Kate tiled side by side over the wallpaper, with a terminal running btop docked below the editor.',
   },
 ];
 ---
@@ -64,11 +98,16 @@ const details = [
             must not wait on an intersection observer. The panel grid below
             staggers in, because it is met while scrolling. */}
         <figure class="shot">
-          <button class="shot-frame glass" type="button" data-zoom={shellFull.src}>
+          <button
+            class="shot-frame glass"
+            type="button"
+            data-zoom={shots[0].full.src}
+            aria-label={`Open the ${shots[0].label.toLowerCase()} full size`}
+          >
             <Image
-              src={shellShot}
-              alt="The Caelestia desktop on Plasma with a vertical dock, oversized clock and a bottom visualizer over a canyon wallpaper."
-              widths={[900, 1320, 1920]}
+              src={shots[0].src}
+              alt={shots[0].alt}
+              widths={[900, 1320, 1695]}
               sizes="(min-width: 1100px) 1140px, 92vw"
               format="avif"
               loading="eager"
@@ -78,47 +117,37 @@ const details = [
             </span>
           </button>
           <figcaption>
-            <span class="cap-title">Desktop</span>
+            <span class="cap-title">{shots[0].label}</span>
           </figcaption>
         </figure>
 
-        <figure class="shot">
-          <button class="shot-frame glass" type="button" data-zoom={lockFull.src}>
-            <Image
-              src={lockscreenShot}
-              alt="The Caelestia lock screen with frosted cards for weather, system information, media and notifications around a large clock."
-              widths={[900, 1320, 1920]}
-              sizes="(min-width: 1100px) 1140px, 92vw"
-              format="avif"
-              loading="lazy"
-            />
-            <span class="shot-zoom" aria-hidden="true">
-              <span class="icon">zoom_in</span>
-            </span>
-          </button>
-          <figcaption>
-            <span class="cap-title">Lock screen</span>
-          </figcaption>
-        </figure>
-
-        <figure class="shot">
-          <button class="shot-frame glass" type="button" data-zoom={autumnFull.src}>
-            <Image
-              src={autumnShot}
-              alt="Caelestia over an autumn wallpaper with a maple tree at sunset, an audio visualizer across the lower third and a media widget in the corner."
-              widths={[900, 1366]}
-              sizes="(min-width: 1100px) 1140px, 92vw"
-              format="avif"
-              loading="lazy"
-            />
-            <span class="shot-zoom" aria-hidden="true">
-              <span class="icon">zoom_in</span>
-            </span>
-          </button>
-          <figcaption>
-            <span class="cap-title">Media session</span>
-          </figcaption>
-        </figure>
+        {
+          shots.slice(1).map((shot) => (
+            <figure class="shot">
+              <button
+                class="shot-frame glass"
+                type="button"
+                data-zoom={shot.full.src}
+                aria-label={`Open the ${shot.label.toLowerCase()} full size`}
+              >
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  widths={[900, 1320, 1695]}
+                  sizes="(min-width: 1100px) 1140px, 92vw"
+                  format="avif"
+                  loading="lazy"
+                />
+                <span class="shot-zoom" aria-hidden="true">
+                  <span class="icon">zoom_in</span>
+                </span>
+              </button>
+              <figcaption>
+                <span class="cap-title">{shot.label}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -136,14 +165,15 @@ const details = [
               <button
                 class="detail-frame"
                 type="button"
-                data-zoom={withBase(`/shots/${detail.id}.avif`)}
+                data-zoom={detail.full.src}
                 aria-label={`Open ${detail.title} full size`}
               >
-                <img
-                  src={withBase(`/shots/${detail.id}.avif`)}
+                <Image
+                  src={detail.src}
                   alt={detail.alt}
-                  width={detail.w}
-                  height={detail.h}
+                  widths={[480, 760, 1695]}
+                  sizes="(min-width: 640px) 44vw, 92vw"
+                  format="avif"
                   loading="lazy"
                 />
                 <span class="shot-zoom" aria-hidden="true">
@@ -380,7 +410,7 @@ const details = [
     outline-offset: 4px;
   }
 
-  .detail-frame img {
+  .detail-frame :global(img) {
     width: 100%;
     height: auto;
     display: block;
