@@ -9,7 +9,7 @@ const blocks = [
   {
     id: 'nexus',
     title: 'Nexus',
-    body: 'Nexus is the settings app: appearance, panels, desktop, shortcuts and plugins each have their own page, in the same glass as the rest of the shell. Change a radius and the bar redraws under the cursor.',
+    body: 'Nexus is the settings app, one page per area: appearance, panels, desktop, shortcuts and plugins. Change a radius and the bar redraws under the cursor.',
     points: ['Appearance: wallpaper, colors, fonts, slideshow', 'Panels: every bar element, dashboard, launcher', 'Shortcuts: rebind anything or add a command'],
   },
   {
@@ -26,8 +26,8 @@ const blocks = [
   },
   {
     id: 'schemes',
-    title: 'Schemes, derived not chosen',
-    body: 'Set a wallpaper and the shell builds a Material scheme from its dominant hue, then applies it to Qt, GTK and your terminal. Every surface on this page runs the same pipeline.',
+    title: 'Schemes, built from your wallpaper',
+    body: 'Set a wallpaper and the shell builds a Material scheme from its dominant hue, then applies it to Qt, GTK and your terminal.',
     points: ['Material 3 role tokens', 'Contrast-safe text on every surface', 'Applies without restarting applications'],
   },
   {
@@ -256,7 +256,7 @@ const shellConfig = `{
     <div class="shell closer-inner">
       <h2 class="h2" id="closer-title" data-reveal>That is the tour.</h2>
       <p class="lede" data-reveal style="--i:1">
-        One command installs it, and it uninstalls cleanly if you change your mind.
+        It uninstalls cleanly if you change your mind.
       </p>
       <div class="action-row closer-actions" data-reveal style="--i:2">
         <a class="btn btn-tonal" href={withBase('/install')} data-magnetic>

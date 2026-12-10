@@ -78,7 +78,7 @@ export const features = [
     id: 'sidebar',
     icon: 'notifications',
     title: 'Sidebar',
-    body: 'One edge panel for everything transient: notification history, clipboard, emoji and quick toggles.',
+    body: 'Notification history, clipboard, emoji and quick toggles in one edge panel.',
     span: 'normal',
   },
   {
