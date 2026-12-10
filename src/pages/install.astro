@@ -7,22 +7,26 @@ import { links } from '../lib/site';
 const requirements = [
   { icon: 'desktop_windows', label: 'KDE Plasma 6', note: 'on a Wayland session' },
   { icon: 'memory', label: 'Qt 6.9+', note: 'base and declarative modules' },
-  { icon: 'inventory_2', label: 'Quickshell', note: 'installed with the shell' },
-  { icon: 'folder_open', label: 'Arch · Fedora · Debian', note: 'Ubuntu included' },
+  { icon: 'settings', label: 'systemd', note: 'required for the shell services' },
+  { icon: 'folder_open', label: 'Arch · Fedora 42+ · Debian', note: 'X11 is not supported' },
 ];
 
 // One command, and the distro's own package manager does the installing. Each
 // card answers "will this work on mine?" without a second command to choose.
 const distros = [
   { name: 'Arch', manager: 'pacman' },
-  { name: 'Fedora', manager: 'dnf' },
-  { name: 'Debian · Ubuntu', manager: 'apt' },
+  { name: 'Fedora 42+', manager: 'dnf' },
+  { name: 'Debian', manager: 'apt' },
 ];
 
 const updates = [
+  {
+    title: 'Nexus',
+    body: 'Press Meta+U, open Updates, pick main or dev, then Install Updates.',
+    code: 'Meta + U',
+  },
   { title: 'Installer', body: 'Run the installer again and choose Update.', code: null },
-  { title: 'Nexus', body: 'Open the Updates page and install the new version.', code: null },
-  { title: 'Terminal', body: 'Run this in a terminal.', code: 'bash update.sh' },
+  { title: 'Terminal', body: 'From a checkout, run this.', code: 'bash update.sh' },
 ];
 ---
 
@@ -32,7 +36,7 @@ const updates = [
 >
   <PageHeader
     title="From nothing to a new shell."
-    lede="The installer detects your distro, installs the packages and copies the shell into place. It asks before it changes anything."
+    lede="The installer detects your distro, installs the packages and copies the shell into place, keeping a backup of any config file it replaces."
   />
 
   <section class="section req" aria-labelledby="req-title">
@@ -61,7 +65,7 @@ const updates = [
       <div class="run-copy">
         <h2 class="h2" id="run-title" data-reveal>One command.</h2>
         <p class="run-compat faint small" data-reveal style="--i:3">
-          Plasma 6 on Wayland · Qt 6.9 or newer ·{' '}
+          Plasma 6 on Wayland · Qt 6.9 or newer · systemd ·{' '}
           <a class="link" href={links.upstream} target="_blank" rel="noreferrer"
             >tracks upstream<span class="sr-only"> (opens in a new tab)</span></a
           >
@@ -93,6 +97,11 @@ const updates = [
     <div class="shell">
       <div class="update-head">
         <h2 class="h2" id="update-title" data-reveal>Updates keep your settings.</h2>
+        <p class="lede" data-reveal style="--i:2">
+          <em>main</em> is the stable branch. <em>dev</em> gets changes first and can break.
+          Settings live in <code class="mono">~/.config/caelestia/shell.json</code> and survive
+          either.
+        </p>
       </div>
 
       <div class="update-grid">
@@ -115,8 +124,12 @@ const updates = [
         <div>
           <h3 class="h3">Uninstalling</h3>
           <p class="muted">
-            Settings, then About, then <em>Uninstall Caelestia</em>, or run the uninstaller
-            directly. It asks for confirmation, then removes what it added.
+            Nexus, then System &amp; Services, then About, then <em>Uninstall Caelestia</em>. The
+            uninstaller opens in a terminal and asks you to confirm, and it can restore the backups
+            it made during install.
+          </p>
+          <p class="faint small">
+            If the shell is not running, run the uninstaller from your checkout.
           </p>
         </div>
         <code class="mono">bash ./uninstall.sh</code>
@@ -129,10 +142,21 @@ const updates = [
       <div class="aurora" aria-hidden="true" />
       <h2 class="h2" id="cta-title" data-reveal>Stuck during install?</h2>
       <p class="lede" data-reveal style="--i:1">
-        Other people are running the same setup on Discord. Bring the log line you are stuck on.
+        The troubleshooting guide covers build failures, colors that do not apply, blur and
+        screencast problems, lock screen issues and failed updates, with the command to run for
+        each. Discord is faster when the guide does not cover it.
       </p>
       <div class="action-row cta-actions" data-reveal style="--i:2">
-        <a class="btn btn-primary" href={links.discord} target="_blank" rel="noreferrer" data-magnetic>
+        <a
+          class="btn btn-primary"
+          href={links.troubleshooting}
+          target="_blank"
+          rel="noreferrer"
+          data-magnetic
+        >
+          <span class="icon" aria-hidden="true">troubleshoot</span> Read troubleshooting
+        </a>
+        <a class="btn" href={links.discord} target="_blank" rel="noreferrer">
           <span class="icon" aria-hidden="true">forum</span> Join the Discord
         </a>
         <a class="btn" href={links.issues} target="_blank" rel="noreferrer">
