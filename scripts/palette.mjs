@@ -210,25 +210,3 @@ const payload = {
 
 await writeFile(generated, `${JSON.stringify(payload, null, 2)}\n`);
 console.log(`\nWrote ${path.relative(root, generated)}`);
-
-/* Detail crops used by the gallery. All four share a 3:2 ratio so the row lines up. */
-const CROPS = [
-  { id: 'clock', file: 'shell.png', region: { left: 1220, top: 620, width: 640, height: 427 } },
-  { id: 'fetch', file: 'lockscreen.png', region: { left: 315, top: 300, width: 390, height: 260 } },
-  {
-    id: 'notifications',
-    file: 'lockscreen.png',
-    region: { left: 1215, top: 520, width: 390, height: 260 },
-  },
-  { id: 'media', file: 'lockscreen.png', region: { left: 315, top: 585, width: 390, height: 260 } },
-];
-
-await mkdir(path.join(root, 'public', 'shots'), { recursive: true });
-for (const crop of CROPS) {
-  const source = path.join(root, 'src/assets/shots', crop.file);
-  await sharp(source)
-    .extract(crop.region)
-    .avif({ quality: 65, effort: 5 })
-    .toFile(path.join(root, 'public', 'shots', `${crop.id}.avif`));
-}
-console.log(`Wrote ${CROPS.length} gallery crops`);
