@@ -1,9 +1,8 @@
-node_modules/
-dist/
-.astro/
-.DS_Store
+﻿public/
+target/
 .cache/
 __pycache__/
+.DS_Store
 
 # Working notes for the design tooling, kept out of the published repo.
 DESIGN.md

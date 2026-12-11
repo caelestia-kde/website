@@ -1,0 +1,754 @@
+/* ------------------------------------------------------------------ *
+ * Nav
+ * ------------------------------------------------------------------ */
+/* The bar always carries its own surface: content never shows through it.
+   Scrolling only steps the tone, so the strip reads as raised rather than
+   becoming a different material. */
+.nav {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: var(--surface-lowest);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 300ms var(--ease-soft),
+    border-color 300ms var(--ease-soft);
+}
+
+.nav.is-condensed {
+  background: var(--surface-container);
+  border-bottom-color: color-mix(in oklab, var(--on-surface) 9%, transparent);
+}
+
+.nav-inner {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  height: 64px;
+}
+
+/* Reading position: the accent runs along the bar's full width, so the
+   track is the viewport edge rather than the content column. */
+.nav-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nav-progress span {
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--nav-progress, 0));
+  transform-origin: 0 50%;
+  background: var(--primary);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+/* A control on this site sits on the card radius and answers the pointer
+   with a state layer in its own colour, never with a new fill. */
+.brand,
+.nav-link,
+.stars,
+.menu-toggle,
+.sheet-link {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--r-md);
+}
+
+.brand::before,
+.nav-link::before,
+.stars::before,
+.menu-toggle::before,
+.sheet-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--ease-standard);
+}
+
+.brand:hover::before,
+.nav-link:hover::before,
+.stars:hover::before,
+.menu-toggle:hover::before,
+.sheet-link:hover::before {
+  opacity: var(--state-hover);
+}
+
+.brand:focus-visible::before,
+.nav-link:focus-visible::before,
+.stars:focus-visible::before,
+.menu-toggle:focus-visible::before,
+.sheet-link:focus-visible::before {
+  opacity: var(--state-focus);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 4px 0.75rem 4px 4px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  transition: transform 460ms var(--ease-out);
+}
+
+/* The mark answers the pointer the way the shell's own icons do: a small
+   rotation, not a bounce. */
+.brand:hover .brand-mark {
+  transform: rotate(-12deg) scale(1.06);
+}
+
+.brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.025em;
+}
+
+.brand-name {
+  font-weight: 500;
+}
+
+/* The wordmark carries the bar; the port is a qualifier in the same family,
+   not a badge. */
+.brand-port {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--on-surface-faint);
+}
+
+/* Grouped with the actions rather than centred: the cluster is what the
+   pointer reaches for, and two links do not need a corridor between them. */
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding-inline: 0.85rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.006em;
+  color: var(--on-surface-variant);
+  transition: color 200ms var(--ease-standard);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--on-surface);
+}
+
+/* Current route: a filled container rather than an underline, so the state
+   survives a busy wallpaper behind the frosted bar. */
+.nav-link.is-active {
+  background: var(--primary-container);
+  color: var(--on-surface);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 0.5rem;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 40px;
+  padding-inline: 0.7rem;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  transition: color 200ms var(--ease-standard);
+}
+
+.stars .icon {
+  font-size: 1.0625rem;
+}
+
+.stars-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.stars:hover,
+.stars:focus-visible {
+  color: var(--on-surface);
+}
+
+/* The one filled action on the page, at the site's minimum control height,
+   so it reads as the same object it is everywhere else. */
+.nav-cta {
+  display: none;
+  min-height: 44px;
+  padding-inline: 1.1rem;
+}
+
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--surface-high);
+  color: var(--on-surface);
+  transition: background-color 150ms var(--ease-standard);
+}
+
+.menu-toggle .icon {
+  font-size: 1.375rem;
+}
+
+/* Painted at 40px to match the bar's other controls, tapped at 44px. */
+.menu-toggle::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+
+.nav-sheet {
+  pointer-events: auto;
+  position: absolute;
+  inset-inline: var(--gutter);
+  top: calc(100% + 0.5rem);
+  max-width: calc(var(--shell) - 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 0.4rem;
+  border-radius: var(--r-xl);
+  display: grid;
+  gap: 2px;
+  /* A menu sits over live content, so it is opaque: no ghost text behind
+     the labels, and no blur to composite for. */
+  background: var(--surface-high);
+  box-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.9);
+  /* Materialize: the sheet rises and fades as one, and the same path plays
+     in reverse on the way out. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.985);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    visibility 0s linear 260ms;
+}
+
+.nav-sheet.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* An open sheet covers the page, so the page underneath must not scroll or
+   it slides away from the panel it belongs to. */
+html.nav-sheet-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-sheet {
+    transform: none;
+    transition:
+      opacity 150ms linear,
+      visibility 0s linear 150ms;
+  }
+
+  .nav-sheet.is-open {
+    transition: opacity 150ms linear;
+  }
+
+  .brand-mark,
+  .brand:hover .brand-mark {
+    transform: none;
+  }
+}
+
+.sheet-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0.9rem;
+  font-size: 1rem;
+  color: var(--on-surface);
+}
+
+.sheet-link .icon {
+  font-size: 1.25rem;
+  color: var(--on-surface-variant);
+}
+
+.sheet-link.is-active {
+  background: var(--primary-container);
+}
+
+.sheet-link.is-active .icon {
+  color: var(--primary);
+}
+
+/* The outbound mark sits at the far end of the row, not beside the label. */
+.sheet-out {
+  margin-left: auto;
+  color: var(--on-surface-faint);
+}
+
+.sheet-cta {
+  margin-top: 0.35rem;
+  min-height: 44px;
+}
+
+/* Below the breakpoint there is no link cluster doing the pushing, so the
+   actions take the free space themselves. */
+@media (max-width: 879.98px) {
+  .nav-actions {
+    margin-left: auto;
+    gap: 0.25rem;
+  }
+}
+
+/* The primary action stays in the bar from tablet up; below that the sheet
+   carries it, where there is room to label it in full. Only ever one. */
+@media (min-width: 600px) {
+  .nav-cta {
+    display: inline-flex;
+  }
+
+  .sheet-cta {
+    display: none;
+  }
+}
+
+@media (min-width: 880px) {
+  .nav-links {
+    display: flex;
+  }
+
+  .menu-toggle,
+  .nav-sheet {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Footer
+ * ------------------------------------------------------------------ */
+.footer {
+  position: relative;
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: 1.75rem;
+  border-top: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+  overflow: clip;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.footer-brand {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: 34ch;
+}
+
+.footer-note {
+  color: var(--on-surface-variant);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.footer-col {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  font-size: var(--text-sm);
+}
+
+.footer-head {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--on-surface-variant);
+  margin-bottom: 0.25rem;
+}
+
+.footer .small {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.wordmark {
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.06;
+  overflow: visible;
+}
+
+/* A tonal watermark, not a headline: the primary at low emphasis, fading
+   before the base row so the last words on the page stay readable. */
+.wordmark span {
+  display: block;
+  font-size: clamp(3rem, 13vw, 10rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: color-mix(in oklab, var(--primary) 48%, var(--surface-container));
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, rgb(0 0 0 / 0.35) 100%);
+  mask-image: linear-gradient(180deg, #000 78%, rgb(0 0 0 / 0.35) 100%);
+  padding-bottom: 0.02em;
+}
+
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+}
+
+.footer-base .small {
+  max-width: 52ch;
+}
+
+/* The upstream credit link sits inside a sentence, so its tap target grows
+   with padding rather than pushing the line apart. */
+.footer-base .link {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+@media (max-width: 880px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Page header
+ * ------------------------------------------------------------------ */
+.page-head {
+  position: relative;
+  padding-top: clamp(8rem, 14vw, 11rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.page-head .aurora {
+  opacity: 0.55;
+  z-index: -1;
+}
+
+.page-title {
+  max-width: 20ch;
+}
+
+.page-lede {
+  margin-top: 1.35rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Copy field — the install command
+ * ------------------------------------------------------------------ */
+.cmd {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.6rem 0.55rem 0.6rem 0.95rem;
+  border-radius: var(--r-lg);
+  border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+  background: color-mix(in oklab, var(--surface-high) 46%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  position: relative;
+  transition:
+    border-color 400ms var(--ease-out),
+    background-color var(--tint) var(--ease-soft);
+}
+
+.cmd:hover {
+  border-color: color-mix(in oklab, var(--primary) 38%, transparent);
+}
+
+.cmd-prompt {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  user-select: none;
+}
+
+/* The whole command stays readable: it wraps instead of truncating, because
+   the install line is the one string on the page a visitor may want to read
+   before running. */
+.cmd-text {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--on-surface-variant);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.01em;
+}
+
+.cmd-copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  align-self: center;
+  min-width: 34px;
+  height: 34px;
+  padding-inline: 8px;
+  flex: none;
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--on-surface) 8%, transparent);
+  color: var(--on-surface);
+  transition:
+    background-color 300ms var(--ease-out),
+    color 300ms var(--ease-out),
+    padding-inline 220ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+
+/* The confirmation happens on the button: the 34px square widens to say
+   "Copied" beside a check, then goes back. */
+.cmd-copy .copy-text {
+  display: none;
+  font-size: var(--text-xs);
+  letter-spacing: 0.006em;
+}
+
+.cmd-copy.is-copied {
+  padding-inline: 0.7rem;
+  background: color-mix(in oklab, var(--on-surface) 14%, transparent);
+}
+
+.cmd-copy.is-copied .copy-text {
+  display: inline;
+}
+
+/* 34px of paint inside a 44px tap target. */
+.cmd-copy::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
+.cmd-copy:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.cmd-copy:active {
+  transform: scale(0.94);
+}
+
+.cmd-copy .icon {
+  font-size: 1rem;
+}
+
+.cmd-feedback {
+  position: absolute;
+  right: 3.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--text-xs);
+  color: var(--primary);
+  opacity: 0;
+  transition: opacity 250ms var(--ease-out);
+  pointer-events: none;
+  background: inherit;
+  padding-inline: 0.4rem;
+}
+
+.cmd-feedback.is-visible {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ *
+ * Terminal
+ * ------------------------------------------------------------------ */
+.terminal {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  border-radius: var(--r-lg);
+  background: color-mix(in oklab, var(--surface-lowest) 74%, transparent);
+}
+
+.term-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-inline: 0.3rem;
+}
+
+.term-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.term-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--on-surface) 18%, transparent);
+}
+
+.term-dots i:first-child {
+  background: color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
+.term-file {
+  font-size: var(--text-xs);
+  color: var(--on-surface-faint);
+  letter-spacing: 0.04em;
+}
+
+.term-body {
+  margin: 0;
+  padding: 0.95rem 1rem;
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--surface) 60%, transparent);
+  border: 1px solid color-mix(in oklab, var(--on-surface) 8%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--on-surface-variant);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term-prompt {
+  color: var(--primary);
+  user-select: none;
+}
+
+.term-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.term-distros {
+  margin-right: auto;
+  font-size: var(--text-xs);
+  color: var(--on-surface-faint);
+}
+
+.term-copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 34px;
+  padding-inline: 0.85rem;
+  border-radius: var(--r-sm);
+  border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+  font-size: var(--text-xs);
+  transition:
+    border-color 300ms var(--ease-out),
+    color 300ms var(--ease-out);
+}
+
+/* The labelled button keeps its 34px paint and gains a 44px target. */
+.term-copy::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
+.term-copy:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.term-copy .icon {
+  font-size: 1rem;
+}
+
+.term-feedback {
+  position: absolute;
+  right: 0;
+  top: -1.4rem;
+  font-size: var(--text-xs);
+  color: var(--primary);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.term-feedback.is-visible {
+  opacity: 1;
+}
+
+.term-note {
+  font-size: var(--text-xs);
+  color: var(--on-surface-faint);
+  padding-inline: 0.3rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Base layout
+ * ------------------------------------------------------------------ */
+.main {
+  position: relative;
+  isolation: isolate;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--r-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--text-sm);
+  transition: top 200ms var(--ease-out);
+}
+
+.skip:focus-visible {
+  top: 1rem;
+}

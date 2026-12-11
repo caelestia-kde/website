@@ -1,0 +1,64 @@
+{% set site = load_data(path="data/site.toml") %}
+{% set palettes = load_data(path="data/palettes.json") %}
+{% set stars = load_data(path="data/stars.json") %}
+{% set wallpaper = palettes.default %}
+{# Canonical and Open Graph need a host; links stay path-relative. In serve mode
+   base_url is already absolute, in build it is the '/website' path. #}
+{% set absolute_base = config.base_url %}
+{% if config.base_url is starting_with(pat="/") %}{% set absolute_base = site.origin ~ config.base_url %}{% endif %}
+{% set canonical_path = current_path or "/" %}
+<!doctype html>
+<html lang="en" data-wallpaper="{{ wallpaper.id }}" style="--{% for name, value in wallpaper.tokens %}{{ name }}:{{ value }};--{% endfor %}hero-wallpaper:url({{ get_url(path=wallpaper.wallpaper) }})">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; upgrade-insecure-requests">
+    <title>{% block title %}{{ site.title }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+    <link rel="canonical" href="{{ absolute_base }}{{ canonical_path }}">
+    <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+    <meta name="theme-color" content="{{ wallpaper.tokens['surface-lowest'] }}">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}{{ site.title }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ site.description }}{% endblock %}">
+    <meta property="og:url" content="{{ absolute_base }}{{ canonical_path }}">
+    <meta property="og:image" content="{{ absolute_base }}/{{ wallpaper.og }}">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="The Caelestia desktop over a foggy forest wallpaper, with a vertical dock, an oversized clock and an audio visualizer.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ absolute_base }}/{{ wallpaper.og }}">
+
+    <noscript>
+      <link rel="stylesheet" href="{{ get_url(path='css/nojs.css') }}">
+    </noscript>
+
+    <link rel="stylesheet" href="{{ get_url(path='css/base.css') }}">
+    <link rel="stylesheet" href="{{ get_url(path='css/components.css') }}">
+    {% block page_css %}{% endblock %}
+
+    <script type="application/json" id="palette-data">{ {% for item in palettes.wallpapers %}"{{ item.id }}":{"hero":"{{ get_url(path=item.wallpaper) }}","tokens":{{ item.tokens | json_encode() | safe }}}{% if not loop.last %},{% endif %}{% endfor %}}</script>
+
+    {# Restores the wallpaper picked in the picker. Tokens already arrive on
+       <html style> for the default wallpaper, so this only has to run when a
+       different one was saved. Blocking on purpose: it must land before paint. #}
+    <script src="{{ get_url(path='js/palette-restore.js') }}"></script>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+    {% include "partials/nav.html" %}
+    <main id="main" class="main">
+      {% block content %}{% endblock %}
+    </main>
+    {% include "partials/footer.html" %}
+
+    <script type="module" src="{{ get_url(path='js/motion.js') }}"></script>
+    <script type="module" src="{{ get_url(path='js/copy.js') }}"></script>
+    <script type="module" src="{{ get_url(path='js/nav.js') }}"></script>
+    {% block page_scripts %}{% endblock %}
+  </body>
+</html>

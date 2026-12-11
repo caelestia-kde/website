@@ -1,0 +1,53 @@
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-note">A Quickshell desktop for KDE Plasma 6 on Wayland.</p>
+        <a class="btn" href="{{ site.links.repo }}" target="_blank" rel="noreferrer">
+          <span class="icon" aria-hidden="true">code</span>
+          View source
+        </a>
+      </div>
+
+      <nav class="footer-col" aria-label="Project">
+        <p class="footer-head">Project</p>
+        <a class="link" href="{{ get_url(path='/features') }}">Features</a>
+        <a class="link" href="{{ get_url(path='/gallery') }}">Gallery</a>
+        <a class="link" href="{{ get_url(path='/install') }}">Install</a>
+        <a class="link" href="{{ get_url(path='/faq') }}">FAQ</a>
+        <a class="link" href="{{ site.links.issues }}" target="_blank" rel="noreferrer">Issues</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Ecosystem">
+        <p class="footer-head">Ecosystem</p>
+        <a class="link" href="{{ site.links.shell }}" target="_blank" rel="noreferrer">Quickshell shell</a>
+        <a class="link" href="{{ site.links.cli }}" target="_blank" rel="noreferrer">Caelestia CLI</a>
+        <a class="link" href="{{ site.links.wallpapers }}" target="_blank" rel="noreferrer">Wallpaper collection</a>
+        <a class="link" href="{{ site.links.troubleshooting }}" target="_blank" rel="noreferrer">Troubleshooting</a>
+        <a class="link" href="{{ site.links.contributing }}" target="_blank" rel="noreferrer">Contributing</a>
+        <a class="link" href="{{ site.links.discord }}" target="_blank" rel="noreferrer">Discord</a>
+      </nav>
+
+      <div class="footer-col">
+        <p class="footer-head">Built with</p>
+        <p class="faint small">Quickshell · Qt 6 · QML</p>
+        <p class="faint small">Material color utilities</p>
+        <p class="faint small">Rubik &amp; Material Symbols</p>
+      </div>
+    </div>
+
+    <div class="wordmark" aria-hidden="true">
+      <span>caelestia</span>
+    </div>
+
+    <div class="footer-base">
+      <p class="faint small">
+        GPL-3.0-or-later · © {{ now() | date(format="%Y") }} {{ site.name }} contributors
+      </p>
+      <p class="faint small">
+        Community KDE port, not affiliated with upstream
+        <a class="link" href="{{ site.links.upstream }}" target="_blank" rel="noreferrer">caelestia-dots</a>
+      </p>
+    </div>
+  </div>
+</footer>

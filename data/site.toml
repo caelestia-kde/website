@@ -1,0 +1,223 @@
+name = "Caelestia"
+port = "KDE Plasma 6"
+version = "KDE port"
+title = "Caelestia · a fluid, morphing interface for your Linux desktop"
+description = "Caelestia is a Quickshell desktop for KDE Plasma 6 on Wayland. Its bar, dock, dashboard, launcher, overview and lock screen take their colors from your wallpaper."
+
+# The deployed origin. Links stay path-relative (base_url); only the canonical
+# and Open Graph URLs need the host.
+origin = "https://caelestia-kde.github.io"
+
+# The installer is fetched over TLS only, and the redirect chain cannot drop to
+# http: --proto pins every hop, --tlsv1.2 refuses an old floor.
+install_command = "curl -fsSL https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh"
+
+[links]
+repo = "https://github.com/caelestia-kde/caelestia"
+issues = "https://github.com/caelestia-kde/caelestia/issues"
+upstream = "https://github.com/caelestia-dots/caelestia"
+shell = "https://github.com/caelestia-dots/shell"
+cli = "https://github.com/caelestia-dots/cli"
+wallpapers = "https://github.com/dharmx/walls"
+discord = "https://discord.gg/qTkpHrHp5H"
+license = "https://github.com/caelestia-kde/caelestia/blob/main/LICENSE"
+troubleshooting = "https://github.com/caelestia-kde/caelestia/blob/dev/docs/TROUBLESHOOTING.md"
+contributing = "https://github.com/caelestia-kde/caelestia/blob/dev/.github/CONTRIBUTING.md"
+
+[[nav]]
+path = "/features"
+label = "Features"
+icon = "auto_awesome"
+
+[[nav]]
+path = "/gallery"
+label = "Gallery"
+icon = "photo_library"
+
+[[nav]]
+path = "/faq"
+label = "FAQ"
+icon = "help"
+
+# The defaults Caelestia ships, per keybindsdefaults.hpp upstream. Groups are
+# explicit so the board can render them in this order without a second sort.
+
+[[keybind_groups]]
+title = "Launch"
+[[keybind_groups.binds]]
+keys = ["Meta"]
+action = "App launcher"
+[[keybind_groups.binds]]
+keys = ["Meta", "Enter"]
+action = "Terminal"
+[[keybind_groups.binds]]
+keys = ["Meta", "U"]
+action = "Nexus settings"
+[[keybind_groups.binds]]
+keys = ["Meta", "W"]
+action = "Firefox"
+[[keybind_groups.binds]]
+keys = ["Meta", "C"]
+action = "Code"
+
+[[keybind_groups]]
+title = "Windows"
+[[keybind_groups.binds]]
+keys = ["Meta", "Tab"]
+action = "Overview"
+[[keybind_groups.binds]]
+keys = ["Alt", "Tab"]
+action = "Window switcher"
+[[keybind_groups.binds]]
+keys = ["Meta", "Q"]
+action = "Close window"
+[[keybind_groups.binds]]
+keys = ["Meta", "↑↓←→"]
+action = "Focus a window"
+[[keybind_groups.binds]]
+keys = ["Meta", "Shift", "↑↓←→"]
+action = "Move a window"
+[[keybind_groups.binds]]
+keys = ["Meta", "1-0"]
+action = "Switch workspace"
+
+[[keybind_groups]]
+title = "Panels"
+[[keybind_groups.binds]]
+keys = ["Meta", "B"]
+action = "Notification sidebar"
+[[keybind_groups.binds]]
+keys = ["Meta", "V"]
+action = "Clipboard history"
+[[keybind_groups.binds]]
+keys = ["Meta", "Shift", "V"]
+action = "Emoji selector"
+
+[[keybind_groups]]
+title = "Desktop"
+[[keybind_groups.binds]]
+keys = ["Meta", "L"]
+action = "Lock screen"
+[[keybind_groups.binds]]
+keys = ["Ctrl", "Alt", "Delete"]
+action = "Session menu"
+[[keybind_groups.binds]]
+keys = ["Meta", "Ctrl", "T"]
+action = "Wallpaper switcher"
+[[keybind_groups.binds]]
+keys = ["Meta", "X"]
+action = "Next wallpaper"
+[[keybind_groups.binds]]
+keys = ["Meta", "Shift", "X"]
+action = "Random wallpaper"
+[[keybind_groups.binds]]
+keys = ["Meta", "Shift", "C"]
+action = "Color picker"
+
+[[keybind_groups]]
+title = "Capture"
+[[keybind_groups.binds]]
+keys = ["Meta", "Shift", "S"]
+action = "Screenshot"
+[[keybind_groups.binds]]
+keys = ["Meta", "Shift", "D"]
+action = "Text recognition"
+[[keybind_groups.binds]]
+keys = ["Meta", "Ctrl", "S"]
+action = "Screen recorder"
+[[keybind_groups.binds]]
+keys = ["Meta", "Shift", "A"]
+action = "Google Lens"
+
+[[keybind_groups]]
+title = "Help"
+[[keybind_groups.binds]]
+keys = ["Meta", "/"]
+action = "Keybind cheatsheet"
+
+# Eleven capabilities is more than a visitor will scan in one pass, so they are
+# grouped by where they live. The order inside each group pairs a wide card
+# with a normal one so the six-column bento closes every row.
+
+[[feature_groups]]
+title = "Settings and surfaces"
+
+[[feature_groups.cards]]
+id = "nexus"
+icon = "tune"
+title = "Nexus"
+body = "One settings app for appearance, panels, displays, network, updates and plugins. Changes apply while you type."
+span = "wide"
+
+[[feature_groups.cards]]
+id = "dashboard"
+icon = "dashboard"
+title = "Dashboard"
+body = "Calendar, weather, media, system and notes as tabs on one glass surface that reflows around your wallpaper."
+span = "normal"
+
+[[feature_groups.cards]]
+id = "schemes"
+icon = "palette"
+title = "Adaptive schemes"
+body = "Every window on the desktop takes its colors from the same wallpaper."
+span = "wide"
+
+[[feature_groups.cards]]
+id = "launcher"
+icon = "apps"
+title = "Launcher"
+body = "App search, file results and a bare > command mode, all in one morphing surface."
+span = "normal"
+
+[[feature_groups.cards]]
+id = "overview"
+icon = "grid_view"
+title = "Overview"
+body = "A workspace switcher with live window thumbnails, plus timers and desktop widgets you edit in place."
+span = "wide"
+
+[[feature_groups.cards]]
+id = "lock-screen"
+icon = "lock"
+title = "Lock screen"
+body = "A Plasma 6 shell of its own, with fingerprint unlock and the same scheme as the desktop."
+span = "normal"
+
+[[feature_groups]]
+title = "Panels and extensions"
+
+[[feature_groups.cards]]
+id = "bar"
+icon = "view_week"
+title = "Bar and dock"
+body = "Workspaces, tray, media controls, weather, clock and power menu, with a dock that magnifies on hover."
+span = "normal"
+
+[[feature_groups.cards]]
+id = "sidebar"
+icon = "notifications"
+title = "Sidebar"
+body = "Notification center, on-screen display and clipboard history in one edge panel."
+span = "normal"
+
+[[feature_groups.cards]]
+id = "plugins"
+icon = "extension"
+title = "Plugins"
+body = "Browse the store or load one you built yourself. Widgets, panels and behaviors drop in without a restart."
+span = "normal"
+
+[[feature_groups.cards]]
+id = "tiling"
+icon = "view_quilt"
+title = "Krohnkite"
+body = "Dynamic tiling from a KWin script bundled with the desktop, configured in Nexus instead of a separate settings module."
+span = "normal"
+
+[[feature_groups.cards]]
+id = "kwin"
+icon = "window"
+title = "KWin integration"
+body = "Blur behind panels, global shortcuts, window rules and special workspaces, all wired through KWin."
+span = "wide"

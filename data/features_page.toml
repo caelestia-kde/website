@@ -1,0 +1,89 @@
+# The tour on /features. `image` names a screenshot id from shots.toml; the
+# panels that have no capture are drawn by the template from `id`.
+
+[[blocks]]
+id = "nexus"
+title = "Nexus"
+body = "Nexus is the settings app, one page per area: appearance, panels, displays, network, updates and plugins. Change a radius and the bar redraws under the cursor."
+points = [
+  "Appearance: wallpaper, colors, fonts, slideshow",
+  "Panels and displays: bar elements, dashboard, launcher",
+  "Updates: pick main or dev from the same page",
+]
+
+[[blocks]]
+id = "launcher"
+title = "Meta, then a command"
+body = "One keystroke from anywhere. Results refill in place as you type, and a leading > turns the surface into commands."
+points = [
+  "Fuzzy application search",
+  "> for commands, unit conversion and schemes",
+  "Recent files and custom quick actions",
+]
+
+[[blocks]]
+id = "overview"
+title = "Every window, on one surface"
+body = "Overview shows live thumbnails of the open windows over the wallpaper, with the workspace switcher along the bottom. Timers and desktop widgets share the surface, and you edit them in place."
+points = ["Live window thumbnails", "Workspace switcher", "Timers and editable desktop widgets"]
+image = "overview"
+image_alt = "Overview: Dolphin, Kate and a terminal held as three live previews above the workspace strip."
+
+[[blocks]]
+id = "sidebar"
+title = "One edge for everything transient"
+body = "Notifications you missed, the last few clipboard entries and the emoji you used yesterday sit one keystroke from the edge, grouped newest first. Volume and brightness changes land in the same corner as an on-screen display."
+points = [
+  "Notification center with per-app grouping",
+  "Clipboard and emoji in the same surface",
+  "On-screen display for volume and brightness",
+]
+
+[[blocks]]
+id = "schemes"
+title = "Schemes, built from your wallpaper"
+body = "Set a wallpaper and the shell builds a Material scheme from its dominant hue, then applies it to Qt, GTK and your terminal."
+points = [
+  "Material 3 role tokens",
+  "Contrast-safe text on every surface",
+  "Applies without restarting applications",
+]
+
+[[blocks]]
+id = "plugins"
+title = "Plugins, tiling and KWin"
+body = "A plugin is a file the shell loads at runtime: a bar widget, a panel or a behavior. Krohnkite tiles the windows, and KWin carries the rest: blur behind panels, global shortcuts, window rules and special workspaces."
+points = [
+  "Live plugin store",
+  "Krohnkite layouts, gaps and focus bindings",
+  "Blur, window rules and special workspaces",
+]
+
+[[blocks]]
+id = "lock-screen"
+title = "A lock screen, not a curtain"
+body = "The lock screen is a Plasma 6 shell of its own: clock, media and notifications over the wallpaper, with password or fingerprint unlock."
+points = [
+  "Fingerprint or password unlock",
+  "Media and notification cards",
+  "The same scheme as the desktop",
+]
+image = "lock-screen"
+image_alt = "The lock screen over a blurred wallpaper, with frosted cards for weather, system information, media, and seven notifications around a password prompt."
+
+[config]
+file = "shell.json"
+body = '''
+{
+  "appearance": {
+    "wallpaper": "~/Pictures/Wallpapers/forest.png",
+    "scheme": "dynamic",
+    "font": { "clock": "Rubik", "label": "Google Sans Flex" }
+  },
+  "bar": {
+    "position": "left",
+    "elements": ["dashboard", "launcher", "workspaces", "tray", "clock"]
+  },
+  "plugins": { "enabled": ["media", "weather"] }
+}
+'''

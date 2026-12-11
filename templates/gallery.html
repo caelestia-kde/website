@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery · Caelestia on KDE Plasma{% endblock %}
+{% block description %}Screenshots of the Caelestia shell on KDE Plasma 6: the desktop, the lock screen, and the panels in between.{% endblock %}
+{% block og_title %}Gallery · Caelestia on KDE Plasma{% endblock %}
+{% block og_description %}Screenshots of the Caelestia shell on KDE Plasma 6: the desktop, the lock screen, and the panels in between.{% endblock %}
+
+{% block page_css %}
+    <link rel="stylesheet" href="{{ get_url(path='css/gallery.css') }}">
+{% endblock %}
+
+{% block page_scripts %}
+    <script type="module" src="{{ get_url(path='js/gallery.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% set site = load_data(path="data/site.toml") %}
+{% set shots = load_data(path="data/shots.toml") %}
+{% set header_title = "Every state, at full size." %}
+{% set header_lede = "Click any frame for the full-size image." %}
+{% include "partials/page-header.html" %}
+
+<section class="gallery section" aria-label="Screenshots">
+  <div class="shell">
+    <div class="stack">
+      {# Above the fold on purpose: these are the page's first impression and
+         must not wait on an intersection observer. The panel grid below
+         staggers in, because it is met while scrolling. #}
+      {% for shot in shots.hero %}
+      {% set shot_full = get_url(path='shots/' ~ shot.id ~ '-' ~ shot.widths[-1] ~ '.avif') %}
+      <figure class="shot">
+        <button
+          class="shot-frame glass"
+          type="button"
+          data-zoom="{{ shot_full }}"
+          aria-label="Open the {{ shot.label | lower }} full size"
+        >
+          {% set img_id = shot.id %}
+          {% set img_alt = shot.alt %}
+          {% set img_widths = shot.widths %}
+          {% set img_sizes = shot.sizes %}
+          {% set img_eager = loop.first %}
+          {% include "partials/shot-image.html" %}
+          <span class="shot-zoom" aria-hidden="true">
+            <span class="icon">zoom_in</span>
+          </span>
+        </button>
+        <figcaption>
+          <span class="cap-title">{{ shot.label }}</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section details" aria-labelledby="details-title">
+  <div class="shell">
+    <div class="details-head">
+      <h2 class="h2" id="details-title" data-reveal>At panel scale.</h2>
+    </div>
+
+    <div class="detail-grid">
+      {% for detail in shots.detail %}
+      {% set shot_full = get_url(path='shots/' ~ detail.id ~ '-' ~ detail.widths[-1] ~ '.avif') %}
+      <figure class="detail" data-reveal style="--i:{{ loop.index0 }}">
+        <button
+          class="detail-frame"
+          type="button"
+          data-zoom="{{ shot_full }}"
+          aria-label="Open {{ detail.title }} full size"
+        >
+          {% set img_id = detail.id %}
+          {% set img_alt = detail.alt %}
+          {% set img_widths = detail.widths %}
+          {% set img_sizes = detail.sizes %}
+          {% set img_eager = false %}
+          {% include "partials/shot-image.html" %}
+          <span class="shot-zoom" aria-hidden="true">
+            <span class="icon">zoom_in</span>
+          </span>
+        </button>
+        <figcaption>
+          <strong>{{ detail.title }}</strong>
+          {% if detail.note %}<small>{{ detail.note }}</small>{% endif %}
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+
+    <p class="faint small gallery-note">
+      Wallpaper art belongs to its original authors. The default walls come from
+      <a class="link" href="{{ site.links.wallpapers }}" target="_blank" rel="noreferrer">dharmx/walls<span class="sr-only"> (opens in a new tab)</span></a>.
+    </p>
+
+    <p class="gallery-next">
+      <a class="link" href="{{ get_url(path='/features') }}">How it works</a>
+      <span aria-hidden="true">·</span>
+      <a class="link" href="{{ get_url(path='/install') }}">Install</a>
+    </p>
+  </div>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+  <button class="lightbox-close" type="button" aria-label="Close">
+    <span class="icon" aria-hidden="true">close</span>
+  </button>
+</dialog>
+{% endblock %}

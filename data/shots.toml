@@ -1,0 +1,64 @@
+# Screenshots. Zola has no image pipeline, so `tools/palette` derives one AVIF
+# per width up front and the templates pick with srcset.
+#
+# Above the fold on purpose: `hero` frames are the gallery's first impression
+# and must not wait on an intersection observer; only the first is eager.
+[[hero]]
+id = "desktop"
+label = "Desktop"
+alt = "The Caelestia desktop: the clock set large over a purple mountain sunset, with the bar along the bottom edge."
+widths = [900, 1320, 1695]
+sizes = "(min-width: 1100px) 1140px, 92vw"
+
+[[hero]]
+id = "lock-screen"
+label = "Lock screen"
+alt = "The lock screen over a blurred wallpaper, with frosted cards for weather, system information, media, and seven notifications around a password prompt and fingerprint button."
+widths = [900, 1320, 1695]
+sizes = "(min-width: 1100px) 1140px, 92vw"
+
+[[hero]]
+id = "launcher"
+label = "Launcher"
+alt = "The launcher open over the wallpaper, greeting Camus, with favorites, category filters, and a type-a-command field."
+widths = [900, 1320, 1695]
+sizes = "(min-width: 1100px) 1140px, 92vw"
+
+[[hero]]
+id = "overview"
+label = "Overview"
+alt = "Overview: Dolphin, Kate and a terminal held as three live previews above the workspace strip."
+widths = [900, 1320, 1695]
+sizes = "(min-width: 1100px) 1140px, 92vw"
+
+[[detail]]
+id = "dashboard"
+title = "Dashboard"
+note = "Weather, media, calendar and controls on one surface"
+alt = "The dashboard panel with tabs across the top, showing weather, the current media session, a December 2026 calendar, and a clock beside playback and volume controls."
+widths = [480, 760, 1695]
+sizes = "(min-width: 640px) 44vw, 92vw"
+
+[[detail]]
+id = "nexus"
+title = "Nexus"
+note = "Appearance, one page among ten"
+alt = "The Nexus settings window on its Appearance page, with a sidebar listing every settings page and rows for wallpaper, lock screen, colors, theme and performance."
+widths = [480, 760, 1695]
+sizes = "(min-width: 640px) 44vw, 92vw"
+
+[[detail]]
+id = "utilities"
+title = "Utilities"
+note = "Quick toggles and screen capture, one panel away"
+alt = "The quick toggles panel open at the top right of the desktop, with Wi-Fi and Bluetooth switches, three compact toggles, and a screen capture row."
+widths = [480, 760, 1695]
+sizes = "(min-width: 640px) 44vw, 92vw"
+
+[[detail]]
+id = "windows"
+title = "Windows"
+note = "Krohnkite tiling, with a terminal docked under the editor"
+alt = "Dolphin, Kate and a terminal tiled over the wallpaper, with btop running in the terminal below the editor."
+widths = [480, 760, 1695]
+sizes = "(min-width: 640px) 44vw, 92vw"

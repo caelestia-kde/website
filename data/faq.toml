@@ -1,0 +1,15 @@
+[[questions]]
+q = "Do I need Hyprland?"
+a = "No. This is the Plasma 6 build and it runs on KWin. Hyprland is only needed for the original upstream dotfiles."
+
+[[questions]]
+q = "Does it replace Plasma?"
+a = "Plasma keeps running and KWin stays the compositor. Caelestia draws the bar, the desktop and the lock screen itself."
+
+[[questions]]
+q = "Will it change my KDE settings?"
+a = "It writes the settings it needs, including shortcuts, window rules, autostart entries and the login theme, and keeps backups of the files it replaces. Uninstalling can put them back. Your own dotfiles stay untouched."
+
+[[questions]]
+q = "Which branch should I use?"
+a = "main for daily use, dev to test what lands next. The Updates page in Nexus lets you switch without reinstalling."

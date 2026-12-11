@@ -1,4 +1,4 @@
-name: Deploy
+﻿name: Deploy
 
 on:
   push:
@@ -22,18 +22,32 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+
+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm audit --audit-level=high
-      - run: npm run check
-      - run: npm run build
+          tool: zola@0.23.6
+
+      # The star count is decoration and must not fail a deploy: the committed
+      # fallback in data/stars.json stands when the API is unavailable.
+      - name: Refresh the star count
+        run: |
+          set -euo pipefail
+          stars=$(curl -fsSL --proto '=https' --tlsv1.2 --max-time 10 \
+            https://api.github.com/repos/caelestia-kde/caelestia \
+            -H 'accept: application/vnd.github+json' \
+            | python3 -c 'import json,sys; n=json.load(sys.stdin).get("stargazers_count",0); print(f"{n/1000:.1f}k" if n>=1000 else str(n))' \
+            2>/dev/null) || stars=""
+          if [ -n "$stars" ]; then
+            printf '{\n  "stars": "%s"\n}\n' "$stars" > data/stars.json
+          fi
+
+      - run: zola build
+      - run: zola check
+
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: dist
+          path: public
 
   deploy:
     needs: build

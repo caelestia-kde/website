@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block page_css %}
+    <link rel="stylesheet" href="{{ get_url(path='css/home.css') }}">
+{% endblock %}
+
+{% block page_scripts %}
+    <script type="module" src="{{ get_url(path='js/scheme.js') }}"></script>
+    <script type="module" src="{{ get_url(path='js/showcase.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% set site = load_data(path="data/site.toml") %}
+{% set palettes = load_data(path="data/palettes.json") %}
+{% set wallpaper = palettes.default %}
+{% include "partials/hero.html" %}
+{% include "partials/showcase.html" %}
+{% include "partials/capabilities.html" %}
+{% include "partials/port-note.html" %}
+{% include "partials/install-cta.html" %}
+{% endblock %}

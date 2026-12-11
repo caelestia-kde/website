@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ · Caelestia on KDE Plasma{% endblock %}
+{% block description %}How Caelestia sits on KDE Plasma 6: Hyprland, whether it replaces Plasma, the settings it writes, and which branch to run.{% endblock %}
+{% block og_title %}FAQ · Caelestia on KDE Plasma{% endblock %}
+{% block og_description %}How Caelestia sits on KDE Plasma 6: Hyprland, whether it replaces Plasma, the settings it writes, and which branch to run.{% endblock %}
+
+{% block page_css %}
+    <link rel="stylesheet" href="{{ get_url(path='css/faq.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set site = load_data(path="data/site.toml") %}
+{% set faq = load_data(path="data/faq.toml") %}
+{% set header_title = "What it does to your install." %}
+{% set header_lede = "Four questions that come up before people run the installer." %}
+{% include "partials/page-header.html" %}
+
+<section class="section faq" aria-labelledby="faq-title">
+  <div class="shell">
+    <h2 class="h2 sr-only" id="faq-title">Questions</h2>
+    <div class="faq-list">
+      {% for item in faq.questions %}
+      <details class="faq-item glass-soft" data-reveal style="--i:{{ loop.index0 }}">
+        <summary>
+          <span>{{ item.q }}</span>
+          <span class="icon faq-toggle" aria-hidden="true">add</span>
+        </summary>
+        <p>{{ item.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+
+    <p class="faint small faq-note">
+      Build failures, colors that do not apply and failed updates are covered in the
+      <a class="link" href="{{ site.links.troubleshooting }}" target="_blank" rel="noreferrer">troubleshooting guide<span class="sr-only"> (opens in a new tab)</span></a>.
+    </p>
+  </div>
+</section>
+{% endblock %}

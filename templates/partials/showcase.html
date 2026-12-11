@@ -1,0 +1,29 @@
+<section class="showcase section" aria-labelledby="showcase-title">
+  <div class="shell">
+    <div class="showcase-head">
+      <h2 class="h2" id="showcase-title" data-reveal>Watch it morph.</h2>
+      <p class="showcase-more" data-reveal>
+        <a class="link" href="{{ get_url(path='/gallery') }}">Screenshots</a>
+      </p>
+    </div>
+
+    <div class="reel" data-demo data-reveal style="--i:2">
+      <div class="reel-stage">
+        <video
+          class="reel-video"
+          src="{{ get_url(path='media/caelestia-demo.mp4') }}"
+          poster="{{ get_url(path='media/poster.jpg') }}"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label="The Caelestia shell: dock, media visualizer and clock over an autumn wallpaper."
+        ></video>
+
+        <button class="reel-toggle" type="button" data-demo-toggle aria-label="Play the demo">
+          <span class="icon" data-demo-icon aria-hidden="true">play_arrow</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

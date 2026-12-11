@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Install · Caelestia on KDE Plasma{% endblock %}
+{% block description %}Install the Caelestia shell on KDE Plasma 6: requirements, the one-line installer, updating and uninstalling.{% endblock %}
+{% block og_title %}Install · Caelestia on KDE Plasma{% endblock %}
+{% block og_description %}Install the Caelestia shell on KDE Plasma 6: requirements, the one-line installer, updating and uninstalling.{% endblock %}
+
+{% block page_css %}
+    <link rel="stylesheet" href="{{ get_url(path='css/install.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set site = load_data(path="data/site.toml") %}
+{% set header_title = "From nothing to a new shell." %}
+{% set header_lede = "The installer detects your distro, installs the packages and copies the shell into place, keeping a backup of any config file it replaces." %}
+{% include "partials/page-header.html" %}
+
+<section class="section req" aria-labelledby="req-title">
+  <div class="shell">
+    <h2 class="h2 sr-only" id="req-title">What you need</h2>
+    <ul class="req-grid">
+      <li class="req-item glass-soft" data-reveal style="--i:0">
+        <span class="icon" aria-hidden="true">desktop_windows</span>
+        <strong>KDE Plasma 6</strong>
+        <small>on a Wayland session</small>
+      </li>
+      <li class="req-item glass-soft" data-reveal style="--i:1">
+        <span class="icon" aria-hidden="true">memory</span>
+        <strong>Qt 6.9+</strong>
+        <small>base and declarative modules</small>
+      </li>
+      <li class="req-item glass-soft" data-reveal style="--i:2">
+        <span class="icon" aria-hidden="true">settings</span>
+        <strong>systemd</strong>
+        <small>required for the shell services</small>
+      </li>
+      <li class="req-item glass-soft" data-reveal style="--i:3">
+        <span class="icon" aria-hidden="true">folder_open</span>
+        <strong>Arch · Fedora 42+ · Debian</strong>
+        <small>X11 is not supported</small>
+      </li>
+    </ul>
+    <p class="faint small req-check" data-reveal style="--i:4">
+      Not sure what you have? <code class="mono">qmake6 --version</code> prints your Qt version,
+      and <code class="mono">echo $XDG_SESSION_TYPE</code> prints <em>wayland</em> or <em>x11</em>.
+    </p>
+  </div>
+</section>
+
+<section class="section run" aria-labelledby="run-title">
+  <div class="shell run-grid">
+    <div class="run-copy">
+      <h2 class="h2" id="run-title" data-reveal>One command.</h2>
+      <p class="run-compat faint small" data-reveal style="--i:3">
+        Plasma 6 on Wayland · Qt 6.9 or newer · systemd ·
+        <a class="link" href="{{ site.links.upstream }}" target="_blank" rel="noreferrer">tracks upstream<span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+      <p class="faint small" data-reveal style="--i:3">
+        It is a plain shell script in the
+        <a class="link" href="{{ site.links.repo }}/blob/main/install.sh" target="_blank" rel="noreferrer">repository<span class="sr-only"> (opens in a new tab)</span></a>,
+        if you would rather read it before you run it.
+      </p>
+    </div>
+    <div class="run-terminal" data-reveal style="--i:2">
+      {% set term_command = site.install_command %}
+      {% set term_file = "install.sh" %}
+      {% set term_note = "Shell settings live in ~/.config/caelestia/shell.json." %}
+      {% set term_distros = [] %}
+      {% include "partials/terminal.html" %}
+      <ul class="distros" aria-label="Supported distributions">
+        <li class="distro glass-soft">
+          <strong>Arch</strong>
+          <span class="mono">pacman</span>
+        </li>
+        <li class="distro glass-soft">
+          <strong>Fedora 42+</strong>
+          <span class="mono">dnf</span>
+        </li>
+        <li class="distro glass-soft">
+          <strong>Debian</strong>
+          <span class="mono">apt</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section update" aria-labelledby="update-title">
+  <div class="shell">
+    <div class="update-head">
+      <h2 class="h2" id="update-title" data-reveal>Updates keep your settings.</h2>
+      <p class="lede" data-reveal style="--i:2">
+        <em>main</em> is the stable branch. <em>dev</em> gets changes first and can break.
+        Settings live in <code class="mono">~/.config/caelestia/shell.json</code> and survive
+        either.
+      </p>
+    </div>
+
+    <div class="update-grid">
+      <article class="update-card glass" data-sheen data-reveal style="--i:0">
+        <h3 class="h3">Nexus</h3>
+        <p>Press Meta+U, open Updates, pick main or dev, then Install Updates.</p>
+        <code class="mono update-code">Meta + U</code>
+      </article>
+      <article class="update-card glass" data-sheen data-reveal style="--i:1">
+        <h3 class="h3">Installer</h3>
+        <p>Run the installer again and choose Update.</p>
+        <span class="mono update-code faint">no terminal required</span>
+      </article>
+      <article class="update-card glass" data-sheen data-reveal style="--i:2">
+        <h3 class="h3">Terminal</h3>
+        <p>From a checkout, run this.</p>
+        <code class="mono update-code">bash update.sh</code>
+      </article>
+    </div>
+
+    <div class="uninstall" data-reveal>
+      <div>
+        <h3 class="h3">Uninstalling</h3>
+        <p class="muted">
+          Nexus, then System &amp; Services, then About, then <em>Uninstall Caelestia</em>. The
+          uninstaller opens in a terminal and asks you to confirm, and it can restore the backups
+          it made during install.
+        </p>
+        <p class="faint small">
+          If the shell is not running, run the uninstaller from your checkout.
+        </p>
+      </div>
+      <code class="mono">bash ./uninstall.sh</code>
+    </div>
+  </div>
+</section>
+
+<section class="section cta" aria-labelledby="cta-title">
+  <div class="shell cta-inner">
+    <div class="aurora" aria-hidden="true"></div>
+    <h2 class="h2" id="cta-title" data-reveal>Stuck during install?</h2>
+    <p class="lede" data-reveal style="--i:1">
+      The troubleshooting guide covers build failures, colors that do not apply, blur and
+      screencast problems, lock screen issues and failed updates, with the command to run for
+      each. Discord is faster when the guide does not cover it.
+    </p>
+    <div class="action-row cta-actions" data-reveal style="--i:2">
+      <a class="btn btn-primary" href="{{ site.links.troubleshooting }}" target="_blank" rel="noreferrer" data-magnetic>
+        <span class="icon" aria-hidden="true">troubleshoot</span> Read troubleshooting
+      </a>
+      <a class="btn" href="{{ site.links.discord }}" target="_blank" rel="noreferrer">
+        <span class="icon" aria-hidden="true">forum</span> Join the Discord
+      </a>
+      <a class="btn" href="{{ site.links.issues }}" target="_blank" rel="noreferrer">
+        <span class="icon" aria-hidden="true">bug_report</span> Open an issue
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

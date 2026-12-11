@@ -1,0 +1,40 @@
+<section class="caps section" aria-labelledby="caps-title">
+  <div class="shell">
+    <div class="caps-head">
+      <div class="caps-intro">
+        <h2 class="h2 caps-title" id="caps-title" data-reveal>
+          A whole desktop, in pieces you can move.
+        </h2>
+        <p class="lede" data-reveal style="--i:2">
+          Every one of these is a Quickshell surface in a single process, driven by one config file.
+        </p>
+      </div>
+
+      <p class="caps-more" data-reveal>
+        <a class="link" href="{{ get_url(path='/features') }}">
+          All features
+          <span class="icon" aria-hidden="true">arrow_forward</span>
+        </a>
+      </p>
+    </div>
+
+    {% for group in site.feature_groups %}
+    <div class="bento-group">
+      <h3 class="bento-title" data-reveal>{{ group.title }}</h3>
+      <div class="bento">
+        {% for card in group.cards %}
+        <article class="card glass span-{{ card.span }}" data-sheen data-reveal style="--i:{{ loop.index0 }}">
+          <div class="card-top">
+            <span class="card-icon icon" aria-hidden="true">{{ card.icon }}</span>
+          </div>
+          <h4 class="card-title">{{ card.title }}</h4>
+          <p class="card-body">{{ card.body }}</p>
+
+          <span class="card-mark icon" aria-hidden="true">{{ card.icon }}</span>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
