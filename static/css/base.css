@@ -270,8 +270,8 @@ video {
 
 /* ------------------------------------------------------------------ *
  * Type — Material 3 scale, Rubik as the brand family.
- * display-large 57/64 · headline-large 32/40 · title-large 22/28 ·
- * body-large 16/24 · label-large 14/20.
+ * display-large 57/64 - headline-large 32/40 - title-large 22/28 -
+ * body-large 16/24 - label-large 14/20.
  * ------------------------------------------------------------------ */
 .display {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
