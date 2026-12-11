@@ -7,12 +7,16 @@
 {% set absolute_base = config.base_url %}
 {% if config.base_url is starting_with(pat="/") %}{% set absolute_base = site.origin ~ config.base_url %}{% endif %}
 {% set canonical_path = current_path or "/" %}
+{# `zola serve` injects its live-reload script inline, so the dev server needs
+   'unsafe-inline'. The built site has no inline script and keeps the strict rule. #}
+{% set script_src = "'self'" %}
+{% if config.mode == "serve" %}{% set script_src = "'self' 'unsafe-inline'" %}{% endif %}
 <!doctype html>
 <html lang="en" data-wallpaper="{{ wallpaper.id }}" style="--{% for name, value in wallpaper.tokens %}{{ name }}:{{ value }};--{% endfor %}hero-wallpaper:url({{ get_url(path=wallpaper.wallpaper) }})">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; script-src {{ script_src }}; style-src 'self'; style-src-attr 'unsafe-inline'; upgrade-insecure-requests">
     <title>{% block title %}{{ site.title }}{% endblock %}</title>
     <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
     <link rel="canonical" href="{{ absolute_base }}{{ canonical_path }}">
