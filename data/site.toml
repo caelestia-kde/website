@@ -1,15 +1,11 @@
 name = "Caelestia"
 port = "KDE Plasma 6"
 version = "KDE port"
-title = "Caelestia · a fluid, morphing interface for your Linux desktop"
+title = "Caelestia - a fluid, morphing interface for your Linux desktop"
 description = "Caelestia is a Quickshell desktop for KDE Plasma 6 on Wayland. Its bar, dock, dashboard, launcher, overview and lock screen take their colors from your wallpaper."
 
-# The deployed origin. Links stay path-relative (base_url); only the canonical
-# and Open Graph URLs need the host.
 origin = "https://caelestia-kde.github.io"
 
-# The installer is fetched over TLS only, and the redirect chain cannot drop to
-# http: --proto pins every hop, --tlsv1.2 refuses an old floor.
 install_command = "curl -fsSL https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh"
 
 [links]

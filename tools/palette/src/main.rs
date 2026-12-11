@@ -34,25 +34,25 @@ pub const WALLPAPERS: [Wallpaper; 4] = [
         id: "forest",
         label: "Forest",
         mood: "Sage light through fog",
-        credit: "dharmx/walls (digital) · a_foggy_forest_with_trees_and_bushes.png",
+        credit: "dharmx/walls (digital) - a_foggy_forest_with_trees_and_bushes.png",
     },
     Wallpaper {
         id: "mountain",
         label: "Mountain",
         mood: "Rose light on the ridge",
-        credit: "dharmx/walls (digital) · a_couple_of_people_standing_on_a_mountain.png",
+        credit: "dharmx/walls (digital) - a_couple_of_people_standing_on_a_mountain.png",
     },
     Wallpaper {
         id: "night",
         label: "Night",
         mood: "Street light through cloud",
-        credit: "dharmx/walls (digital) · a_night_sky_with_clouds_and_a_street_light.png",
+        credit: "dharmx/walls (digital) - a_night_sky_with_clouds_and_a_street_light.png",
     },
     Wallpaper {
         id: "moon",
         label: "Moon",
         mood: "Amber over a cold sky",
-        credit: "dharmx/walls (digital) · a_yellow_moon_in_the_sky.png",
+        credit: "dharmx/walls (digital) - a_yellow_moon_in_the_sky.png",
     },
 ];
 

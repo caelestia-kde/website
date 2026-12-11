@@ -1,7 +1,7 @@
 {
   "default": {
     "accent": "#9dd1c5",
-    "credit": "dharmx/walls (digital) · a_foggy_forest_with_trees_and_bushes.png",
+    "credit": "dharmx/walls (digital) - a_foggy_forest_with_trees_and_bushes.png",
     "id": "forest",
     "label": "Forest",
     "mood": "Sage light through fog",
@@ -36,7 +36,7 @@
   "wallpapers": [
     {
       "accent": "#9dd1c5",
-      "credit": "dharmx/walls (digital) · a_foggy_forest_with_trees_and_bushes.png",
+      "credit": "dharmx/walls (digital) - a_foggy_forest_with_trees_and_bushes.png",
       "id": "forest",
       "label": "Forest",
       "mood": "Sage light through fog",
@@ -69,7 +69,7 @@
     },
     {
       "accent": "#f6b6bd",
-      "credit": "dharmx/walls (digital) · a_couple_of_people_standing_on_a_mountain.png",
+      "credit": "dharmx/walls (digital) - a_couple_of_people_standing_on_a_mountain.png",
       "id": "mountain",
       "label": "Mountain",
       "mood": "Rose light on the ridge",
@@ -102,7 +102,7 @@
     },
     {
       "accent": "#b0c8ec",
-      "credit": "dharmx/walls (digital) · a_night_sky_with_clouds_and_a_street_light.png",
+      "credit": "dharmx/walls (digital) - a_night_sky_with_clouds_and_a_street_light.png",
       "id": "night",
       "label": "Night",
       "mood": "Street light through cloud",
@@ -135,7 +135,7 @@
     },
     {
       "accent": "#eabf89",
-      "credit": "dharmx/walls (digital) · a_yellow_moon_in_the_sky.png",
+      "credit": "dharmx/walls (digital) - a_yellow_moon_in_the_sky.png",
       "id": "moon",
       "label": "Moon",
       "mood": "Amber over a cold sky",
