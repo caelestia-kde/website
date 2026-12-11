@@ -1,0 +1,16 @@
+base_url = "/website"
+title = "Caelestia · a fluid, morphing interface for your Linux desktop"
+description = "Caelestia is a Quickshell desktop for KDE Plasma 6 on Wayland. Its bar, dock, dashboard, launcher, overview and lock screen take their colors from your wallpaper."
+default_language = "en"
+output_dir = "public"
+
+# The stylesheet is one file per surface; Sass and themes stay out of it.
+compile_sass = false
+
+# .well-known/security.txt lives in static/.
+preserve_dotfiles_in_output = true
+
+# The site publishes no feed and no sitemap: base_url is a path, so absolute
+# URLs in either would be wrong, and GitHub Pages serves neither today.
+generate_sitemap = false
+generate_robots_txt = false

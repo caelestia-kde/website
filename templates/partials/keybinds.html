@@ -1,0 +1,44 @@
+<section class="keys section" aria-labelledby="keys-title">
+  <div class="shell">
+    <div class="keys-head">
+      <h2 class="h2" id="keys-title" data-reveal>Everything starts at Meta.</h2>
+      <p class="lede" data-reveal style="--i:2">
+        Every binding ships with a default, and every one can be remapped in Nexus or in a plain
+        JSON file.
+      </p>
+    </div>
+
+    <div class="keys-grid">
+      <div class="meta-visual" data-reveal>
+        <div class="meta-key squircle">
+          <img src="{{ get_url(path='caelestia.svg') }}" alt="" width="52" height="52">
+          <span class="meta-label mono">Meta</span>
+        </div>
+        <p class="meta-copy">
+          Press and release for the launcher. Hold it to modify another key.
+        </p>
+      </div>
+
+      <div class="bind-groups">
+        {% for group in site.keybind_groups %}
+        <section class="bind-group" aria-labelledby="bind-{{ group.title | lower }}" data-reveal>
+          <h3 class="bind-group-title" id="bind-{{ group.title | lower }}">
+            {{ group.title }}
+          </h3>
+          <ul class="bind-list">
+            {% for bind in group.binds %}
+            <li class="bind">
+              <span class="bind-keys">
+                {% for key in bind.keys %}<kbd class="mono">{{ key }}</kbd>{% endfor %}
+              </span>
+              <span class="bind-dots" aria-hidden="true"></span>
+              <span class="bind-action">{{ bind.action }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

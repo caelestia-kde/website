@@ -1,0 +1,7 @@
+/* Ingress is scripted; without it every revealed block would stay at opacity
+   zero. Loaded from <noscript> only. */
+.reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}

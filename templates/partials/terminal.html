@@ -1,0 +1,19 @@
+<div class="terminal glass" data-cmd>
+  <div class="term-top">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="mono term-file">{{ term_file }}</span>
+  </div>
+
+  <pre class="term-body"><code><span class="term-prompt">$</span> {{ term_command }}</code></pre>
+
+  <div class="term-foot">
+    {% if term_distros | length > 0 %}<p class="term-distros">{{ term_distros | join(sep=" · ") }}</p>{% endif %}
+    <button class="term-copy" type="button" data-copy="{{ term_command }}">
+      <span class="icon" data-copy-icon aria-hidden="true">content_copy</span>
+      <span data-copy-text>Copy</span>
+    </button>
+    <span class="mono term-feedback" data-copy-feedback aria-live="polite"></span>
+  </div>
+
+  {% if term_note %}<p class="term-note">{{ term_note }}</p>{% endif %}
+</div>

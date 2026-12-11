@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Features · Caelestia on KDE Plasma{% endblock %}
+{% block description %}Nexus settings, the launcher, sidebar, dynamic color schemes, plugins and Krohnkite tiling in the Caelestia shell for KDE Plasma 6.{% endblock %}
+{% block og_title %}Features · Caelestia on KDE Plasma{% endblock %}
+{% block og_description %}Nexus settings, the launcher, sidebar, dynamic color schemes, plugins and Krohnkite tiling in the Caelestia shell for KDE Plasma 6.{% endblock %}
+
+{% block page_css %}
+    <link rel="stylesheet" href="{{ get_url(path='css/features.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set site = load_data(path="data/site.toml") %}
+{% set blocks = load_data(path="data/features_page.toml") %}
+{% set header_title = "A whole desktop, in pieces you can move." %}
+{% set header_lede = "One Quickshell process draws the whole desktop: bar, dock, dashboard, launcher, overview, sidebar, lock screen and settings." %}
+{% include "partials/page-header.html" %}
+
+<div class="features">
+  {% for block in blocks.blocks %}
+  <section class="feature section{% if loop.index0 % 2 == 1 %} reverse{% endif %}" aria-labelledby="f-{{ block.id }}">
+    <div class="shell feature-grid">
+      <div class="feature-copy">
+        <h2 class="h2 feature-title" id="f-{{ block.id }}" data-reveal>
+          {{ block.title }}
+        </h2>
+        <p class="lede" data-reveal style="--i:2">{{ block.body }}</p>
+        <ul class="points" data-reveal style="--i:3">
+          {% for point in block.points %}<li>{{ point }}</li>{% endfor %}
+        </ul>
+      </div>
+
+      <div class="feature-visual" data-reveal style="--i:2">
+        {% if block.image %}
+        <figure class="feature-shot">
+          {% set img_id = block.image %}
+          {% set img_alt = block.image_alt %}
+          {% set img_widths = [760, 1320, 1695] %}
+          {% set img_sizes = "(min-width: 900px) 48vw, 92vw" %}
+          {% set img_eager = false %}
+          {% include "partials/shot-image.html" %}
+        </figure>
+        {% endif %}
+
+        {% if block.id == "nexus" %}
+        <div class="mock glass" aria-hidden="true">
+          <div class="mock-nav">
+            {% for item in ["Appearance", "Panels", "Desktop", "Shortcuts", "Plugins"] %}
+            <span class="mock-nav-item{% if loop.first %} is-on{% endif %}">{{ item }}</span>
+            {% endfor %}
+          </div>
+          <div class="mock-body">
+            <p class="mock-head">Appearance</p>
+            <div class="mock-row">
+              <span>Scheme</span>
+              <span class="pill">dynamic</span>
+            </div>
+            <div class="mock-row">
+              <span>Radius</span>
+              <span class="mock-slider"><i style="width: 62%"></i></span>
+            </div>
+            <div class="mock-row">
+              <span>Blur</span>
+              <span class="mock-toggle is-on"></span>
+            </div>
+            <div class="mock-row">
+              <span>Wallpaper slideshow</span>
+              <span class="mock-toggle"></span>
+            </div>
+            <div class="mock-dots">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if block.id == "launcher" %}
+        <div class="mock glass launcher" aria-hidden="true">
+          <div class="mock-search">
+            <span class="icon">search</span>
+            <span class="mock-query">term</span>
+            <span class="mock-caret"></span>
+          </div>
+          <ul class="mock-results">
+            <li class="is-on">
+              <span class="icon">terminal</span>
+              <span>Kitty</span>
+              <small>Terminal</small>
+            </li>
+            <li>
+              <span class="icon">code</span>
+              <span>Code (OSS)</span>
+              <small>Editor</small>
+            </li>
+            <li>
+              <span class="icon">calculate</span>
+              <span>term × 12</span>
+              <small>Calculator</small>
+            </li>
+          </ul>
+        </div>
+        {% endif %}
+
+        {% if block.id == "sidebar" %}
+        <div class="mock glass sidebar" aria-hidden="true">
+          <p class="mock-head">Notifications</p>
+          <article class="note">
+            <span class="icon">download</span>
+            <div>
+              <strong>Update finished</strong>
+              <small>caelestia-shell · just now</small>
+            </div>
+          </article>
+          <article class="note">
+            <span class="icon">graphic_eq</span>
+            <div>
+              <strong>Now playing</strong>
+              <small>Doomsday · MF DOOM</small>
+            </div>
+          </article>
+          <div class="mock-clip">
+            <span class="icon">content_paste</span>
+            <span class="mono">paru -S caelestia-cli</span>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if block.id == "schemes" %}
+        <div class="mock glass scheme" aria-hidden="true">
+          <p class="mock-head">derived from your wallpaper</p>
+          <div class="ramp">
+            {% for step in [10, 22, 34, 46, 58, 70, 82, 94] %}
+            <i style="background: color-mix(in oklab, var(--primary) {{ step }}%, var(--surface-lowest))"></i>
+            {% endfor %}
+          </div>
+          <div class="scheme-rows">
+            <div class="scheme-row">
+              <span class="sw" style="background: var(--primary)"></span>
+              <span class="mono">primary</span>
+              <span class="mono faint">on-surface · 9.9:1</span>
+            </div>
+            <div class="scheme-row">
+              <span class="sw" style="background: var(--tertiary)"></span>
+              <span class="mono">tertiary</span>
+              <span class="mono faint">container · 7.2:1</span>
+            </div>
+            <div class="scheme-row">
+              <span class="sw" style="background: var(--surface-high)"></span>
+              <span class="mono">surface-high</span>
+              <span class="mono faint">panel fill</span>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if block.id == "plugins" %}
+        <div class="mock glass plugins" aria-hidden="true">
+          <p class="mock-head">Plugin store</p>
+          <div class="plug">
+            <span class="icon">widgets</span>
+            <div>
+              <strong>Media widget</strong>
+              <small>Bar widget · installed</small>
+            </div>
+            <span class="pill is-on">on</span>
+          </div>
+          <div class="plug">
+            <span class="icon">cloud</span>
+            <div>
+              <strong>Weather</strong>
+              <small>Panel · installed</small>
+            </div>
+            <span class="pill is-on">on</span>
+          </div>
+          <div class="plug">
+            <span class="icon">grid_view</span>
+            <div>
+              <strong>Krohnkite</strong>
+              <small>Tiling · installed</small>
+            </div>
+            <span class="pill">off</span>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<section class="config section" aria-labelledby="config-title">
+  <div class="shell config-grid">
+    <div class="config-copy">
+      <h2 class="h2" id="config-title" data-reveal>One JSON file, no restarts.</h2>
+      <p class="lede" data-reveal style="--i:2">
+        The shell reads <code class="mono">~/.config/caelestia/shell.json</code> and applies it
+        live. Everything Nexus writes lands here, so a dotfile repo and the GUI never disagree.
+      </p>
+      <a class="btn" href="{{ site.links.repo }}" target="_blank" rel="noreferrer" data-reveal style="--i:3">
+        <span class="icon" aria-hidden="true">code</span>
+        Read the source
+      </a>
+    </div>
+
+    <div class="config-code glass" data-reveal style="--i:2">
+      <div class="code-top">
+        <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mono">{{ blocks.config.file }}</span>
+      </div>
+      <pre tabindex="0" role="region" aria-label="shell.json"><code>{{ blocks.config.body }}</code></pre>
+    </div>
+  </div>
+</section>
+
+{% include "partials/keybinds.html" %}
+
+<section class="section closer" aria-labelledby="closer-title">
+  <div class="shell closer-inner">
+    <h2 class="h2" id="closer-title" data-reveal>That is the tour.</h2>
+    <p class="lede" data-reveal style="--i:1">
+      It uninstalls cleanly if you change your mind.
+    </p>
+    <div class="action-row closer-actions" data-reveal style="--i:2">
+      <a class="btn btn-tonal" href="{{ get_url(path='/install') }}" data-magnetic>
+        Install guide
+        <span class="icon btn-arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a class="btn" href="{{ get_url(path='/gallery') }}">
+        <span class="icon" aria-hidden="true">photo_library</span> See it in action
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

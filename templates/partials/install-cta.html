@@ -1,0 +1,54 @@
+<section class="install section" id="install" aria-labelledby="install-title">
+  <div class="aurora band-aurora" aria-hidden="true"></div>
+
+  <div class="shell install-grid">
+    <div class="install-copy">
+      <h2 class="h2 install-title" id="install-title" data-reveal>
+        Three steps, one command.
+      </h2>
+
+      <ol class="steps">
+        <li class="step" data-reveal style="--i:2">
+          <span class="step-index mono">01</span>
+          <div>
+            <h3 class="step-title">Check the requirements</h3>
+            <p class="step-body">KDE Plasma 6 on Wayland with Qt 6.9 or newer and systemd, on Arch, Fedora 42+ or Debian.</p>
+          </div>
+        </li>
+        <li class="step" data-reveal style="--i:3">
+          <span class="step-index mono">02</span>
+          <div>
+            <h3 class="step-title">Run the installer</h3>
+            <p class="step-body">Paste one line. It detects your distro, installs the packages and copies the shell into place, keeping a backup of any config file it replaces.</p>
+          </div>
+        </li>
+        <li class="step" data-reveal style="--i:4">
+          <span class="step-index mono">03</span>
+          <div>
+            <h3 class="step-title">Pick a wallpaper</h3>
+            <p class="step-body">Set it in Nexus, under Appearance. The scheme follows, and open windows pick up the new colors.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="action-row install-actions" data-reveal style="--i:5">
+        <a class="btn btn-tonal" href="{{ get_url(path='/install') }}" data-magnetic>
+          Install guide
+          <span class="icon btn-arrow" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a class="btn" href="{{ site.links.discord }}" target="_blank" rel="noreferrer">
+          <span class="icon" aria-hidden="true">forum</span>
+          Ask on Discord
+        </a>
+      </div>
+    </div>
+
+    <div class="terminal-wrap" data-reveal style="--i:2">
+      {% set term_command = site.install_command %}
+      {% set term_file = "install.sh" %}
+      {% set term_note = "Shell settings live in ~/.config/caelestia/shell.json and survive updates." %}
+      {% set term_distros = ["Arch", "Fedora 42+", "Debian"] %}
+      {% include "partials/terminal.html" %}
+    </div>
+  </div>
+</section>

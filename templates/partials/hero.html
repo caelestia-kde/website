@@ -1,0 +1,60 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-field" aria-hidden="true">
+    <div class="hero-wallpaper" data-wall-layer style="background-image:url({{ get_url(path=wallpaper.wallpaper) }})"></div>
+    <div class="hero-wallpaper" data-wall-layer></div>
+    <div class="aurora"></div>
+    <div class="hero-scrim"></div>
+  </div>
+
+  <div class="shell hero-inner">
+    <h1 class="hero-title display" id="hero-title">
+      A fluid, <em>morphing</em> interface for your Linux desktop
+    </h1>
+
+    <div class="hero-copy">
+      <p class="lede">Caelestia, ported to Plasma.</p>
+
+      <div class="hero-actions">
+        <div class="cmd" data-cmd>
+          <span class="cmd-prompt" aria-hidden="true">$</span>
+          <code class="cmd-text">{{ site.install_command | replace(from="/", to="/<wbr>") | safe }}</code>
+          <button class="cmd-copy" type="button" data-copy="{{ site.install_command }}" aria-label="Copy install command">
+            <span class="icon" data-copy-icon aria-hidden="true">content_copy</span>
+            <span class="copy-text" data-copy-text aria-hidden="true"></span>
+          </button>
+          <span class="cmd-feedback mono" data-copy-feedback aria-live="polite"></span>
+        </div>
+        <a class="btn btn-tonal hero-cta" href="{{ get_url(path='/install') }}" data-magnetic>
+          Install guide
+          <span class="icon btn-arrow" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <p class="hero-trust">
+        The script is public.
+        <a class="link" href="{{ site.links.repo }}/blob/main/install.sh" target="_blank" rel="noreferrer">Read it before you run it</a>.
+      </p>
+    </div>
+
+    <div class="hero-picker">
+      <div class="picker" role="group" aria-label="Choose a wallpaper">
+        {% for item in palettes.wallpapers %}
+        <button class="pick{% if item.id == wallpaper.id %} is-active{% endif %}" type="button" data-wallpaper-id="{{ item.id }}" aria-pressed="{{ item.id == wallpaper.id }}">
+          <img src="{{ get_url(path=item.thumb) }}" alt="" width="420" height="236">
+          <span class="pick-label">{{ item.label }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      <ul class="tokens" aria-label="Scheme tokens for this wallpaper">
+        {% for key in ["primary", "tertiary", "glow"] %}
+        <li>
+          <i style="background: var(--{{ key }})" aria-hidden="true"></i>
+          <span class="mono">--{{ key }}</span>
+          <span class="mono token-value" data-token="{{ key }}"></span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

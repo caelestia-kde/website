@@ -1,0 +1,2 @@
+{% set img_full = img_widths[-1] %}
+<img src="{{ get_url(path='shots/' ~ img_id ~ '-' ~ img_full ~ '.avif') }}" srcset="{% for width in img_widths %}{{ get_url(path='shots/' ~ img_id ~ '-' ~ width ~ '.avif') }} {{ width }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ img_sizes }}" width="{{ img_full }}" height="{{ (img_full * 1130 / 1695) | round }}" alt="{{ img_alt }}"{% if img_eager %} loading="eager"{% else %} loading="lazy"{% endif %} decoding="async">
