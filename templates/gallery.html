@@ -16,8 +16,8 @@
 {% block content %}
 {% set site = load_data(path="data/site.toml") %}
 {% set shots = load_data(path="data/shots.toml") %}
-{% set header_title = "Every state, at full size." %}
-{% set header_lede = "Click any frame for the full-size image." %}
+{% set header_title = "Caelestia screenshots." %}
+{% set header_lede = "Select a screenshot to preview it or open the full-resolution image." %}
 {% include "partials/page-header.html" %}
 
 <section class="gallery section" aria-label="Screenshots">
@@ -33,7 +33,7 @@
           class="shot-frame glass"
           type="button"
           data-zoom="{{ shot_full }}"
-          aria-label="Open the {{ shot.label | lower }} full size"
+          aria-label="Preview the {{ shot.label | lower }} screenshot"
         >
           {% set img_id = shot.id %}
           {% set img_alt = shot.alt %}
@@ -57,7 +57,7 @@
 <section class="section details" aria-labelledby="details-title">
   <div class="shell">
     <div class="details-head">
-      <h2 class="h2" id="details-title" data-reveal>At panel scale.</h2>
+      <h2 class="h2" id="details-title" data-reveal>Panels and windows.</h2>
     </div>
 
     <div class="detail-grid">
@@ -68,7 +68,7 @@
           class="detail-frame"
           type="button"
           data-zoom="{{ shot_full }}"
-          aria-label="Open {{ detail.title }} full size"
+          aria-label="Preview the {{ detail.title }} screenshot"
         >
           {% set img_id = detail.id %}
           {% set img_alt = detail.alt %}
@@ -105,5 +105,6 @@
   <button class="lightbox-close" type="button" aria-label="Close">
     <span class="icon" aria-hidden="true">close</span>
   </button>
+  <a class="btn btn-tonal lightbox-full">Open full-resolution image</a>
 </dialog>
 {% endblock %}

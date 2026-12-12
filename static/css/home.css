@@ -92,6 +92,10 @@
   animation: fade-in 1000ms var(--ease-out) 320ms both;
 }
 
+.hero-preview {
+  display: none;
+}
+
 /* The command and the guide are one install unit: the field leads, the
    tonal button takes the same height, and the reassurance sits under both. */
 .hero-actions {
@@ -228,6 +232,32 @@
 }
 
 @media (max-width: 719px) {
+  .hero-preview {
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+    color: var(--on-surface);
+    font-size: var(--text-sm);
+  }
+
+  .hero-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-lg);
+    border: 1px solid color-mix(in oklab, var(--on-surface) 16%, transparent);
+  }
+
+  .hero-preview > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .hero-preview .icon {
+    color: var(--primary);
+  }
+
   .hero-actions {
     flex-direction: column;
   }

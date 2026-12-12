@@ -1,4 +1,5 @@
 const dialog = document.getElementById('lightbox');
+const fullLink = dialog?.querySelector('.lightbox-full');
 let opener = null;
 
 // The preview image is created on first open rather than sitting in the
@@ -33,18 +34,22 @@ for (const trigger of document.querySelectorAll('[data-zoom]')) {
 
   trigger.addEventListener('click', () => {
     const img = preview();
-    if (!dialog || !img) return;
+    if (!dialog || !img || !fullLink) return;
     const inline = trigger.querySelector('img');
     opener = trigger;
     img.src = zoom;
     img.alt = inline?.alt || 'Caelestia screenshot';
     img.width = inline?.naturalWidth || 1920;
     img.height = inline?.naturalHeight || 1080;
+    fullLink.href = zoom;
     dialog.showModal();
   });
 }
 
-dialog?.addEventListener('click', () => dialog.close());
+dialog?.querySelector('.lightbox-close')?.addEventListener('click', () => dialog.close());
+dialog?.addEventListener('click', (event) => {
+  if (event.target === dialog || event.target === dialog.querySelector('img')) dialog.close();
+});
 dialog?.addEventListener('close', () => {
   opener?.focus();
   opener = null;

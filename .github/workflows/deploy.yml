@@ -3,6 +3,8 @@
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions: {}
@@ -34,28 +36,34 @@ jobs:
           sudo tar -xzf "/tmp/${archive}" -C /usr/local/bin zola
           zola --version
 
-      # The star count is decoration and must not fail a deploy: the committed
-      # fallback in data/stars.json stands when the API is unavailable.
       - name: Refresh the star count
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          stars=$(curl -fsSL --proto '=https' --tlsv1.2 --max-time 10 \
+          if curl -fsSL --proto '=https' --tlsv1.2 --max-time 10 \
             https://api.github.com/repos/caelestia-kde/caelestia \
             -H 'accept: application/vnd.github+json' \
-            | python3 -c 'import json,sys; n=json.load(sys.stdin).get("stargazers_count",0); print(f"{n/1000:.1f}k" if n>=1000 else str(n))' \
-            2>/dev/null) || stars=""
-          if [ -n "$stars" ]; then
-            printf '{\n  "stars": "%s"\n}\n' "$stars" > data/stars.json
+            -H "authorization: Bearer $GH_TOKEN" \
+            | python3 -c 'import json,sys; n=json.load(sys.stdin)["stargazers_count"]; assert type(n) is int and n >= 0; print(json.dumps({"stars": f"{n/1000:.1f}k" if n>=1000 else str(n)}, indent=2))' \
+            > data/stars.json.tmp; then
+            mv data/stars.json.tmp data/stars.json
+          else
+            rm -f data/stars.json.tmp
+            echo "::warning::Could not refresh star count; using the committed fallback."
           fi
 
       # Use the latest published release for the homepage dateline. The
       # committed file remains the fallback if GitHub's API is unavailable.
       - name: Refresh release metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if curl -fsSL --proto '=https' --tlsv1.2 --max-time 10 \
             https://api.github.com/repos/caelestia-kde/caelestia/releases/latest \
             -H 'accept: application/vnd.github+json' \
+            -H "authorization: Bearer $GH_TOKEN" \
             -H 'x-github-api-version: 2022-11-28' \
             | python3 -c 'import json,sys; from datetime import datetime; r=json.load(sys.stdin); tag=r["tag_name"]; date=datetime.fromisoformat(r["published_at"].replace("Z","+00:00")).strftime("%d %B %Y").lstrip("0"); print(json.dumps({"version":tag[1:] if tag.startswith("v") else tag,"date":date}, indent=2))' \
             > data/release.json.tmp; then

@@ -12,7 +12,12 @@
     </h1>
 
     <div class="hero-copy">
-      <p class="lede">Community port for KDE Plasma 6 on Wayland.</p>
+      <p class="lede">Community port for KDE Plasma 6 on Wayland, built with Quickshell.</p>
+
+      <a class="hero-preview" href="{{ get_url(path='/gallery') }}">
+        <img src="{{ get_url(path='shots/launcher-760.avif') }}" width="760" height="507" alt="" loading="lazy" decoding="async">
+        <span>Explore the desktop <span class="icon" aria-hidden="true">arrow_forward</span></span>
+      </a>
 
       <div class="hero-actions">
         <div class="cmd" data-cmd>
@@ -35,7 +40,7 @@
           v{{ release.version }} · {{ release.date }}<span class="sr-only"> (opens in a new tab)</span>
         </a>
         <span aria-hidden="true"> · </span>
-        <a class="link" href="{{ site.links.repo }}/blob/main/install.sh" target="_blank" rel="noreferrer">Read it before you run it</a>.
+        <a class="link" href="{{ site.links.repo }}/blob/main/install.sh" target="_blank" rel="noreferrer">Read install.sh before you run it</a>.
       </p>
     </div>
 

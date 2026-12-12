@@ -388,6 +388,7 @@ html.nav-sheet-open {
 
 .footer-brand {
   display: grid;
+  align-content: start;
   gap: 1rem;
   justify-items: start;
   max-width: 34ch;

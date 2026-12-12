@@ -48,6 +48,7 @@
 
 .run {
   border-top: 1px solid color-mix(in oklab, var(--on-surface) 7%, transparent);
+  scroll-margin-top: 5rem;
 }
 
 .run-grid {

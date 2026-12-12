@@ -419,7 +419,7 @@ video {
   min-height: 44px;
   padding: 0 1.15rem;
   border-radius: var(--r-md);
-  border: 1px solid var(--outline);
+  border: 1px solid color-mix(in oklab, var(--primary) 36%, var(--outline));
   background: transparent;
   color: var(--primary);
   font-size: var(--text-sm);
@@ -444,7 +444,7 @@ video {
 
 .btn:hover {
   transform: translateY(-1px);
-  border-color: color-mix(in oklab, var(--primary) 60%, var(--outline));
+  border-color: var(--primary);
 }
 
 .btn:hover::after {

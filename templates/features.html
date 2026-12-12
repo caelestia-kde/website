@@ -18,7 +18,7 @@
 
 <div class="features">
   {% for block in blocks.blocks %}
-  <section class="feature section{% if loop.index0 % 2 == 1 %} reverse{% endif %}" aria-labelledby="f-{{ block.id }}">
+  <section class="feature section{% if loop.index0 % 2 == 1 %} reverse{% endif %}{% if not block.image %} feature--text{% endif %}" aria-labelledby="f-{{ block.id }}">
     <div class="shell feature-grid{% if not block.image %} feature-grid--text{% endif %}">
       <div class="feature-copy">
         <h2 class="h2 feature-title" id="f-{{ block.id }}" data-reveal>
@@ -32,7 +32,7 @@
 
       {% if block.image %}
       <div class="feature-visual" data-reveal style="--i:2">
-        <figure class="feature-shot">
+        <figure class="feature-shot{% if block.crop %} feature-shot--{{ block.crop }}{% endif %}">
           {% set img_id = block.image %}
           {% set img_alt = block.image_alt %}
           {% set img_widths = [760, 1320, 1695] %}
@@ -53,10 +53,11 @@
 <section class="config section" aria-labelledby="config-title">
   <div class="shell config-grid">
     <div class="config-copy">
-      <h2 class="h2" id="config-title" data-reveal>One JSON file, no restarts.</h2>
+      <h2 class="h2" id="config-title" data-reveal>Settings in one JSON file.</h2>
       <p class="lede" data-reveal style="--i:2">
-        The shell reads <code class="mono">~/.config/caelestia/shell.json</code> and applies it
-        live. Everything Nexus writes lands here, so a dotfile repo and the GUI never disagree.
+        The shell reads <code class="mono">~/.config/caelestia/shell.json</code> and applies
+        changes without restarting. Nexus writes to that file, so a dotfile repo and the GUI
+        stay in sync.
       </p>
       <a class="btn" href="{{ site.links.repo }}" target="_blank" rel="noreferrer" data-reveal style="--i:3">
         <span class="icon" aria-hidden="true">code</span>
@@ -78,7 +79,7 @@
 
 <section class="section closer" aria-labelledby="closer-title">
   <div class="shell closer-inner">
-    <h2 class="h2" id="closer-title" data-reveal>That is the tour.</h2>
+    <h2 class="h2" id="closer-title" data-reveal>Install Caelestia.</h2>
     <p class="lede" data-reveal style="--i:1">
       It uninstalls cleanly if you change your mind.
     </p>

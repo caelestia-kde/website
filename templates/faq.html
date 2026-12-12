@@ -9,6 +9,10 @@
     <link rel="stylesheet" href="{{ get_url(path='css/faq.css') }}">
 {% endblock %}
 
+{% block page_scripts %}
+    <script type="module" src="{{ get_url(path='js/faq.js') }}"></script>
+{% endblock %}
+
 {% block content %}
 {% set site = load_data(path="data/site.toml") %}
 {% set faq = load_data(path="data/faq.toml") %}
@@ -26,7 +30,7 @@
           <span>{{ item.q }}</span>
           <span class="icon faq-toggle" aria-hidden="true">add</span>
         </summary>
-        <p>{{ item.a }}</p>
+        <div class="faq-answer"><p>{{ item.a }}</p></div>
       </details>
       {% endfor %}
     </div>
