@@ -35,8 +35,13 @@
   transition: transform 250ms var(--ease-out);
 }
 
-.faq-item[open] .faq-toggle {
+.faq-item[open]:not(.is-closing) .faq-toggle {
   transform: rotate(45deg);
+}
+
+.faq-answer {
+  display: flow-root;
+  overflow: clip;
 }
 
 .faq-item p {

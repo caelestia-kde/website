@@ -21,8 +21,8 @@ In scope:
 - the site build, Zola, and the palette generator and its Rust dependencies
   (`tools/palette/Cargo.toml` and `tools/palette/Cargo.lock`);
 - the deploy workflow in `.github/workflows/`;
-- client-side behavior: theme persistence, the clipboard control, the video
-  control, the mobile menu;
+- client-side behavior: wallpaper selection and persistence, the clipboard
+  control, the video control, the mobile menu;
 - content that misrepresents the product.
 
 Out of scope:

@@ -180,7 +180,7 @@
   margin: auto;
   background: transparent;
   max-width: min(94vw, 1400px);
-  max-height: 92vh;
+  max-height: 92dvh;
   overflow: visible;
 }
 
@@ -195,7 +195,7 @@
   width: auto;
   height: auto;
   max-width: min(94vw, 1400px);
-  max-height: 92vh;
+  max-height: calc(92dvh - 4.5rem);
   border-radius: var(--r-lg);
   border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
   cursor: zoom-out;
@@ -203,15 +203,21 @@
 
 .lightbox-close {
   position: absolute;
-  top: -0.6rem;
-  right: -0.6rem;
+  top: 0.5rem;
+  right: 0.5rem;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--r-sm);
   background: var(--surface-high);
   border: 1px solid color-mix(in oklab, var(--on-surface) 14%, transparent);
+}
+
+.lightbox-full {
+  display: flex;
+  width: fit-content;
+  margin: 0.75rem auto 0;
 }
 
 @media (min-width: 900px) {

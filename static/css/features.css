@@ -32,6 +32,10 @@
   max-width: 58ch;
 }
 
+.feature--text {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
 .feature-copy {
   display: grid;
   gap: 1.15rem;
@@ -91,6 +95,12 @@
   width: 100%;
   height: auto;
   border-radius: calc(var(--r-xl) - 0.5rem);
+}
+
+.feature-shot--launcher img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center bottom;
 }
 
 .feature-shot figcaption {

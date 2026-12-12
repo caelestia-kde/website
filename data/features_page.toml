@@ -19,6 +19,7 @@ title = "Meta, then a command"
 body = "One keystroke from anywhere. Results refill in place as you type, and a leading > turns the surface into commands."
 image = "launcher"
 image_alt = "The launcher open over the wallpaper, with application categories and a command field."
+crop = "launcher"
 points = [
   "Fuzzy application search",
   "> for commands, unit conversion and schemes",
@@ -35,7 +36,7 @@ image_alt = "Overview: Dolphin, Kate and a terminal held as three live previews 
 
 [[blocks]]
 id = "sidebar"
-title = "One edge for everything transient"
+title = "Notifications and clipboard history"
 body = "Notifications you missed, the last few clipboard entries and the emoji you used yesterday sit one keystroke from the edge, grouped newest first. Volume and brightness changes land in the same corner as an on-screen display."
 points = [
   "Notification center with per-app grouping",
@@ -59,6 +60,8 @@ points = [
 id = "plugins"
 title = "Plugins, tiling and KWin"
 body = "A plugin is a file the shell loads at runtime: a bar widget, a panel or a behavior. Krohnkite tiles the windows, and KWin carries the rest: blur behind panels, global shortcuts, window rules and special workspaces."
+image = "windows"
+image_alt = "Dolphin, Kate and a terminal tiled together on the Caelestia desktop."
 points = [
   "Live plugin store",
   "Krohnkite layouts, gaps and focus bindings",
@@ -67,7 +70,7 @@ points = [
 
 [[blocks]]
 id = "lock-screen"
-title = "A lock screen, not a curtain"
+title = "The lock screen"
 body = "The lock screen is a Plasma 6 shell of its own: clock, media and notifications over the wallpaper, with password or fingerprint unlock."
 points = [
   "Fingerprint or password unlock",

@@ -11,7 +11,7 @@
 
 {% block content %}
 {% set site = load_data(path="data/site.toml") %}
-{% set header_title = "From nothing to a new shell." %}
+{% set header_title = "Install Caelestia." %}
 {% set header_lede = "The installer detects your distro, installs the packages and copies the shell into place, keeping a backup of any config file it replaces." %}
 {% include "partials/page-header.html" %}
 
@@ -47,7 +47,7 @@
   </div>
 </section>
 
-<section class="section run" aria-labelledby="run-title">
+<section class="section run" id="install-command" aria-labelledby="run-title">
   <div class="shell run-grid">
     <div class="run-copy">
       <h2 class="h2" id="run-title" data-reveal>One command.</h2>
@@ -98,13 +98,13 @@
 
     <div class="update-grid">
       <article class="update-card glass" data-sheen data-reveal style="--i:0">
-        <h3 class="h3">Nexus</h3>
+        <h3 class="h3">Nexus settings</h3>
         <p>Press Meta+U, open Updates, pick main or dev, then Install Updates.</p>
         <code class="mono update-code">Meta + U</code>
       </article>
       <article class="update-card glass" data-sheen data-reveal style="--i:1">
         <h3 class="h3">Installer</h3>
-        <p>Run the installation command again in a terminal.</p>
+        <p>Run the <a class="link" href="#install-command">installation command</a> again in a terminal.</p>
         <span class="mono update-code faint">terminal required</span>
       </article>
       <article class="update-card glass" data-sheen data-reveal style="--i:2">
