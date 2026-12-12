@@ -17,7 +17,9 @@ pub fn run(root: &Path) -> Result<()> {
 
     let mut sources = std::fs::read_dir(&source_dir)
         .with_context(|| format!("reading {}", source_dir.display()))?
-        .filter_map(|entry| entry.ok())
+        .collect::<std::io::Result<Vec<_>>>()
+        .with_context(|| format!("reading an entry in {}", source_dir.display()))?
+        .into_iter()
         .map(|entry| entry.path())
         .filter(|path| path.extension().is_some_and(|ext| ext == "webp"))
         .collect::<Vec<_>>();

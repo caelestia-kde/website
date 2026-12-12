@@ -12,6 +12,7 @@
 {% block content %}
 {% set site = load_data(path="data/site.toml") %}
 {% set palettes = load_data(path="data/palettes.json") %}
+{% set release = load_data(path="data/release.json") %}
 {% set wallpaper = palettes.default %}
 {% include "partials/hero.html" %}
 {% include "partials/showcase.html" %}

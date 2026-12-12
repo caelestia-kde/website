@@ -12,7 +12,7 @@
     </h1>
 
     <div class="hero-copy">
-      <p class="lede">Caelestia, ported to Plasma.</p>
+      <p class="lede">Community port for KDE Plasma 6 on Wayland.</p>
 
       <div class="hero-actions">
         <div class="cmd" data-cmd>
@@ -31,7 +31,10 @@
       </div>
 
       <p class="hero-trust">
-        The script is public.
+        <a class="link" href="{{ site.links.releases }}" target="_blank" rel="noreferrer">
+          v{{ release.version }} · {{ release.date }}<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <span aria-hidden="true"> · </span>
         <a class="link" href="{{ site.links.repo }}/blob/main/install.sh" target="_blank" rel="noreferrer">Read it before you run it</a>.
       </p>
     </div>

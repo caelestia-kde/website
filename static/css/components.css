@@ -212,6 +212,20 @@
   padding-inline: 1.1rem;
 }
 
+.nav-cta[aria-current="page"],
+.sheet-cta[aria-current="page"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav-cta[aria-current="page"],
+  .sheet-cta[aria-current="page"] {
+    background: var(--primary-container) !important;
+  }
+}
+
 .menu-toggle {
   display: grid;
   place-items: center;

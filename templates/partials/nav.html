@@ -1,4 +1,5 @@
 {% set nav_path = current_path or "/" %}
+{% set install_active = nav_path is starting_with(pat="/install") %}
 <header class="nav" data-nav>
   <div class="nav-inner">
     <a class="brand" href="{{ get_url(path='') }}">
@@ -23,7 +24,7 @@
         <span class="stars-count">{{ stars.stars }}</span>
         <span class="sr-only">stars on GitHub</span>
       </a>
-      <a class="btn btn-primary nav-cta" href="{{ get_url(path='/install') }}">Install</a>
+      <a class="btn btn-primary nav-cta" href="{{ get_url(path='/install') }}"{% if install_active %} aria-current="page"{% endif %}>Install</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet">
         <span class="icon" aria-hidden="true">menu</span>
         <span class="sr-only">Menu</span>
@@ -46,7 +47,7 @@
       Source
       <span class="icon sheet-out" aria-hidden="true">arrow_outward</span>
     </a>
-    <a class="btn btn-primary sheet-cta" href="{{ get_url(path='/install') }}">
+    <a class="btn btn-primary sheet-cta" href="{{ get_url(path='/install') }}"{% if install_active %} aria-current="page"{% endif %}>
       <span class="icon" aria-hidden="true">download</span>
       Install
     </a>
