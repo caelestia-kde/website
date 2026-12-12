@@ -1,7 +1,7 @@
 # Security policy
 
 This repository holds the marketing site for Caelestia, the community port of
-the Caelestia Quickshell desktop to KDE Plasma 6. It is a static Astro build
+the Caelestia Quickshell desktop to KDE Plasma 6. It is a static Zola build
 deployed to GitHub Pages: no accounts, no database, no server-side code.
 
 ## Reporting a vulnerability
@@ -18,7 +18,8 @@ the issue is visual or client-side.
 
 In scope:
 
-- the site build and its dependencies (`package.json`, `package-lock.json`);
+- the site build, Zola, and the palette generator and its Rust dependencies
+  (`tools/palette/Cargo.toml` and `tools/palette/Cargo.lock`);
 - the deploy workflow in `.github/workflows/`;
 - client-side behavior: theme persistence, the clipboard control, the video
   control, the mobile menu;
@@ -29,7 +30,7 @@ Out of scope:
 - the desktop shell itself. Report those to
   [caelestia-kde/caelestia](https://github.com/caelestia-kde/caelestia/security/advisories/new);
 - findings that require a compromised browser, extension or network;
-- response headers that GitHub Pages cannot send. The site ships a hash-locked
+- response headers that GitHub Pages cannot send. The site ships a
   Content-Security-Policy in a `<meta>` tag, which is the only delivery GitHub
   Pages allows, so `X-Frame-Options`, `X-Content-Type-Options`,
   `Referrer-Policy` and `Permissions-Policy` are absent and framing is possible.

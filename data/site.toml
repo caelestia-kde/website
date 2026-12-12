@@ -1,6 +1,5 @@
 name = "Caelestia"
 port = "KDE Plasma 6"
-version = "KDE port"
 title = "Caelestia - a fluid, morphing interface for your Linux desktop"
 description = "Caelestia is a Quickshell desktop for KDE Plasma 6 on Wayland. Its bar, dock, dashboard, launcher, overview and lock screen take their colors from your wallpaper."
 
@@ -12,6 +11,7 @@ install_command = "curl -fsSL https://raw.githubusercontent.com/caelestia-kde/ca
 repo = "https://github.com/caelestia-kde/caelestia"
 issues = "https://github.com/caelestia-kde/caelestia/issues"
 upstream = "https://github.com/caelestia-dots/caelestia"
+releases = "https://github.com/caelestia-kde/caelestia/releases/latest"
 shell = "https://github.com/caelestia-dots/shell"
 cli = "https://github.com/caelestia-dots/cli"
 wallpapers = "https://github.com/dharmx/walls"
@@ -140,6 +140,7 @@ title = "Settings and surfaces"
 
 [[feature_groups.cards]]
 id = "nexus"
+mobile = true
 icon = "tune"
 title = "Nexus"
 body = "One settings app for appearance, panels, displays, network, updates and plugins. Changes apply while you type."
@@ -154,6 +155,7 @@ span = "normal"
 
 [[feature_groups.cards]]
 id = "schemes"
+mobile = true
 icon = "palette"
 title = "Adaptive schemes"
 body = "Every window on the desktop takes its colors from the same wallpaper."
@@ -185,6 +187,7 @@ title = "Panels and extensions"
 
 [[feature_groups.cards]]
 id = "bar"
+mobile = true
 icon = "view_week"
 title = "Bar and dock"
 body = "Workspaces, tray, media controls, weather, clock and power menu, with a dock that magnifies on hover."
@@ -199,6 +202,7 @@ span = "normal"
 
 [[feature_groups.cards]]
 id = "plugins"
+mobile = true
 icon = "extension"
 title = "Plugins"
 body = "Browse the store or load one you built yourself. Widgets, panels and behaviors drop in without a restart."

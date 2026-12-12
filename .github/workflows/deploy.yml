@@ -48,6 +48,23 @@ jobs:
             printf '{\n  "stars": "%s"\n}\n' "$stars" > data/stars.json
           fi
 
+      # Use the latest published release for the homepage dateline. The
+      # committed file remains the fallback if GitHub's API is unavailable.
+      - name: Refresh release metadata
+        run: |
+          set -euo pipefail
+          if curl -fsSL --proto '=https' --tlsv1.2 --max-time 10 \
+            https://api.github.com/repos/caelestia-kde/caelestia/releases/latest \
+            -H 'accept: application/vnd.github+json' \
+            -H 'x-github-api-version: 2022-11-28' \
+            | python3 -c 'import json,sys; from datetime import datetime; r=json.load(sys.stdin); tag=r["tag_name"]; date=datetime.fromisoformat(r["published_at"].replace("Z","+00:00")).strftime("%d %B %Y").lstrip("0"); print(json.dumps({"version":tag[1:] if tag.startswith("v") else tag,"date":date}, indent=2))' \
+            > data/release.json.tmp; then
+            mv data/release.json.tmp data/release.json
+          else
+            rm -f data/release.json.tmp
+            echo "::warning::Could not refresh release metadata; using the committed fallback."
+          fi
+
       - run: zola build
       - run: zola check
 

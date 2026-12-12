@@ -1,10 +1,12 @@
-# The tour on /features. `image` names a screenshot id from shots.toml; the
-# panels that have no capture are drawn by the template from `id`.
+# The tour on /features. `image` names a real screenshot id from shots.toml.
+# Features without a matching capture remain text-only.
 
 [[blocks]]
 id = "nexus"
 title = "Nexus"
 body = "Nexus is the settings app, one page per area: appearance, panels, displays, network, updates and plugins. Change a radius and the bar redraws under the cursor."
+image = "nexus"
+image_alt = "Nexus open to Appearance, with wallpaper, color, theme and performance settings."
 points = [
   "Appearance: wallpaper, colors, fonts, slideshow",
   "Panels and displays: bar elements, dashboard, launcher",
@@ -15,6 +17,8 @@ points = [
 id = "launcher"
 title = "Meta, then a command"
 body = "One keystroke from anywhere. Results refill in place as you type, and a leading > turns the surface into commands."
+image = "launcher"
+image_alt = "The launcher open over the wallpaper, with application categories and a command field."
 points = [
   "Fuzzy application search",
   "> for commands, unit conversion and schemes",
@@ -43,6 +47,8 @@ points = [
 id = "schemes"
 title = "Schemes, built from your wallpaper"
 body = "Set a wallpaper and the shell builds a Material scheme from its dominant hue, then applies it to Qt, GTK and your terminal."
+image = "desktop"
+image_alt = "The Caelestia desktop, with its clock and bar colored by a purple mountain wallpaper."
 points = [
   "Material 3 role tokens",
   "Contrast-safe text on every surface",

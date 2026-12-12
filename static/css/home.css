@@ -460,6 +460,10 @@
   .card {
     min-height: 0;
   }
+
+  .card--desktop-only {
+    display: none;
+  }
 }
 
 .card-top {

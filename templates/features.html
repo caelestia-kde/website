@@ -19,7 +19,7 @@
 <div class="features">
   {% for block in blocks.blocks %}
   <section class="feature section{% if loop.index0 % 2 == 1 %} reverse{% endif %}" aria-labelledby="f-{{ block.id }}">
-    <div class="shell feature-grid">
+    <div class="shell feature-grid{% if not block.image %} feature-grid--text{% endif %}">
       <div class="feature-copy">
         <h2 class="h2 feature-title" id="f-{{ block.id }}" data-reveal>
           {{ block.title }}
@@ -30,8 +30,8 @@
         </ul>
       </div>
 
+      {% if block.image %}
       <div class="feature-visual" data-reveal style="--i:2">
-        {% if block.image %}
         <figure class="feature-shot">
           {% set img_id = block.image %}
           {% set img_alt = block.image_alt %}
@@ -39,150 +39,12 @@
           {% set img_sizes = "(min-width: 900px) 48vw, 92vw" %}
           {% set img_eager = false %}
           {% include "partials/shot-image.html" %}
+          <figcaption>
+            <a class="link feature-shot-link" href="{{ get_url(path='shots/' ~ block.image ~ '-1695.avif') }}" aria-label="Open {{ block.title }} screenshot at full resolution">Open full-resolution screenshot</a>
+          </figcaption>
         </figure>
-        {% endif %}
-
-        {% if block.id == "nexus" %}
-        <div class="mock glass" aria-hidden="true">
-          <div class="mock-nav">
-            {% for item in ["Appearance", "Panels", "Desktop", "Shortcuts", "Plugins"] %}
-            <span class="mock-nav-item{% if loop.first %} is-on{% endif %}">{{ item }}</span>
-            {% endfor %}
-          </div>
-          <div class="mock-body">
-            <p class="mock-head">Appearance</p>
-            <div class="mock-row">
-              <span>Scheme</span>
-              <span class="pill">dynamic</span>
-            </div>
-            <div class="mock-row">
-              <span>Radius</span>
-              <span class="mock-slider"><i style="width: 62%"></i></span>
-            </div>
-            <div class="mock-row">
-              <span>Blur</span>
-              <span class="mock-toggle is-on"></span>
-            </div>
-            <div class="mock-row">
-              <span>Wallpaper slideshow</span>
-              <span class="mock-toggle"></span>
-            </div>
-            <div class="mock-dots">
-              <i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-          </div>
-        </div>
-        {% endif %}
-
-        {% if block.id == "launcher" %}
-        <div class="mock glass launcher" aria-hidden="true">
-          <div class="mock-search">
-            <span class="icon">search</span>
-            <span class="mock-query">term</span>
-            <span class="mock-caret"></span>
-          </div>
-          <ul class="mock-results">
-            <li class="is-on">
-              <span class="icon">terminal</span>
-              <span>Kitty</span>
-              <small>Terminal</small>
-            </li>
-            <li>
-              <span class="icon">code</span>
-              <span>Code (OSS)</span>
-              <small>Editor</small>
-            </li>
-            <li>
-              <span class="icon">calculate</span>
-              <span>term × 12</span>
-              <small>Calculator</small>
-            </li>
-          </ul>
-        </div>
-        {% endif %}
-
-        {% if block.id == "sidebar" %}
-        <div class="mock glass sidebar" aria-hidden="true">
-          <p class="mock-head">Notifications</p>
-          <article class="note">
-            <span class="icon">download</span>
-            <div>
-              <strong>Update finished</strong>
-              <small>caelestia-shell - just now</small>
-            </div>
-          </article>
-          <article class="note">
-            <span class="icon">graphic_eq</span>
-            <div>
-              <strong>Now playing</strong>
-              <small>Doomsday - MF DOOM</small>
-            </div>
-          </article>
-          <div class="mock-clip">
-            <span class="icon">content_paste</span>
-            <span class="mono">paru -S caelestia-cli</span>
-          </div>
-        </div>
-        {% endif %}
-
-        {% if block.id == "schemes" %}
-        <div class="mock glass scheme" aria-hidden="true">
-          <p class="mock-head">derived from your wallpaper</p>
-          <div class="ramp">
-            {% for step in [10, 22, 34, 46, 58, 70, 82, 94] %}
-            <i style="background: color-mix(in oklab, var(--primary) {{ step }}%, var(--surface-lowest))"></i>
-            {% endfor %}
-          </div>
-          <div class="scheme-rows">
-            <div class="scheme-row">
-              <span class="sw" style="background: var(--primary)"></span>
-              <span class="mono">primary</span>
-              <span class="mono faint">on-surface - 9.9:1</span>
-            </div>
-            <div class="scheme-row">
-              <span class="sw" style="background: var(--tertiary)"></span>
-              <span class="mono">tertiary</span>
-              <span class="mono faint">container - 7.2:1</span>
-            </div>
-            <div class="scheme-row">
-              <span class="sw" style="background: var(--surface-high)"></span>
-              <span class="mono">surface-high</span>
-              <span class="mono faint">panel fill</span>
-            </div>
-          </div>
-        </div>
-        {% endif %}
-
-        {% if block.id == "plugins" %}
-        <div class="mock glass plugins" aria-hidden="true">
-          <p class="mock-head">Plugin store</p>
-          <div class="plug">
-            <span class="icon">widgets</span>
-            <div>
-              <strong>Media widget</strong>
-              <small>Bar widget - installed</small>
-            </div>
-            <span class="pill is-on">on</span>
-          </div>
-          <div class="plug">
-            <span class="icon">cloud</span>
-            <div>
-              <strong>Weather</strong>
-              <small>Panel - installed</small>
-            </div>
-            <span class="pill is-on">on</span>
-          </div>
-          <div class="plug">
-            <span class="icon">grid_view</span>
-            <div>
-              <strong>Krohnkite</strong>
-              <small>Tiling - installed</small>
-            </div>
-            <span class="pill">off</span>
-          </div>
-        </div>
-        {% endif %}
       </div>
+      {% endif %}
     </div>
   </section>
   {% endfor %}

@@ -23,7 +23,7 @@
       <h3 class="bento-title" data-reveal>{{ group.title }}</h3>
       <div class="bento">
         {% for card in group.cards %}
-        <article class="card glass span-{{ card.span }}" data-sheen data-reveal style="--i:{{ loop.index0 }}">
+        <article class="card glass span-{{ card.span }}{% if not card.mobile %} card--desktop-only{% endif %}" data-sheen data-reveal style="--i:{{ loop.index0 }}">
           <div class="card-top">
             <span class="card-icon icon" aria-hidden="true">{{ card.icon }}</span>
           </div>
