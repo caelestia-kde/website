@@ -8,6 +8,9 @@
 {% set absolute_base = config.base_url %}
 {% if config.base_url is starting_with(pat="/") %}{% set absolute_base = site.origin ~ config.base_url %}{% endif %}
 {% set canonical_path = current_path or "/" %}
+{% set og_asset = get_url(cachebust=true, path='og/caelestia.jpg') %}
+{% set og_url = og_asset %}
+{% if og_asset is starting_with(pat="/") %}{% set og_url = site.origin ~ og_asset %}{% endif %}
 {# `zola serve` injects its live-reload script inline, so the dev server needs
    'unsafe-inline'. The built site has no inline script and keeps the strict rule. #}
 {% set script_src = "'self'" %}
@@ -31,14 +34,16 @@
     <meta property="og:title" content="{% block og_title %}{{ site.title }}{% endblock %}">
     <meta property="og:description" content="{% block og_description %}{{ site.description }}{% endblock %}">
     <meta property="og:url" content="{{ absolute_base }}{{ canonical_path }}">
-    <meta property="og:image" content="{{ absolute_base }}/{{ wallpaper.og }}">
+    <meta property="og:image" content="{{ og_url }}">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1600">
     <meta property="og:image:height" content="900">
-    <meta property="og:image:alt" content="The Caelestia desktop over a foggy forest wallpaper, with a vertical dock, an oversized clock and an audio visualizer.">
+    <meta property="og:image:alt" content="The Caelestia dashboard over a blue night wallpaper, with weather, calendar and performance widgets, plus the top bar and dock.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{% block twitter_title %}{{ site.title }}{% endblock %}">
     <meta name="twitter:description" content="{% block twitter_description %}{{ site.description }}{% endblock %}">
-    <meta name="twitter:image" content="{{ absolute_base }}/{{ wallpaper.og }}">
+    <meta name="twitter:image" content="{{ og_url }}">
+    <meta name="twitter:image:alt" content="The Caelestia dashboard over a blue night wallpaper, with weather, calendar and performance widgets, plus the top bar and dock.">
 
     <script type="application/ld+json">
     {
@@ -53,7 +58,7 @@
       "license": {{ site.links.license | json_encode() | safe }},
       "codeRepository": {{ site.links.repo | json_encode() | safe }},
       "downloadUrl": {{ site.links.releases | json_encode() | safe }},
-      "screenshot": {{ (absolute_base ~ "/" ~ wallpaper.og) | json_encode() | safe }},
+      "screenshot": {{ og_url | json_encode() | safe }},
       "sameAs": [{{ site.links.repo | json_encode() | safe }}, {{ site.links.discord | json_encode() | safe }}]
     }
     </script>
