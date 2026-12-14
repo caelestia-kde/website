@@ -1,44 +1,119 @@
 {% extends "base.html" %}
 
 {% block title %}FAQ - Caelestia on KDE Plasma{% endblock %}
-{% block description %}How Caelestia sits on KDE Plasma 6: Hyprland, whether it replaces Plasma, the settings it writes, and which branch to run.{% endblock %}
+{% block description %}Caelestia on KDE Plasma 6: compatibility, requirements, settings and backups, branches, updates, uninstalling and where the port comes from.{% endblock %}
 {% block og_title %}FAQ - Caelestia on KDE Plasma{% endblock %}
-{% block og_description %}How Caelestia sits on KDE Plasma 6: Hyprland, whether it replaces Plasma, the settings it writes, and which branch to run.{% endblock %}
+{% block og_description %}Caelestia on KDE Plasma 6: compatibility, requirements, settings and backups, branches, updates, uninstalling and where the port comes from.{% endblock %}
+{% block twitter_title %}FAQ - Caelestia on KDE Plasma{% endblock %}
+{% block twitter_description %}Caelestia on KDE Plasma 6: compatibility, requirements, settings and backups, branches, updates, uninstalling and where the port comes from.{% endblock %}
 
 {% block page_css %}
-    <link rel="stylesheet" href="{{ get_url(path='css/faq.css') }}">
+    <link rel="stylesheet" href="{{ get_url(cachebust=true, path='css/faq.css') }}">
 {% endblock %}
 
 {% block page_scripts %}
-    <script type="module" src="{{ get_url(path='js/faq.js') }}"></script>
+    <script type="module" src="{{ get_url(cachebust=true, path='js/faq.js') }}"></script>
 {% endblock %}
 
 {% block content %}
 {% set site = load_data(path="data/site.toml") %}
 {% set faq = load_data(path="data/faq.toml") %}
 {% set header_title = "What it does to your install." %}
-{% set header_lede = "Four questions that come up before people run the installer." %}
+{% set header_lede = "Compatibility, installs, updates and the project behind the shell." %}
 {% include "partials/page-header.html" %}
 
 <section class="section faq" aria-labelledby="faq-title">
   <div class="shell">
     <h2 class="h2 sr-only" id="faq-title">Questions</h2>
-    <div class="faq-list">
-      {% for item in faq.questions %}
-      <details class="faq-item glass-soft" data-reveal style="--i:{{ loop.index0 }}">
-        <summary>
-          <span>{{ item.q }}</span>
-          <span class="icon faq-toggle" aria-hidden="true">add</span>
-        </summary>
-        <div class="faq-answer"><p>{{ item.a }}</p></div>
-      </details>
-      {% endfor %}
-    </div>
 
-    <p class="faint small faq-note">
-      Build failures, colors that do not apply and failed updates are covered in the
-      <a class="link" href="{{ site.links.troubleshooting }}" target="_blank" rel="noreferrer">troubleshooting guide<span class="sr-only"> (opens in a new tab)</span></a>.
-    </p>
+    <div class="faq-layout">
+      <div class="faq-main">
+        <div class="faq-toolbar" data-faq-toolbar hidden>
+          <div class="faq-filter">
+            <span class="icon" aria-hidden="true">search</span>
+            <label class="sr-only" for="faq-filter">Filter questions</label>
+            <input id="faq-filter" type="search" placeholder="Filter questions" autocomplete="off" spellcheck="false" aria-controls="faq-groups" aria-keyshortcuts="/" data-faq-filter>
+            <kbd class="faq-filter-key" aria-hidden="true">/</kbd>
+            <button class="faq-filter-clear" type="button" aria-label="Clear filter" hidden data-faq-clear>
+              <span class="icon" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="faq-tools">
+            <p class="faq-status" role="status" aria-live="polite" data-faq-status></p>
+            <button class="faq-expand" type="button" data-faq-expand>Expand all</button>
+          </div>
+        </div>
+
+        <div class="faq-groups" id="faq-groups" data-faq-groups>
+          {% for group in faq.groups %}
+          <section class="faq-group" id="faq-{{ group.id }}" data-faq-group aria-labelledby="faq-title-{{ group.id }}">
+            <div class="faq-group-head">
+              <h3 class="faq-group-title" id="faq-title-{{ group.id }}">{{ group.title }}</h3>
+              <p class="faq-group-desc">{{ group.description }}</p>
+            </div>
+            <div class="faq-group-list">
+              {% for item in group.questions %}
+              <details class="faq-item" id="faq-{{ item.id }}" data-faq-item data-faq-search="{{ (item.q ~ ' ' ~ item.a ~ ' ' ~ (item.keywords | join(sep=' '))) | lower }}">
+                <summary>
+                  <span class="faq-question">{{ item.q }}</span>
+                  <span class="icon faq-toggle" aria-hidden="true">add</span>
+                </summary>
+                <div class="faq-answer">
+                  <p>{{ item.a }}</p>
+                  {% if item.links %}
+                  <div class="faq-links">
+                    {% for link in item.links %}
+                    {% if link.page %}
+                    <a class="link faq-link" href="{{ get_url(path=link.page) }}"><span>{{ link.label }}</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
+                    {% elif link.site %}
+                    <a class="link faq-link" href="{{ site.links[link.site] }}" target="_blank" rel="noreferrer"><span>{{ link.label }}</span><span class="sr-only"> (opens in a new tab)</span><span class="icon" aria-hidden="true">arrow_outward</span></a>
+                    {% endif %}
+                    {% endfor %}
+                  </div>
+                  {% endif %}
+                </div>
+              </details>
+              {% endfor %}
+            </div>
+          </section>
+          {% endfor %}
+        </div>
+
+        <div class="faq-empty" hidden data-faq-empty>
+          <span class="icon" aria-hidden="true">help</span>
+          <h3 class="h3">No questions match &ldquo;<span data-faq-empty-query></span>&rdquo;.</h3>
+          <p>Try a shorter phrase, or clear the filter to see every question.</p>
+          <button class="btn btn-tonal" type="button" data-faq-clear>Clear filter</button>
+        </div>
+      </div>
+
+      <div class="faq-aside">
+        <nav class="faq-topics glass-soft" aria-label="FAQ topics">
+          <p class="faq-topics-title">Topics</p>
+          <ul class="faq-topics-list">
+            {% for group in faq.groups %}
+            <li>
+              <a class="faq-topics-link" href="#faq-{{ group.id }}" data-faq-topic>
+                <span>{{ group.title }}</span>
+                <span class="faq-topic-count" aria-hidden="true">{{ group.questions | length }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </nav>
+
+        <div class="faq-help glass-soft">
+          <span class="icon faq-help-icon" aria-hidden="true">troubleshoot</span>
+          <h3 class="faq-help-title">Still stuck?</h3>
+          <p>Build failures, colors that do not apply and failed updates are covered in the troubleshooting guide. Ask on Discord for anything else.</p>
+          <ul class="faq-help-links">
+            <li><a class="faq-help-link" href="{{ site.links.troubleshooting }}" target="_blank" rel="noreferrer"><span class="icon faq-help-mark" aria-hidden="true">troubleshoot</span><span>Troubleshooting guide</span><span class="icon faq-help-out" aria-hidden="true">arrow_outward</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="faq-help-link" href="{{ site.links.discord }}" target="_blank" rel="noreferrer"><span class="icon faq-help-mark" aria-hidden="true">forum</span><span>Discord</span><span class="icon faq-help-out" aria-hidden="true">arrow_outward</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="faq-help-link" href="{{ site.links.issues }}" target="_blank" rel="noreferrer"><span class="icon faq-help-mark" aria-hidden="true">bug_report</span><span>Issue tracker</span><span class="icon faq-help-out" aria-hidden="true">arrow_outward</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 {% endblock %}

@@ -38,7 +38,7 @@
 
 .req-item strong {
   font-size: var(--text-sm);
-  font-weight: 400;
+  font-weight: var(--weight-medium);
 }
 
 .req-item small {
@@ -94,7 +94,7 @@
 
 .distro strong {
   font-size: var(--text-sm);
-  font-weight: 400;
+  font-weight: var(--weight-medium);
 }
 
 .distro span {

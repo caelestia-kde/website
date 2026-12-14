@@ -25,7 +25,7 @@
   background-position: center;
   opacity: 0;
   filter: brightness(0.52) saturate(115%);
-  transition: opacity 900ms var(--ease-soft);
+  transition: opacity 480ms var(--ease-soft);
 }
 
 /* The first layer carries the server-rendered wallpaper, so the hero paints
@@ -68,12 +68,12 @@
   font-size: clamp(2.6rem, 6.4vw, 5.75rem);
   line-height: 0.98;
   letter-spacing: -0.035em;
-  animation: rise 1100ms var(--ease-out) both;
+  animation: rise 480ms var(--ease-out) both;
 }
 
 .hero-title em {
   font-style: normal;
-  font-weight: 400;
+  font-weight: inherit;
   color: var(--primary);
 }
 
@@ -89,7 +89,7 @@
   gap: 1.15rem;
   justify-items: start;
   max-width: 46rem;
-  animation: fade-in 1000ms var(--ease-out) 320ms both;
+  animation: fade-in 420ms var(--ease-out) 60ms both;
 }
 
 .hero-preview {
@@ -97,23 +97,46 @@
 }
 
 /* The command and the guide are one install unit: the field leads, the
-   tonal button takes the same height, and the reassurance sits under both. */
+   tonal button takes the same height, and the reassurance sits under both.
+   Size and tonal containment carry the emphasis instead of a second filled
+   accent, so the nav's Install remains the page's one filled action. */
 .hero-actions {
   display: flex;
   align-items: stretch;
-  gap: 0.6rem;
+  gap: 0.75rem;
   width: 100%;
+  max-width: 46rem;
 }
 
 .hero-actions .cmd {
   flex: 1 1 18rem;
   min-width: 0;
+  padding: 0.7rem 0.6rem 0.7rem 1.05rem;
+  background: color-mix(in oklab, var(--surface-high) 64%, transparent);
+}
+
+.hero-actions .cmd-text {
+  font-size: var(--text-sm);
+  color: var(--on-surface);
+}
+
+.hero-actions .cmd-copy {
+  min-width: 48px;
+  height: 48px;
 }
 
 .hero-cta {
   flex: 0 0 auto;
+  min-height: 52px;
   border-radius: var(--r-lg);
-  padding-inline: 1.25rem 1.1rem;
+  padding-inline: 1.5rem 1.3rem;
+  font-size: var(--text-body);
+  background: color-mix(in oklab, var(--primary) 27%, var(--surface-container));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+.hero-cta:hover {
+  background: color-mix(in oklab, var(--primary) 35%, var(--surface-container));
 }
 
 /* The install line is a pipe-to-shell, so the reassurance sits under it. */
@@ -129,7 +152,13 @@
 .hero-picker {
   display: grid;
   gap: 0.9rem;
-  animation: fade-in 1000ms var(--ease-out) 460ms both;
+  animation: fade-in 420ms var(--ease-out) 120ms both;
+}
+
+.picker-hint {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--on-surface-variant);
 }
 
 .picker {
@@ -144,7 +173,7 @@
   padding: 0;
   overflow: hidden;
   border-radius: var(--r-md);
-  border: 1px solid color-mix(in oklab, var(--on-surface) 16%, transparent);
+  border: 1px solid color-mix(in oklab, var(--outline) 85%, transparent);
   background: var(--surface-container);
   text-align: left;
   transition:
@@ -185,12 +214,20 @@
 
 .pick:hover {
   border-color: color-mix(in oklab, var(--primary) 45%, transparent);
-  transform: translateY(-2px);
 }
 
 .pick:hover img {
   opacity: 1;
-  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pick:hover {
+    transform: translateY(-2px);
+  }
+
+  .pick:hover img {
+    transform: scale(1.03);
+  }
 }
 
 .pick.is-active {
@@ -200,6 +237,41 @@
 
 .pick.is-active .pick-label {
   color: var(--primary);
+}
+
+/* A shape and icon cue for the selected wallpaper, not color alone. */
+.pick-check {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-sm);
+  font-size: 1rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 160ms var(--ease-standard);
+}
+
+.pick.is-active .pick-check {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pick-check {
+    transition:
+      opacity 160ms var(--ease-standard),
+      transform 260ms var(--spring-spatial-fast);
+  }
+
+  .pick.is-active .pick-check {
+    transform: none;
+  }
 }
 
 /* What the page actually computed from the image. */
@@ -294,6 +366,24 @@
   }
 }
 
+/* Short and landscape viewports: the first screen still has to show the
+   headline, the install action and the picker without scrolling. */
+@media (min-width: 720px) and (max-height: 760px) {
+  .hero {
+    min-height: auto;
+    padding-top: clamp(6rem, 13vh, 7.5rem);
+    padding-bottom: 2.75rem;
+  }
+
+  .hero-inner {
+    gap: clamp(1.15rem, 2vw, 1.6rem);
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 5.4vw, 4.25rem);
+  }
+}
+
 /* ------------------------------------------------------------------ *
  * Showcase — the demo reel
  * ------------------------------------------------------------------ */
@@ -353,13 +443,14 @@
   opacity: 0;
   transform: translateY(6px);
   transition:
-    opacity 300ms var(--ease-out),
-    transform 420ms var(--ease-soft),
-    right 420ms var(--ease-soft),
-    bottom 420ms var(--ease-soft),
-    width 420ms var(--ease-soft),
-    height 420ms var(--ease-soft),
-    background-color 300ms var(--ease-out);
+    opacity 180ms var(--spring-effects-fast),
+    transform 420ms var(--spring-spatial-fast),
+    right 420ms var(--spring-spatial-fast),
+    bottom 420ms var(--spring-spatial-fast),
+    width 420ms var(--spring-spatial-fast),
+    height 420ms var(--spring-spatial-fast),
+    border-radius 420ms var(--spring-spatial-fast),
+    background-color 200ms var(--ease-out);
 }
 
 .reel:hover .reel-toggle,
@@ -376,6 +467,7 @@
   bottom: 50%;
   width: 68px;
   height: 68px;
+  border-radius: var(--r-xl);
   opacity: 1;
   transform: translate(50%, 50%);
   background: color-mix(in oklab, var(--on-surface) 94%, transparent);
@@ -441,7 +533,17 @@
 }
 
 .bento-group {
+  /* Each set of capabilities carries its own accent role from the wallpaper
+     scheme, so the two groups read as different families at a glance. */
+  --group-accent: var(--primary);
+  --group-container: color-mix(in oklab, var(--primary) 30%, var(--surface-container));
+  --group-on-container: var(--on-surface);
   margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.bento-group--alt {
+  --group-accent: var(--tertiary);
+  --group-container: color-mix(in oklab, var(--tertiary) 24%, var(--surface-container));
 }
 
 .bento-group + .bento-group {
@@ -484,6 +586,13 @@
   border-radius: var(--r-lg);
   overflow: hidden;
   min-height: 184px;
+  container-type: inline-size;
+  container-name: card;
+  transition: border-color 220ms var(--ease-standard);
+}
+
+.card:hover {
+  border-color: color-mix(in oklab, var(--group-accent, var(--primary)) 34%, var(--outline-variant));
 }
 
 @media (max-width: 599px) {
@@ -510,14 +619,14 @@
   height: 34px;
   border-radius: var(--r-sm);
   font-size: 1.1rem;
-  color: var(--on-primary-container);
-  background: color-mix(in oklab, var(--primary-container) 78%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 18%, transparent);
+  color: var(--group-on-container, var(--on-primary-container));
+  background: var(--group-container, color-mix(in oklab, var(--primary-container) 78%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--group-accent, var(--primary)) 32%, transparent);
 }
 
 .card-title {
   font-size: 1.375rem;
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   letter-spacing: 0;
   line-height: 1.27;
 }
@@ -529,22 +638,44 @@
   max-width: 46ch;
 }
 
+/* Wide cards are the lead card of their group; the extra room goes into a
+   larger, more emphasized title rather than empty space. */
+@container card (min-width: 28rem) {
+  .card-title {
+    font-size: 1.625rem;
+    letter-spacing: -0.01em;
+  }
+
+  .card-body {
+    max-width: 56ch;
+  }
+}
+
 .card-mark {
   position: absolute;
   right: -0.35rem;
   bottom: -1.4rem;
   font-size: 7rem;
-  color: color-mix(in oklab, var(--primary) 8%, transparent);
+  color: color-mix(in oklab, var(--group-accent, var(--primary)) 8%, transparent);
   pointer-events: none;
   line-height: 1;
-  transition:
-    color 600ms var(--ease-soft),
-    transform 900ms var(--ease-out);
+  transition: color 600ms var(--ease-soft);
 }
 
 .card:hover .card-mark {
-  color: color-mix(in oklab, var(--primary) 14%, transparent);
-  transform: translateY(-6px) rotate(-4deg);
+  color: color-mix(in oklab, var(--group-accent, var(--primary)) 14%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-mark {
+    transition:
+      color 400ms var(--ease-soft),
+      transform 600ms var(--spring-spatial-default);
+  }
+
+  .card:hover .card-mark {
+    transform: translateY(-6px) rotate(-4deg);
+  }
 }
 
 .caps-more {
@@ -560,11 +691,16 @@
 
 .caps-more .icon {
   font-size: 1rem;
-  transition: transform 400ms var(--ease-out);
 }
 
-.caps-more .link:hover .icon {
-  transform: translateX(4px);
+@media (prefers-reduced-motion: no-preference) {
+  .caps-more .icon {
+    transition: transform 400ms var(--ease-out);
+  }
+
+  .caps-more .link:hover .icon {
+    transform: translateX(4px);
+  }
 }
 
 @media (min-width: 900px) {
@@ -635,9 +771,8 @@
 
 .port-compare tbody th {
   width: 30%;
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   color: var(--on-surface);
-  white-space: nowrap;
 }
 
 .port-compare tbody td {
@@ -742,5 +877,17 @@
   .terminal-wrap {
     position: sticky;
     top: 6.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-toggle {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .reel:not(.is-playing) .reel-toggle {
+    transform: translate(50%, 50%);
   }
 }

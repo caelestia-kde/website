@@ -6,7 +6,7 @@ id = "nexus"
 title = "Nexus"
 body = "Nexus is the settings app, one page per area: appearance, panels, displays, network, updates and plugins. Change a radius and the bar redraws under the cursor."
 image = "nexus"
-image_alt = "Nexus open to Appearance, with wallpaper, color, theme and performance settings."
+image_alt = "Nexus open to Theme & Effects over a forest wallpaper, with transparency and blur switches and sliders."
 points = [
   "Appearance: wallpaper, colors, fonts, slideshow",
   "Panels and displays: bar elements, dashboard, launcher",
@@ -16,9 +16,9 @@ points = [
 [[blocks]]
 id = "launcher"
 title = "Meta, then a command"
-body = "One keystroke from anywhere. Results refill in place as you type, and a leading > turns the surface into commands."
+body = "Press Meta from any window to open the launcher. Results refill as you type, and typing > switches to commands."
 image = "launcher"
-image_alt = "The launcher open over the wallpaper, with application categories and a command field."
+image_alt = "The launcher open over an amber moon wallpaper, with Favorites, a category list and a command field."
 crop = "launcher"
 points = [
   "Fuzzy application search",
@@ -32,12 +32,14 @@ title = "Every window, on one surface"
 body = "Overview shows live thumbnails of the open windows over the wallpaper, with the workspace switcher along the bottom. Timers and desktop widgets share the surface, and you edit them in place."
 points = ["Live window thumbnails", "Workspace switcher", "Timers and editable desktop widgets"]
 image = "overview"
-image_alt = "Overview: Dolphin, Kate and a terminal held as three live previews above the workspace strip."
+image_alt = "Overview: Dolphin, Kate and a terminal running btop held as three live previews above the workspace strip."
 
 [[blocks]]
 id = "sidebar"
 title = "Notifications and clipboard history"
-body = "Notifications you missed, the last few clipboard entries and the emoji you used yesterday sit one keystroke from the edge, grouped newest first. Volume and brightness changes land in the same corner as an on-screen display."
+body = "Notifications you missed, the last few clipboard entries and the emoji you used yesterday sit one keystroke from the edge, grouped newest first. Volume and brightness changes show up in an on-screen display in the same corner."
+image = "sidebar"
+image_alt = "The sidebar over a blue night wallpaper, with Notifications, AI Assistant and News tabs, grouped notifications and a Caelestia Mode switch."
 points = [
   "Notification center with per-app grouping",
   "Clipboard and emoji in the same surface",
@@ -49,7 +51,7 @@ id = "schemes"
 title = "Schemes, built from your wallpaper"
 body = "Set a wallpaper and the shell builds a Material scheme from its dominant hue, then applies it to Qt, GTK and your terminal."
 image = "desktop"
-image_alt = "The Caelestia desktop, with its clock and bar colored by a purple mountain wallpaper."
+image_alt = "The Caelestia desktop over a sage-green forest wallpaper, with clock, weather and system widgets between a floating top bar and a dock."
 points = [
   "Material 3 role tokens",
   "Contrast-safe text on every surface",
@@ -59,9 +61,9 @@ points = [
 [[blocks]]
 id = "plugins"
 title = "Plugins, tiling and KWin"
-body = "A plugin is a file the shell loads at runtime: a bar widget, a panel or a behavior. Krohnkite tiles the windows, and KWin carries the rest: blur behind panels, global shortcuts, window rules and special workspaces."
+body = "A plugin is a file the shell loads at runtime: a bar widget, a panel or a behavior. Krohnkite tiles windows, while KWin handles blur behind panels, global shortcuts, window rules and special workspaces."
 image = "windows"
-image_alt = "Dolphin, Kate and a terminal tiled together on the Caelestia desktop."
+image_alt = "Dolphin, Kate and a terminal running btop tiled across the desktop above the bar."
 points = [
   "Live plugin store",
   "Krohnkite layouts, gaps and focus bindings",
@@ -78,7 +80,7 @@ points = [
   "The same scheme as the desktop",
 ]
 image = "lock-screen"
-image_alt = "The lock screen over a blurred wallpaper, with frosted cards for weather, system information, media, and seven notifications around a password prompt."
+image_alt = "The lock screen over a blurred blue night wallpaper, with frosted cards for weather, system information, media and notifications around a clock, avatar, password prompt and fingerprint unlock."
 
 [config]
 file = "shell.json"

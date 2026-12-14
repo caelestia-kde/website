@@ -15,6 +15,14 @@ function preview() {
   return img;
 }
 
+function fill(img, inline, zoom) {
+  img.src = zoom;
+  img.alt = inline?.alt || 'Caelestia screenshot';
+  img.width = inline?.naturalWidth || 1920;
+  img.height = inline?.naturalHeight || 1080;
+  if (fullLink) fullLink.href = zoom;
+}
+
 const warmed = new Set();
 function warm(url) {
   if (warmed.has(url)) return;
@@ -37,11 +45,7 @@ for (const trigger of document.querySelectorAll('[data-zoom]')) {
     if (!dialog || !img || !fullLink) return;
     const inline = trigger.querySelector('img');
     opener = trigger;
-    img.src = zoom;
-    img.alt = inline?.alt || 'Caelestia screenshot';
-    img.width = inline?.naturalWidth || 1920;
-    img.height = inline?.naturalHeight || 1080;
-    fullLink.href = zoom;
+    fill(img, inline, zoom);
     dialog.showModal();
   });
 }

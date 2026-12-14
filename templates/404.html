@@ -4,9 +4,11 @@
 {% block description %}That page does not exist.{% endblock %}
 {% block og_title %}Not found - Caelestia{% endblock %}
 {% block og_description %}That page does not exist.{% endblock %}
+{% block twitter_title %}Not found - Caelestia{% endblock %}
+{% block twitter_description %}That page does not exist.{% endblock %}
 
 {% block page_css %}
-    <link rel="stylesheet" href="{{ get_url(path='css/404.css') }}">
+    <link rel="stylesheet" href="{{ get_url(cachebust=true, path='css/404.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -20,12 +22,12 @@
     <h1 class="display">Page not found.</h1>
     <p class="lede">The link may be out of date, or the page has moved.</p>
     <div class="missing-actions">
-      <a class="btn btn-primary" href="{{ get_url(path='/') }}">
+      <a class="btn btn-tonal" href="{{ get_url(path='/') }}">
         <span class="icon" aria-hidden="true">home</span> Back home
       </a>
     </div>
     <p class="missing-more">
-      Try the <a class="link" href="{{ get_url(path='/gallery') }}">gallery</a>, the
+      Try the <a class="link" href="{{ get_url(path='/gallery') }}">gallery</a>,
       <a class="link" href="{{ get_url(path='/features') }}">features</a> or the
       <a class="link" href="{{ get_url(path='/install') }}">install guide</a>.
     </p>

@@ -150,7 +150,7 @@ span = "wide"
 id = "dashboard"
 icon = "dashboard"
 title = "Dashboard"
-body = "Calendar, weather, media, system and notes as tabs on one glass surface that reflows around your wallpaper."
+body = "Calendar, weather, media, system and notes are tabs in a glass panel that reflows around your wallpaper."
 span = "normal"
 
 [[feature_groups.cards]]
@@ -165,7 +165,7 @@ span = "wide"
 id = "launcher"
 icon = "apps"
 title = "Launcher"
-body = "App search, file results and a bare > command mode, all in one morphing surface."
+body = "App search, recent files and a > command mode for commands, unit conversion and schemes."
 span = "normal"
 
 [[feature_groups.cards]]
@@ -197,7 +197,7 @@ span = "normal"
 id = "sidebar"
 icon = "notifications"
 title = "Sidebar"
-body = "Notification center, on-screen display and clipboard history in one edge panel."
+body = "Notifications, clipboard history and the on-screen display share the sidebar."
 span = "normal"
 
 [[feature_groups.cards]]
@@ -205,19 +205,19 @@ id = "plugins"
 mobile = true
 icon = "extension"
 title = "Plugins"
-body = "Browse the store or load one you built yourself. Widgets, panels and behaviors drop in without a restart."
+body = "Browse the store or load one you built yourself. Widgets, panels and behaviors load without a restart."
 span = "normal"
 
 [[feature_groups.cards]]
 id = "tiling"
 icon = "view_quilt"
 title = "Krohnkite"
-body = "Dynamic tiling from a KWin script bundled with the desktop, configured in Nexus instead of a separate settings module."
+body = "Dynamic tiling from a KWin script bundled with the desktop, configured in Nexus."
 span = "normal"
 
 [[feature_groups.cards]]
 id = "kwin"
 icon = "window"
 title = "KWin integration"
-body = "Blur behind panels, global shortcuts, window rules and special workspaces, all wired through KWin."
+body = "KWin handles blur behind panels, global shortcuts, window rules and special workspaces."
 span = "wide"

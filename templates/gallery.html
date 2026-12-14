@@ -1,16 +1,18 @@
 {% extends "base.html" %}
 
 {% block title %}Gallery - Caelestia on KDE Plasma{% endblock %}
-{% block description %}Screenshots of the Caelestia shell on KDE Plasma 6: the desktop, the lock screen, and the panels in between.{% endblock %}
+{% block description %}Screenshots of the Caelestia shell on KDE Plasma 6: the desktop, lock screen, dashboard, sidebar, Nexus settings and tiled windows.{% endblock %}
 {% block og_title %}Gallery - Caelestia on KDE Plasma{% endblock %}
-{% block og_description %}Screenshots of the Caelestia shell on KDE Plasma 6: the desktop, the lock screen, and the panels in between.{% endblock %}
+{% block og_description %}Screenshots of the Caelestia shell on KDE Plasma 6: the desktop, lock screen, dashboard, sidebar, Nexus settings and tiled windows.{% endblock %}
+{% block twitter_title %}Gallery - Caelestia on KDE Plasma{% endblock %}
+{% block twitter_description %}Screenshots of the Caelestia shell on KDE Plasma 6: the desktop, lock screen, dashboard, sidebar, Nexus settings and tiled windows.{% endblock %}
 
 {% block page_css %}
-    <link rel="stylesheet" href="{{ get_url(path='css/gallery.css') }}">
+    <link rel="stylesheet" href="{{ get_url(cachebust=true, path='css/gallery.css') }}">
 {% endblock %}
 
 {% block page_scripts %}
-    <script type="module" src="{{ get_url(path='js/gallery.js') }}"></script>
+    <script type="module" src="{{ get_url(cachebust=true, path='js/gallery.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -27,7 +29,7 @@
          must not wait on an intersection observer. The panel grid below
          staggers in, because it is met while scrolling. #}
       {% for shot in shots.hero %}
-      {% set shot_full = get_url(path='shots/' ~ shot.id ~ '-' ~ shot.widths[-1] ~ '.avif') %}
+      {% set shot_full = get_url(cachebust=true, path='shots/' ~ shot.id ~ '-' ~ shot.widths[-1] ~ '.avif') %}
       <figure class="shot">
         <button
           class="shot-frame glass"
@@ -57,12 +59,12 @@
 <section class="section details" aria-labelledby="details-title">
   <div class="shell">
     <div class="details-head">
-      <h2 class="h2" id="details-title" data-reveal>Panels and windows.</h2>
+      <h2 class="h2" id="details-title" data-reveal>Panels, plugins and windows.</h2>
     </div>
 
     <div class="detail-grid">
       {% for detail in shots.detail %}
-      {% set shot_full = get_url(path='shots/' ~ detail.id ~ '-' ~ detail.widths[-1] ~ '.avif') %}
+      {% set shot_full = get_url(cachebust=true, path='shots/' ~ detail.id ~ '-' ~ detail.widths[-1] ~ '.avif') %}
       <figure class="detail" data-reveal style="--i:{{ loop.index0 }}">
         <button
           class="detail-frame"

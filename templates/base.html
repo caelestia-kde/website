@@ -1,6 +1,7 @@
 {% set site = load_data(path="data/site.toml") %}
 {% set palettes = load_data(path="data/palettes.json") %}
 {% set stars = load_data(path="data/stars.json") %}
+{% set release = load_data(path="data/release.json") %}
 {% set wallpaper = palettes.default %}
 {# Canonical and Open Graph need a host; links stay path-relative. In serve mode
    base_url is already absolute, in build it is the '/website' path. #}
@@ -12,7 +13,7 @@
 {% set script_src = "'self'" %}
 {% if config.mode == "serve" %}{% set script_src = "'self' 'unsafe-inline'" %}{% endif %}
 <!doctype html>
-<html lang="en" data-wallpaper="{{ wallpaper.id }}" style="--{% for name, value in wallpaper.tokens %}{{ name }}:{{ value }};--{% endfor %}hero-wallpaper:url({{ get_url(path=wallpaper.wallpaper) }})">
+<html lang="en" data-wallpaper="{{ wallpaper.id }}" style="--{% for name, value in wallpaper.tokens %}{{ name }}:{{ value }};--{% endfor %}hero-wallpaper:url({{ get_url(cachebust=true, path=wallpaper.wallpaper) }})">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,11 +21,13 @@
     <title>{% block title %}{{ site.title }}{% endblock %}</title>
     <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
     <link rel="canonical" href="{{ absolute_base }}{{ canonical_path }}">
-    <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ get_url(cachebust=true, path='favicon.svg') }}" type="image/svg+xml">
     <meta name="theme-color" content="{{ wallpaper.tokens['surface-lowest'] }}">
     <meta name="color-scheme" content="dark">
 
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="{% block og_title %}{{ site.title }}{% endblock %}">
     <meta property="og:description" content="{% block og_description %}{{ site.description }}{% endblock %}">
     <meta property="og:url" content="{{ absolute_base }}{{ canonical_path }}">
@@ -33,22 +36,44 @@
     <meta property="og:image:height" content="900">
     <meta property="og:image:alt" content="The Caelestia desktop over a foggy forest wallpaper, with a vertical dock, an oversized clock and an audio visualizer.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}{{ site.title }}{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}{{ site.description }}{% endblock %}">
     <meta name="twitter:image" content="{{ absolute_base }}/{{ wallpaper.og }}">
 
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": {{ site.name | json_encode() | safe }},
+      "description": {{ site.description | json_encode() | safe }},
+      "url": {{ (absolute_base ~ "/") | json_encode() | safe }},
+      "applicationCategory": "DesktopEnhancementApplication",
+      "operatingSystem": "Linux (KDE Plasma 6 on Wayland)",
+      "softwareVersion": {{ release.version | json_encode() | safe }},
+      "license": {{ site.links.license | json_encode() | safe }},
+      "codeRepository": {{ site.links.repo | json_encode() | safe }},
+      "downloadUrl": {{ site.links.releases | json_encode() | safe }},
+      "screenshot": {{ (absolute_base ~ "/" ~ wallpaper.og) | json_encode() | safe }},
+      "sameAs": [{{ site.links.repo | json_encode() | safe }}, {{ site.links.discord | json_encode() | safe }}]
+    }
+    </script>
+
     <noscript>
-      <link rel="stylesheet" href="{{ get_url(path='css/nojs.css') }}">
+      <link rel="stylesheet" href="{{ get_url(cachebust=true, path='css/nojs.css') }}">
     </noscript>
 
-    <link rel="stylesheet" href="{{ get_url(path='css/base.css') }}">
-    <link rel="stylesheet" href="{{ get_url(path='css/components.css') }}">
+    <link rel="preload" href="{{ get_url(path='fonts/rubik-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="{{ get_url(cachebust=true, path='css/base.css') }}">
+    <link rel="stylesheet" href="{{ get_url(cachebust=true, path='css/components.css') }}">
     {% block page_css %}{% endblock %}
 
-    <script type="application/json" id="palette-data">{ {% for item in palettes.wallpapers %}"{{ item.id }}":{"hero":"{{ get_url(path=item.wallpaper) }}","tokens":{{ item.tokens | json_encode() | safe }}}{% if not loop.last %},{% endif %}{% endfor %}}</script>
+    <script type="application/json" id="palette-data">{ {% for item in palettes.wallpapers %}"{{ item.id }}":{"hero":"{{ get_url(cachebust=true, path=item.wallpaper) }}","tokens":{{ item.tokens | json_encode() | safe }}}{% if not loop.last %},{% endif %}{% endfor %}}</script>
 
     {# Restores the wallpaper picked in the picker. Tokens already arrive on
        <html style> for the default wallpaper, so this only has to run when a
        different one was saved. Blocking on purpose: it must land before paint. #}
-    <script src="{{ get_url(path='js/palette-restore.js') }}"></script>
+    <script src="{{ get_url(cachebust=true, path='js/palette-restore.js') }}"></script>
   </head>
 
   <body>
@@ -60,9 +85,9 @@
     </main>
     {% include "partials/footer.html" %}
 
-    <script type="module" src="{{ get_url(path='js/motion.js') }}"></script>
-    <script type="module" src="{{ get_url(path='js/copy.js') }}"></script>
-    <script type="module" src="{{ get_url(path='js/nav.js') }}"></script>
+    <script type="module" src="{{ get_url(cachebust=true, path='js/motion.js') }}"></script>
+    <script type="module" src="{{ get_url(cachebust=true, path='js/copy.js') }}"></script>
+    <script type="module" src="{{ get_url(cachebust=true, path='js/nav.js') }}"></script>
     {% block page_scripts %}{% endblock %}
   </body>
 </html>

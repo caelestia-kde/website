@@ -10,7 +10,7 @@ compile_sass = false
 # .well-known/security.txt lives in static/.
 preserve_dotfiles_in_output = true
 
-# The site publishes no feed and no sitemap: base_url is a path, so absolute
-# URLs in either would be wrong, and GitHub Pages serves neither today.
-generate_sitemap = false
-generate_robots_txt = false
+# base_url is a path, so the sitemap and robots templates add site.origin to
+# produce absolute URLs. Both templates live in templates/.
+generate_sitemap = true
+generate_robots_txt = true

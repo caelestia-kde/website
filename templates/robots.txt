@@ -1,0 +1,7 @@
+{%- set site = load_data(path="data/site.toml") -%}
+{%- set base = config.base_url -%}
+{%- if base is starting_with(pat="/") -%}{%- set sitemap = site.origin ~ base ~ "/sitemap.xml" -%}{%- else -%}{%- set sitemap = base ~ "/sitemap.xml" -%}{%- endif -%}
+User-agent: *
+Allow: /
+
+Sitemap: {{ sitemap }}

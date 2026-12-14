@@ -1,15 +1,89 @@
-[[questions]]
+# Questions are grouped by topic for the FAQ page. `id` is the URL fragment,
+# and `keywords` feed the client-side filter alongside the question and answer.
+[[groups]]
+id = "compatibility"
+title = "Compatibility"
+description = "What Caelestia needs and what it leaves running."
+
+[[groups.questions]]
+id = "hyprland"
 q = "Do I need Hyprland?"
-a = "No. This is the Plasma 6 build and it runs on KWin. Hyprland is only needed for the original upstream dotfiles."
+a = "No. Caelestia for KDE runs on KWin. Hyprland is only needed for the original upstream dotfiles."
+keywords = ["kwin", "compositor", "wayland", "plasma", "dotfiles"]
 
-[[questions]]
+[[groups.questions]]
+id = "replace-plasma"
 q = "Does it replace Plasma?"
-a = "Plasma keeps running and KWin stays the compositor. Caelestia draws the bar, the desktop and the lock screen itself."
+a = "No. Plasma keeps running and KWin stays the compositor. Caelestia draws the bar, the desktop and the lock screen itself."
+keywords = ["kwin", "compositor", "plasmashell", "desktop", "lock screen"]
+links = [{ label = "Features", page = "/features" }]
 
-[[questions]]
+[[groups.questions]]
+id = "x11"
+q = "Does it run on X11?"
+a = "No. Caelestia needs a Plasma 6 Wayland session; X11 is not supported."
+keywords = ["wayland", "session", "xorg", "display server"]
+
+[[groups.questions]]
+id = "requirements"
+q = "What do I need before I start?"
+a = "KDE Plasma 6 on Wayland, Qt 6.9 or newer, and systemd. The installer covers Arch, Fedora 42+ and Debian."
+keywords = ["distro", "distribution", "arch", "fedora", "debian", "qt", "systemd", "requirements"]
+links = [{ label = "Install guide", page = "/install" }]
+
+[[groups]]
+id = "install"
+title = "Install and removal"
+description = "What the installer writes, how updates work and how to undo it."
+
+[[groups.questions]]
+id = "settings"
 q = "Will it change my KDE settings?"
-a = "It writes the settings it needs, including shortcuts, window rules, autostart entries and the login theme, and keeps backups of the files it replaces. Uninstalling can put them back. Your own dotfiles stay untouched."
+a = "It writes the settings it needs, including shortcuts, window rules, autostart entries and the login theme, and keeps backups of the files it replaces. The uninstaller can restore those backups. Your own dotfiles stay untouched."
+keywords = ["backup", "backups", "shortcuts", "window rules", "autostart", "login theme", "dotfiles", "config"]
 
-[[questions]]
+[[groups.questions]]
+id = "branch"
 q = "Which branch should I use?"
-a = "main for daily use, dev to test what lands next. The Updates page in Nexus lets you switch without reinstalling."
+a = "Use main for daily use and dev to test what lands next. Switch branches on the Updates page in Nexus without reinstalling."
+keywords = ["main", "dev", "stable", "updates", "channel"]
+
+[[groups.questions]]
+id = "updates"
+q = "How do I update Caelestia?"
+a = "Open Nexus with Meta+U, open Updates, pick main or dev and choose Install Updates. You can also run the installer command again, or bash update.sh from a checkout. Settings in ~/.config/caelestia/shell.json survive updates."
+keywords = ["upgrade", "update.sh", "nexus", "meta+u", "install updates", "settings"]
+links = [{ label = "Install guide", page = "/install" }]
+
+[[groups.questions]]
+id = "uninstall"
+q = "How do I uninstall it?"
+a = "Open Nexus, then System & Services, then About, then Uninstall Caelestia. The uninstaller opens in a terminal, asks you to confirm and can restore the backups made during install. If the shell is not running, run bash ./uninstall.sh from a checkout."
+keywords = ["remove", "rollback", "restore", "backups", "uninstall.sh"]
+links = [{ label = "Install guide", page = "/install" }]
+
+[[groups]]
+id = "project"
+title = "Project and help"
+description = "Where the port comes from, where colors come from and where to ask for help."
+
+[[groups.questions]]
+id = "upstream"
+q = "Is this the upstream project?"
+a = "No. Caelestia for KDE is a community port of the Caelestia Quickshell desktop to KDE Plasma 6, and it is not affiliated with upstream caelestia-dots. Issues go to the port's tracker, not upstream."
+keywords = ["caelestia-dots", "upstream", "port", "community", "issues"]
+links = [{ label = "Repository", site = "repo" }, { label = "Issue tracker", site = "issues" }]
+
+[[groups.questions]]
+id = "colors"
+q = "Where do wallpapers and colors come from?"
+a = "Picking a wallpaper derives a Material scheme from its dominant hue, then applies it to Qt, GTK and your terminal without restarting apps. Four default wallpapers ship from the dharmx/walls digital pack."
+keywords = ["matugen", "palette", "scheme", "gtk", "terminal", "wallpaper", "dynamic color"]
+links = [{ label = "Features", page = "/features" }]
+
+[[groups.questions]]
+id = "help"
+q = "Where can I get help if something breaks?"
+a = "The troubleshooting guide covers build failures, colors that do not apply, blur and screencast problems, lock screen issues and failed updates. Ask on Discord if the guide does not cover it; report bugs on the issue tracker."
+keywords = ["support", "discord", "issues", "troubleshooting", "failed update", "blur", "screencast"]
+links = [{ label = "Troubleshooting guide", site = "troubleshooting" }, { label = "Discord", site = "discord" }, { label = "Issue tracker", site = "issues" }]

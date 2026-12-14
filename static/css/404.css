@@ -24,7 +24,7 @@
   background-position: center;
   opacity: 0.34;
   filter: saturate(112%);
-  transition: opacity 900ms var(--ease-soft);
+  transition: opacity 420ms var(--ease-soft);
 }
 
 .missing-field .aurora {

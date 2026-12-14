@@ -31,17 +31,34 @@
   src: url(../fonts/cascadia-code-latin-400-normal.woff2) format('woff2');
 }
 
+/* Metric-matched fallback so the swap to Rubik does not reflow the page.
+   Ratios are Rubik's hhea metrics against Arial's average character width. */
+@font-face {
+  font-family: 'Rubik Fallback';
+  font-style: normal;
+  font-weight: 300 900;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 95.84%;
+  ascent-override: 97.56%;
+  descent-override: 26.08%;
+  line-gap-override: 0%;
+}
+
+/* Subset at build time to the icon ligatures the site uses, at wght 300 and
+   opsz 24. The full variable font is over 5 MB; this subset is 6 KB. When
+   adding an icon, regenerate it from Google Fonts with `icon_names=` (see
+   README) so the file never grows back into the whole set. */
 @font-face {
   font-family: 'Material Symbols Rounded';
   font-style: normal;
-  font-weight: 100 700;
-  font-display: block;
-  src: url(../fonts/material-symbols-rounded.woff2) format('woff2');
+  font-weight: 300;
+  font-display: swap;
+  src: url(../fonts/material-symbols-rounded.woff2?v=2) format('woff2');
 }
 
 /* Static design tokens. The palette block below is injected per wallpaper. */
 :root {
-  --font-sans: 'Rubik Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Rubik Variable', 'Rubik Fallback', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'Cascadia Code', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --surface: #16171d;
@@ -85,11 +102,20 @@
   --text-sm: 0.875rem;
   --text-xs: 0.8125rem;
 
+  /* Emphasized styles: the variable font carries hierarchy as well as size. */
+  --weight-medium: 500;
+  --weight-strong: 600;
+
+  /* M3 Expressive motion: spatial springs may overshoot, effect springs
+     settle without overshoot. Both are used through the motion tokens. */
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-decelerate: cubic-bezier(0, 0, 0, 1);
   --ease-soft: cubic-bezier(0.4, 0.1, 0.2, 1);
-  --tint: 900ms;
+  --spring-spatial-fast: linear(0, 0.26 18%, 1.07 44%, 0.97 66%, 1.01 83%, 1);
+  --spring-spatial-default: linear(0, 0.24 14%, 1.05 38%, 0.98 60%, 1.008 80%, 1);
+  --spring-effects-fast: linear(0, 0.5 22%, 0.86 50%, 0.98 76%, 1);
+  --tint: 420ms;
 
   /* Material 3 state layers, painted as an overlay so the surface underneath
      keeps its own tone. */
@@ -101,6 +127,30 @@
   --font-display-stretch: normal;
   color-scheme: dark;
 }
+
+/* Register the scheme roles so changing a wallpaper can transition the tokens
+   on <html> once instead of putting color transitions on every element. */
+@property --surface { syntax: '<color>'; inherits: true; initial-value: #16171d; }
+@property --surface-lowest { syntax: '<color>'; inherits: true; initial-value: #0b0c10; }
+@property --surface-dim { syntax: '<color>'; inherits: true; initial-value: #121318; }
+@property --surface-low { syntax: '<color>'; inherits: true; initial-value: #1b1c22; }
+@property --surface-container { syntax: '<color>'; inherits: true; initial-value: #202128; }
+@property --surface-high { syntax: '<color>'; inherits: true; initial-value: #26272f; }
+@property --surface-highest { syntax: '<color>'; inherits: true; initial-value: #2e3038; }
+@property --on-surface { syntax: '<color>'; inherits: true; initial-value: #eef0f4; }
+@property --on-surface-variant { syntax: '<color>'; inherits: true; initial-value: #b3b8c4; }
+@property --on-surface-faint { syntax: '<color>'; inherits: true; initial-value: #7d8390; }
+@property --outline { syntax: '<color>'; inherits: true; initial-value: #5c616d; }
+@property --outline-variant { syntax: '<color>'; inherits: true; initial-value: #33353e; }
+@property --primary { syntax: '<color>'; inherits: true; initial-value: #7feae1; }
+@property --on-primary { syntax: '<color>'; inherits: true; initial-value: #003733; }
+@property --primary-container { syntax: '<color>'; inherits: true; initial-value: #00504a; }
+@property --on-primary-container { syntax: '<color>'; inherits: true; initial-value: #a8fff5; }
+@property --secondary { syntax: '<color>'; inherits: true; initial-value: #b0ccc9; }
+@property --tertiary { syntax: '<color>'; inherits: true; initial-value: #b7c8f0; }
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #c4fff8; }
+@property --glow-deep { syntax: '<color>'; inherits: true; initial-value: #0f4b47; }
+@property --shadow { syntax: '<color>'; inherits: true; initial-value: #05050a; }
 
 /* ------------------------------------------------------------------ *
  * Reset
@@ -168,7 +218,7 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   letter-spacing: -0.02em;
   line-height: 1.2;
   text-wrap: balance;
@@ -238,22 +288,46 @@ video {
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
-/* ------------------------------------------------------------------ *
- * Palette transitions — the whole page cross-fades its scheme when a
- * wallpaper is chosen.
- * ------------------------------------------------------------------ */
-:where(body, .glass, .btn, .rule, .muted, .link,
-  h1, h2, h3, h4, p, span, li, dd, dt, code, kbd, svg, .swatch) {
+/* Palette transition — one transition per registered role on the root, so
+   every component updates from the same clock. Components keep their own
+   short transitions for hover and state. */
+html {
   transition:
-    background-color var(--tint) var(--ease-soft),
-    color var(--tint) var(--ease-soft),
-    border-color var(--tint) var(--ease-soft),
-    box-shadow var(--tint) var(--ease-soft),
-    fill var(--tint) var(--ease-soft),
-    stroke var(--tint) var(--ease-soft);
+    --surface var(--tint) var(--ease-soft),
+    --surface-lowest var(--tint) var(--ease-soft),
+    --surface-dim var(--tint) var(--ease-soft),
+    --surface-low var(--tint) var(--ease-soft),
+    --surface-container var(--tint) var(--ease-soft),
+    --surface-high var(--tint) var(--ease-soft),
+    --surface-highest var(--tint) var(--ease-soft),
+    --on-surface var(--tint) var(--ease-soft),
+    --on-surface-variant var(--tint) var(--ease-soft),
+    --on-surface-faint var(--tint) var(--ease-soft),
+    --outline var(--tint) var(--ease-soft),
+    --outline-variant var(--tint) var(--ease-soft),
+    --primary var(--tint) var(--ease-soft),
+    --on-primary var(--tint) var(--ease-soft),
+    --primary-container var(--tint) var(--ease-soft),
+    --on-primary-container var(--tint) var(--ease-soft),
+    --secondary var(--tint) var(--ease-soft),
+    --tertiary var(--tint) var(--ease-soft),
+    --glow var(--tint) var(--ease-soft),
+    --glow-deep var(--tint) var(--ease-soft),
+    --shadow var(--tint) var(--ease-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+}
+
+/* A restored wallpaper is applied before first paint; it must not animate
+   from the server-rendered default on every page load. */
+html.palette-restoring {
+  transition: none;
 }
 
 .sr-only {
@@ -275,28 +349,28 @@ video {
  * ------------------------------------------------------------------ */
 .display {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   letter-spacing: -0.015em;
   line-height: 1.12;
 }
 
 .display-sm {
   font-size: clamp(2rem, 3.6vw, 2.8125rem);
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   letter-spacing: -0.012em;
   line-height: 1.16;
 }
 
 .h2 {
   font-size: clamp(2rem, 3.2vw, 2.75rem);
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   letter-spacing: -0.012em;
   line-height: 1.06;
 }
 
 .h3 {
   font-size: 1.375rem;
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   letter-spacing: 0;
   line-height: 1.27;
 }
@@ -364,6 +438,9 @@ video {
 /* ------------------------------------------------------------------ *
  * Surfaces
  * ------------------------------------------------------------------ */
+/* Panels sit on a flat page, so they get tone, hairline and shadow rather
+   than a backdrop filter. Blur is reserved for surfaces that sit over live
+   imagery or wallpaper (.cmd, .reel-toggle, .lightbox::backdrop). */
 .glass {
   position: relative;
   background: color-mix(in oklab, var(--surface-container) 82%, transparent);
@@ -372,8 +449,6 @@ video {
   box-shadow:
     0 1px 2px rgb(0 0 0 / 0.3),
     0 2px 6px 2px rgb(0 0 0 / 0.15);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
-  backdrop-filter: blur(24px) saturate(130%);
   overflow: clip;
 }
 
@@ -381,8 +456,6 @@ video {
   background: color-mix(in oklab, var(--surface-container) 72%, transparent);
   border: 1px solid color-mix(in oklab, var(--outline-variant) 80%, transparent);
   border-radius: var(--r-md);
-  -webkit-backdrop-filter: blur(12px) saturate(120%);
-  backdrop-filter: blur(12px) saturate(120%);
 }
 
 /* Specular sheen that follows the pointer inside a panel. White light on
@@ -443,8 +516,13 @@ video {
 }
 
 .btn:hover {
-  transform: translateY(-1px);
   border-color: var(--primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .btn:hover::after {
@@ -490,11 +568,16 @@ video {
 /* A trailing arrow carries the direction instead of a second accent. */
 .btn-arrow {
   margin-inline-start: 0.1rem;
-  transition: transform 220ms var(--ease-out);
 }
 
-.btn:hover .btn-arrow {
-  transform: translateX(3px);
+@media (prefers-reduced-motion: no-preference) {
+  .btn-arrow {
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
 }
 
 /* Action rows stack on phones, where two side-by-side buttons crowd their
@@ -519,9 +602,12 @@ video {
 
 /* Feedback lands on pointer-down, not release. The `scale` property is
    independent of `transform`, so it composes with the magnetic buttons and
-   the parallax frames instead of overwriting them. */
-:is(.btn, .pick, .nav-link, .sheet-link, .bind, .cmd-copy, .term-copy, .reel-toggle, .menu-toggle, .card):active {
-  scale: 0.97;
+   the parallax frames instead of overwriting them. Spatial press feedback is
+   opt-in; reduced-motion users keep the state layer and focus ring. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.btn, .pick, .nav-link, .sheet-link, .bind, .cmd-copy, .term-copy, .reel-toggle, .menu-toggle, .card):active {
+    scale: 0.97;
+  }
 }
 
 .link {
@@ -551,9 +637,20 @@ video {
   transform: scaleX(1);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .link::after {
+    display: none;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
 .icon {
   font-family: 'Material Symbols Rounded';
-  font-weight: normal;
+  font-weight: 300;
   font-style: normal;
   font-size: 1.25em;
   line-height: 1;
@@ -564,24 +661,22 @@ video {
   word-wrap: normal;
   direction: ltr;
   -webkit-font-feature-settings: 'liga';
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 300,
-    'GRAD' 0,
-    'opsz' 24;
+  font-feature-settings: 'liga';
 }
 
 /* ------------------------------------------------------------------ *
  * Atmosphere — wallpaper, aurora field, grain
  * ------------------------------------------------------------------ */
+/* Desaturated noise at low alpha, composited normally: the previous
+   mix-blend-mode: overlay forced a blend across the whole viewport on every
+   scroll frame. */
 .grain {
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .aurora {
@@ -601,42 +696,81 @@ video {
 }
 
 /* ------------------------------------------------------------------ *
+ * View transitions — a route change cross-fades the page and carries the
+ * brand mark and the active nav fill between documents. Browsers without
+ * support ignore the at-rule and navigate instantly.
+ * ------------------------------------------------------------------ */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 160ms var(--ease-out) both vt-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 260ms var(--spring-spatial-fast) both vt-rise-in;
+  }
+
+  ::view-transition-group(brand),
+  ::view-transition-group(nav-active) {
+    animation-duration: 300ms;
+    animation-timing-function: var(--spring-spatial-fast);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(brand),
+  ::view-transition-group(nav-active) {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
  * Motion
  * ------------------------------------------------------------------ */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  filter: blur(6px);
+  transform: translate3d(0, 12px, 0);
   transition:
-    opacity 900ms var(--ease-out),
-    transform 900ms var(--ease-out),
-    filter 900ms var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 70ms);
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 45ms);
 }
 
 .reveal.is-in {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
+/* Reduced motion is handled per effect rather than with a global duration
+   override: spatial motion is opt-in above, and color/opacity feedback that
+   carries state stays in place. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-
   .reveal {
     opacity: 1;
     transform: none;
-    filter: none;
+    transition: none;
   }
 }
 
@@ -695,6 +829,12 @@ video {
   .btn-tonal {
     background: color-mix(in oklab, var(--primary) 24%, var(--surface-container)) !important;
   }
+
+  .lightbox::backdrop {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--surface-lowest) !important;
+  }
 }
 
 @media (prefers-contrast: more) {
@@ -719,5 +859,81 @@ video {
   .hero-wallpaper,
   .grain {
     opacity: 0.22 !important;
+  }
+}
+
+/* Windows High Contrast: let system colors carry state and keep a non-color
+   cue wherever color was the only signal. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .hero-wallpaper,
+  .missing-wallpaper,
+  .aurora,
+  .grain,
+  .card-mark,
+  .card-icon {
+    display: none !important;
+  }
+
+  .glass,
+  .glass-soft,
+  .btn,
+  .cmd,
+  .terminal,
+  .menu-toggle,
+  .nav-sheet,
+  .lightbox-close,
+  .term-copy,
+  .pick,
+  .shot-frame,
+  .detail-frame,
+  .faq-item,
+  .req-item,
+  .update-card,
+  .distro,
+  .uninstall,
+  kbd {
+    border-color: CanvasText;
+  }
+
+  .btn {
+    color: LinkText;
+  }
+
+  .btn-primary {
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+
+  .btn-tonal {
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .nav-link.is-active,
+  .sheet-link.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .pick[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .faint,
+  .muted,
+  .footer-head,
+  .token-value,
+  .stars,
+  .brand-port,
+  .port-compare tbody td {
+    color: CanvasText;
   }
 }

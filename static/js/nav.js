@@ -39,3 +39,11 @@ document.addEventListener('keydown', (event) => {
   setSheet(false);
   toggle.focus();
 });
+
+// The sheet is a non-modal disclosure with the page locked behind it, so
+// clicking anywhere outside its panel and trigger has to dismiss it.
+document.addEventListener('pointerdown', (event) => {
+  if (toggle?.getAttribute('aria-expanded') !== 'true') return;
+  if (event.target.closest('#nav-sheet') || event.target.closest('.menu-toggle')) return;
+  setSheet(false);
+});

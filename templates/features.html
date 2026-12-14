@@ -1,19 +1,21 @@
 {% extends "base.html" %}
 
 {% block title %}Features - Caelestia on KDE Plasma{% endblock %}
-{% block description %}Nexus settings, the launcher, sidebar, dynamic color schemes, plugins and Krohnkite tiling in the Caelestia shell for KDE Plasma 6.{% endblock %}
+{% block description %}Nexus settings, the launcher, sidebar, adaptive color schemes, plugins and Krohnkite tiling in the Caelestia shell for KDE Plasma 6.{% endblock %}
 {% block og_title %}Features - Caelestia on KDE Plasma{% endblock %}
-{% block og_description %}Nexus settings, the launcher, sidebar, dynamic color schemes, plugins and Krohnkite tiling in the Caelestia shell for KDE Plasma 6.{% endblock %}
+{% block og_description %}Nexus settings, the launcher, sidebar, adaptive color schemes, plugins and Krohnkite tiling in the Caelestia shell for KDE Plasma 6.{% endblock %}
+{% block twitter_title %}Features - Caelestia on KDE Plasma{% endblock %}
+{% block twitter_description %}Nexus settings, the launcher, sidebar, adaptive color schemes, plugins and Krohnkite tiling in the Caelestia shell for KDE Plasma 6.{% endblock %}
 
 {% block page_css %}
-    <link rel="stylesheet" href="{{ get_url(path='css/features.css') }}">
+    <link rel="stylesheet" href="{{ get_url(cachebust=true, path='css/features.css') }}">
 {% endblock %}
 
 {% block content %}
 {% set site = load_data(path="data/site.toml") %}
 {% set blocks = load_data(path="data/features_page.toml") %}
 {% set header_title = "A whole desktop, in pieces you can move." %}
-{% set header_lede = "One Quickshell process draws the whole desktop: bar, dock, dashboard, launcher, overview, sidebar, lock screen and settings." %}
+{% set header_lede = "One Quickshell process draws the bar, dock, dashboard, launcher, overview, sidebar, lock screen and settings." %}
 {% include "partials/page-header.html" %}
 
 <div class="features">
@@ -40,7 +42,7 @@
           {% set img_eager = false %}
           {% include "partials/shot-image.html" %}
           <figcaption>
-            <a class="link feature-shot-link" href="{{ get_url(path='shots/' ~ block.image ~ '-1695.avif') }}" aria-label="Open {{ block.title }} screenshot at full resolution">Open full-resolution screenshot</a>
+            <a class="link feature-shot-link" href="{{ get_url(cachebust=true, path='shots/' ~ block.image ~ '-1695.avif') }}" aria-label="Open {{ block.title }} screenshot at full resolution">Open full-resolution screenshot</a>
           </figcaption>
         </figure>
       </div>
@@ -81,7 +83,7 @@
   <div class="shell closer-inner">
     <h2 class="h2" id="closer-title" data-reveal>Install Caelestia.</h2>
     <p class="lede" data-reveal style="--i:1">
-      It uninstalls cleanly if you change your mind.
+      The uninstaller can restore the settings it backed up.
     </p>
     <div class="action-row closer-actions" data-reveal style="--i:2">
       <a class="btn btn-tonal" href="{{ get_url(path='/install') }}" data-magnetic>

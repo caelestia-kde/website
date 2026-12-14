@@ -6,59 +6,115 @@
 [[hero]]
 id = "desktop"
 label = "Desktop"
-alt = "The Caelestia desktop: the clock set large over a purple mountain sunset, with the bar along the bottom edge."
+alt = "The Caelestia desktop over a forest wallpaper: a clock, weather card and system monitor on the wallpaper, with a floating bar of widgets along the top and a dock at the bottom."
 widths = [900, 1320, 1695]
 sizes = "(min-width: 1100px) 1140px, 92vw"
 
 [[hero]]
 id = "lock-screen"
 label = "Lock screen"
-alt = "The lock screen over a blurred wallpaper, with frosted cards for weather, system information, media, and seven notifications around a password prompt and fingerprint button."
+alt = "The lock screen over a blurred blue night wallpaper, with frosted weather, system, media and notification cards around a clock, avatar, password field and fingerprint prompt."
 widths = [900, 1320, 1695]
 sizes = "(min-width: 1100px) 1140px, 92vw"
 
 [[hero]]
 id = "launcher"
 label = "Launcher"
-alt = "The launcher open over the wallpaper, greeting Camus, with favorites, category filters, and a type-a-command field."
+alt = "The launcher open over an amber moon wallpaper, greeting Camus with Favorites, a category list and a command field."
 widths = [900, 1320, 1695]
 sizes = "(min-width: 1100px) 1140px, 92vw"
 
 [[hero]]
 id = "overview"
 label = "Overview"
-alt = "Overview: Dolphin, Kate and a terminal held as three live previews above the workspace strip."
+alt = "Overview over a rose mountain wallpaper: live previews of Dolphin, Kate and a terminal running btop above a five-workspace strip."
 widths = [900, 1320, 1695]
 sizes = "(min-width: 1100px) 1140px, 92vw"
 
 [[detail]]
 id = "dashboard"
 title = "Dashboard"
-note = "Weather, media, calendar and controls on one surface"
-alt = "The dashboard panel with tabs across the top, showing weather, the current media session, a December 2026 calendar, and a clock beside playback and volume controls."
+note = "Weather, media, calendar and system controls"
+alt = "The dashboard over a blue night wallpaper, with tabs for Dashboard, Media, Performance, Weather and Notes, showing weather, system tiles, a December 2026 calendar, a clock, resource rings and playback controls."
 widths = [480, 760, 1695]
-sizes = "(min-width: 640px) 44vw, 92vw"
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
 
 [[detail]]
-id = "nexus"
-title = "Nexus"
-note = "Appearance, one page among ten"
-alt = "The Nexus settings window on its Appearance page, with a sidebar listing every settings page and rows for wallpaper, lock screen, colors, theme and performance."
+id = "performance"
+title = "Performance"
+note = "CPU, storage, network, memory and battery health"
+alt = "The dashboard on its Performance tab over an amber moon wallpaper, with cards for CPU, storage, network and memory beside a battery health column."
 widths = [480, 760, 1695]
-sizes = "(min-width: 640px) 44vw, 92vw"
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
 
 [[detail]]
-id = "utilities"
-title = "Utilities"
-note = "Quick toggles and screen capture, one panel away"
-alt = "The quick toggles panel open at the top right of the desktop, with Wi-Fi and Bluetooth switches, three compact toggles, and a screen capture row."
+id = "weather"
+title = "Weather"
+note = "Current conditions and a seven-day forecast"
+alt = "The dashboard on its Weather tab over a rose mountain wallpaper, showing current conditions at 52°F with rain chance, humidity, wind and a seven-day forecast."
 widths = [480, 760, 1695]
-sizes = "(min-width: 640px) 44vw, 92vw"
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
+
+[[detail]]
+id = "notes"
+title = "Notes"
+note = "Markdown notes that live in the dashboard"
+alt = "The dashboard on its Notes tab over a snowy wallpaper, with five notes in the list and an open note titled Showcase shot list in the markdown editor."
+widths = [480, 760, 1695]
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
+
+[[detail]]
+id = "desktop-plugins"
+title = "Plugins on the desktop"
+note = "Snowfall, a desktop pet and widgets on the wallpaper"
+alt = "A snowy desktop with the Snowfall plugin's garland, flakes and drifts, a Shimeji cat on the wallpaper, clock, weather, note and system widgets, and a floating bottom bar with a dock."
+widths = [480, 760, 1695]
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
+
+[[detail]]
+id = "sidebar"
+title = "Sidebar"
+note = "Notifications, AI Assistant and News tabs"
+alt = "The sidebar open over a blue night wallpaper, with Notifications, AI Assistant and News tabs, fifteen grouped notifications and a Caelestia Mode switch."
+widths = [480, 760, 1695]
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
 
 [[detail]]
 id = "windows"
 title = "Windows"
-note = "Krohnkite tiling, with a terminal docked under the editor"
-alt = "Dolphin, Kate and a terminal tiled over the wallpaper, with btop running in the terminal below the editor."
+note = "Dolphin, a QML editor and btop tiled side by side"
+alt = "Dolphin showing wallpaper thumbnails, Kate editing a QML file and Konsole running btop, tiled across the desktop above the bar."
 widths = [480, 760, 1695]
-sizes = "(min-width: 640px) 44vw, 92vw"
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
+
+[[detail]]
+id = "utilities"
+title = "Utilities"
+note = "Quick toggles and screen capture from the bar"
+alt = "The quick toggles panel at the top right over a blue night wallpaper, with a screen capture row and six quick toggles."
+widths = [480, 760, 1695]
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
+
+[[detail]]
+id = "nexus"
+title = "Nexus"
+note = "Theme & Effects controls"
+alt = "Nexus open to Theme & Effects over a forest wallpaper, with transparency and blur switches and sliders beside the settings sidebar."
+widths = [480, 760, 1695]
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
+
+[[detail]]
+id = "plugins"
+title = "Plugins"
+note = "Installed plugins, each with a switch"
+alt = "Nexus on the Plugins page, Installed tab, listing five installed plugins with their enable switches over a forest wallpaper."
+widths = [480, 760, 1695]
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
+
+[[detail]]
+id = "panels"
+title = "Panels"
+note = "Taskbar widgets: drag, reorder, toggle"
+alt = "Nexus on Panels, Taskbar, showing the active widgets in left, middle and right zones beside a library of bar components."
+widths = [480, 760, 1695]
+sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"

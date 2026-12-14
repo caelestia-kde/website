@@ -6,7 +6,7 @@
           A whole desktop, in pieces you can move.
         </h2>
         <p class="lede" data-reveal style="--i:2">
-          Every one of these is a Quickshell surface in a single process, driven by one config file.
+          Each of these surfaces runs in a single Quickshell process and reads one config file.
         </p>
       </div>
 
@@ -19,7 +19,7 @@
     </div>
 
     {% for group in site.feature_groups %}
-    <div class="bento-group">
+    <div class="bento-group{% if loop.index0 % 2 == 1 %} bento-group--alt{% endif %}">
       <h3 class="bento-title" data-reveal>{{ group.title }}</h3>
       <div class="bento">
         {% for card in group.cards %}

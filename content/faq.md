@@ -1,5 +1,5 @@
 ﻿+++
 title = "FAQ - Caelestia on KDE Plasma"
-description = "How Caelestia sits on KDE Plasma 6: Hyprland, whether it replaces Plasma, the settings it writes, and which branch to run."
+description = "Caelestia on KDE Plasma 6: compatibility, requirements, settings and backups, branches, updates, uninstalling and where the port comes from."
 template = "faq.html"
 +++

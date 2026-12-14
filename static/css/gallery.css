@@ -19,11 +19,12 @@
   width: 100%;
   padding: 0.55rem;
   border-radius: var(--r-xl);
+  border-color: color-mix(in oklab, var(--outline) 88%, transparent);
   cursor: zoom-in;
 }
 
 .shot-frame:hover {
-  border-color: color-mix(in oklab, var(--primary) 38%, transparent);
+  border-color: color-mix(in oklab, var(--primary) 62%, transparent);
 }
 
 .shot-frame:focus-visible {
@@ -75,6 +76,13 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .shot-zoom {
+    transform: none;
+    transition: opacity 120ms linear;
+  }
+}
+
 .shot figcaption {
   display: flex;
   align-items: baseline;
@@ -101,10 +109,16 @@
 
 .detail-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(0.8rem, 2vw, 1.4rem);
   align-items: start;
   margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (min-width: 540px) {
+  .detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .detail {
@@ -121,10 +135,10 @@
   padding: 0;
   border-radius: var(--r-md);
   overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--on-surface) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--outline) 88%, transparent);
   background: color-mix(in oklab, var(--surface-container) 50%, transparent);
   cursor: zoom-in;
-  transition: border-color 300ms var(--ease-out);
+  transition: border-color 200ms var(--ease-out);
 }
 
 .detail-frame:hover {
@@ -148,7 +162,7 @@
 }
 
 .detail strong {
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   font-size: var(--text-sm);
   color: var(--on-surface);
 }
@@ -182,6 +196,41 @@
   max-width: min(94vw, 1400px);
   max-height: 92dvh;
   overflow: visible;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 280ms var(--spring-spatial-fast),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+
+.lightbox[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .lightbox[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox {
+    transform: none;
+    transition:
+      opacity 120ms linear,
+      overlay 120ms allow-discrete,
+      display 120ms allow-discrete;
+  }
+
+  @starting-style {
+    .lightbox[open] {
+      transform: none;
+    }
+  }
 }
 
 .lightbox::backdrop {
@@ -211,7 +260,14 @@
   height: 44px;
   border-radius: var(--r-sm);
   background: var(--surface-high);
-  border: 1px solid color-mix(in oklab, var(--on-surface) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--outline) 80%, transparent);
+}
+
+@media (pointer: coarse) {
+  .lightbox-close {
+    width: 48px;
+    height: 48px;
+  }
 }
 
 .lightbox-full {

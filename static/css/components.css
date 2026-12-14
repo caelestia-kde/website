@@ -54,6 +54,27 @@
   box-shadow: 0 0 12px color-mix(in oklab, var(--primary) 60%, transparent);
 }
 
+@keyframes nav-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Where scroll-driven animations exist, the reading line runs straight off
+   the scroll timeline instead of a scroll listener. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-progress span {
+      transform: none;
+      animation: nav-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
 /* A control on this site sits on the card radius and answers the pointer
    with a state layer in its own colour, never with a new fill. */
 .brand,
@@ -172,6 +193,18 @@
   color: var(--on-surface);
 }
 
+/* A named active link lets a cross-document transition slide the fill from
+   the old route to the new one. The mobile sheet has its own active row. */
+.brand {
+  view-transition-name: brand;
+}
+
+@media (min-width: 880px) {
+  .nav-link.is-active {
+    view-transition-name: nav-active;
+  }
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -231,6 +264,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
+  border: 1px solid color-mix(in oklab, var(--outline) 85%, transparent);
   background: var(--surface-high);
   color: var(--on-surface);
   transition: background-color 150ms var(--ease-standard);
@@ -262,15 +296,16 @@
      the labels, and no blur to composite for. */
   background: var(--surface-high);
   box-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.9);
-  /* Materialize: the sheet rises and fades as one, and the same path plays
-     in reverse on the way out. */
+  /* Materialize: the sheet rises from the trigger on a spatial spring and
+     fades on an effect spring, playing the same path in reverse on close. */
+  transform-origin: top center;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px) scale(0.985);
+  transform: translateY(-8px) scale(0.97);
   transition:
-    opacity 220ms var(--ease-out),
-    transform 260ms var(--ease-out),
-    visibility 0s linear 260ms;
+    opacity 180ms var(--spring-effects-fast),
+    transform 340ms var(--spring-spatial-fast),
+    visibility 0s linear 340ms;
 }
 
 .nav-sheet.is-open {
@@ -505,7 +540,9 @@ html.nav-sheet-open {
   min-width: 0;
   padding: 0.6rem 0.55rem 0.6rem 0.95rem;
   border-radius: var(--r-lg);
-  border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+  /* A field boundary has to be identifiable, so it uses --outline, not the
+     hairline --outline-variant (which is only 1.9:1 on panels). */
+  border: 1px solid color-mix(in oklab, var(--outline) 80%, transparent);
   background: color-mix(in oklab, var(--surface-high) 46%, transparent);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
   backdrop-filter: blur(20px) saturate(150%);
@@ -516,7 +553,7 @@ html.nav-sheet-open {
 }
 
 .cmd:hover {
-  border-color: color-mix(in oklab, var(--primary) 38%, transparent);
+  border-color: color-mix(in oklab, var(--primary) 62%, transparent);
 }
 
 .cmd-prompt {
@@ -549,18 +586,18 @@ html.nav-sheet-open {
   justify-content: center;
   gap: 0.35rem;
   align-self: center;
-  min-width: 34px;
-  height: 34px;
-  padding-inline: 8px;
+  min-width: 40px;
+  height: 40px;
+  padding-inline: 10px;
   flex: none;
   border-radius: var(--r-sm);
-  background: color-mix(in oklab, var(--on-surface) 8%, transparent);
+  background: color-mix(in oklab, var(--primary) 24%, var(--surface-high));
   color: var(--on-surface);
   transition:
-    background-color 300ms var(--ease-out),
-    color 300ms var(--ease-out),
-    padding-inline 220ms var(--ease-out),
-    transform 300ms var(--ease-out);
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    padding-inline 220ms var(--spring-spatial-fast),
+    transform 220ms var(--spring-spatial-fast);
 }
 
 /* The confirmation happens on the button: the 34px square widens to say
@@ -580,11 +617,11 @@ html.nav-sheet-open {
   display: inline;
 }
 
-/* 34px of paint inside a 44px tap target. */
+/* 40px of paint inside a 48px hit area. */
 .cmd-copy::before {
   content: '';
   position: absolute;
-  inset: -5px;
+  inset: -4px;
 }
 
 .cmd-copy:hover {
@@ -592,8 +629,10 @@ html.nav-sheet-open {
   color: var(--on-primary);
 }
 
-.cmd-copy:active {
-  transform: scale(0.94);
+@media (prefers-reduced-motion: no-preference) {
+  .cmd-copy:active {
+    transform: scale(0.94);
+  }
 }
 
 .cmd-copy .icon {
@@ -697,17 +736,17 @@ html.nav-sheet-open {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  height: 34px;
-  padding-inline: 0.85rem;
+  height: 36px;
+  padding-inline: 0.9rem;
   border-radius: var(--r-sm);
-  border: 1px solid color-mix(in oklab, var(--on-surface) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--outline) 80%, transparent);
   font-size: var(--text-xs);
   transition:
-    border-color 300ms var(--ease-out),
-    color 300ms var(--ease-out);
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
 }
 
-/* The labelled button keeps its 34px paint and gains a 44px target. */
+/* The labelled button keeps its 36px paint and gains a 46px target. */
 .term-copy::before {
   content: '';
   position: absolute;
@@ -766,4 +805,52 @@ html.nav-sheet-open {
 
 .skip:focus-visible {
   top: 1rem;
+}
+
+/* Coarse pointers get the Material 48dp target; fine pointers keep the
+   compact desktop sizing the Android desktop guidance allows. */
+@media (pointer: coarse) {
+  .nav-link {
+    height: 48px;
+    padding-inline: 1rem;
+  }
+
+  .stars {
+    height: 48px;
+    padding-inline: 0.85rem;
+  }
+
+  .nav-cta,
+  .sheet-cta {
+    min-height: 48px;
+  }
+
+  .menu-toggle {
+    width: 48px;
+    height: 48px;
+  }
+
+  .menu-toggle::after {
+    inset: 0;
+  }
+
+  .sheet-link {
+    min-height: 48px;
+    padding-block: 0.95rem;
+  }
+
+  .cmd-copy {
+    min-width: 48px;
+    height: 48px;
+  }
+
+  .cmd-copy::before,
+  .term-copy::before {
+    inset: 0;
+  }
+
+  .term-copy {
+    height: 48px;
+    padding-inline: 1rem;
+  }
 }

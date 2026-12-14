@@ -15,6 +15,7 @@
     if (!entry || typeof entry !== 'object') return;
 
     const root = document.documentElement;
+    root.classList.add('palette-restoring');
     for (const [key, value] of Object.entries(entry.tokens || {})) {
       if (!/^[a-z0-9-]+$/.test(key) || typeof value !== 'string') continue;
       root.style.setProperty(`--${key}`, value);
@@ -25,6 +26,10 @@
     root.dataset.wallpaper = saved;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', entry.tokens['surface-lowest']);
+    // Release the no-transition guard after the first frame has painted.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => root.classList.remove('palette-restoring'));
+    });
   } catch {
     /* storage blocked — the server-rendered palette stands */
   }

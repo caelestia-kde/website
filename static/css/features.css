@@ -100,7 +100,7 @@
 .feature-shot--launcher img {
   aspect-ratio: 1;
   object-fit: cover;
-  object-position: center bottom;
+  object-position: left bottom;
 }
 
 .feature-shot figcaption {
@@ -253,10 +253,21 @@
 }
 
 .meta-key:hover {
-  transform: translateY(-3px);
   box-shadow:
     inset 0 1px 0 color-mix(in oklab, #fff 16%, transparent),
     0 30px 60px -30px rgb(0 0 0 / 0.95);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meta-key:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meta-key {
+    transition: none;
+  }
 }
 
 .meta-key img {
@@ -315,7 +326,12 @@
 
 .bind:hover {
   background: color-mix(in oklab, var(--on-surface) 4%, transparent);
-  padding-inline: 0.7rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bind:hover {
+    padding-inline: 0.7rem;
+  }
 }
 
 .bind-keys {
