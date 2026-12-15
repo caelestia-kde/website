@@ -231,6 +231,12 @@
   color: var(--on-surface);
 }
 
+.nav-discord-icon {
+  display: block;
+  width: 20px;
+  height: auto;
+}
+
 .stars {
   display: inline-flex;
   align-items: center;
