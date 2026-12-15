@@ -110,8 +110,10 @@
 
 .hero-actions .cmd {
   flex: 1 1 18rem;
+  align-items: center;
   min-width: 0;
-  padding: 0.7rem 0.6rem 0.7rem 1.05rem;
+  min-height: 52px;
+  padding: 0.5rem 0.5rem 0.5rem 1.05rem;
   background: color-mix(in oklab, var(--surface-high) 64%, transparent);
 }
 
@@ -123,6 +125,7 @@
 .hero-actions .cmd-copy {
   min-width: 48px;
   height: 48px;
+  align-self: center;
 }
 
 .hero-cta {
