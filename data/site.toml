@@ -5,7 +5,7 @@ description = "Caelestia is a Quickshell desktop for KDE Plasma 6 on Wayland. It
 
 origin = "https://caelestiakde.com"
 
-install_command = "curl -fsSL https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh"
+install_command = "curl -fsSL caelestiakde.com/install.sh | sh"
 
 [links]
 repo = "https://github.com/caelestia-kde/caelestia"
