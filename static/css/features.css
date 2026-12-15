@@ -363,6 +363,37 @@
   color: var(--primary);
 }
 
+.keys kbd.key-arrows {
+  font-size: var(--text-xs);
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding-inline: 5px;
+  color: var(--on-surface);
+  font-family: 'Material Symbols Rounded';
+  font-weight: 300;
+}
+
+.keys kbd.key-arrows .icon {
+  display: block;
+  flex: none;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: normal;
+  font-feature-settings: 'liga';
+}
+
+.bind:hover .keys kbd.key-arrows .icon {
+  color: var(--primary);
+}
+
+.bind:hover .bind-note {
+  border-color: color-mix(in oklab, var(--primary) 72%, transparent);
+  color: var(--on-surface);
+}
+
 .bind-dots {
   flex: 1;
   height: 1px;
@@ -377,11 +408,43 @@
 }
 
 .bind-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
   font-size: var(--text-sm);
   color: var(--on-surface-variant);
   text-align: right;
   flex: none;
-  max-width: 55%;
+  max-width: 65%;
+}
+
+.bind-note {
+  flex: none;
+  padding: 0.16rem 0.42rem;
+  border: 1px solid color-mix(in oklab, var(--outline) 55%, transparent);
+  border-radius: var(--r-xs);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--on-surface-variant);
+  background: color-mix(in oklab, var(--on-surface) 4%, transparent);
+  white-space: nowrap;
+}
+
+.bind:has(.bind-note) .bind-action {
+  display: grid;
+  justify-items: end;
+  gap: 0.25rem;
+  max-width: 50%;
+}
+
+@media (max-width: 759.98px) {
+  .bind:has(.bind-note) .bind-keys {
+    display: grid;
+    grid-template-columns: max-content max-content;
+  }
 }
 
 @media (min-width: 760px) {

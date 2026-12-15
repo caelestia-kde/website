@@ -53,7 +53,7 @@
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url(../fonts/material-symbols-rounded.woff2?v=2) format('woff2');
+  src: url(../fonts/material-symbols-rounded.woff2?v=3) format('woff2');
 }
 
 /* Static design tokens. The palette block below is injected per wallpaper. */
@@ -895,6 +895,7 @@ html.palette-restoring {
   .update-card,
   .distro,
   .uninstall,
+  .bind-note,
   kbd {
     border-color: CanvasText;
   }

@@ -68,11 +68,13 @@ action = "Window switcher"
 keys = ["Meta", "Q"]
 action = "Close window"
 [[keybind_groups.binds]]
-keys = ["Meta", "↑↓←→"]
+keys = ["Meta", "arrows"]
 action = "Focus a window"
+note = "Requires Krohnkite"
 [[keybind_groups.binds]]
-keys = ["Meta", "Shift", "↑↓←→"]
+keys = ["Meta", "Shift", "arrows"]
 action = "Move a window"
+note = "Requires Krohnkite"
 [[keybind_groups.binds]]
 keys = ["Meta", "1-0"]
 action = "Switch workspace"

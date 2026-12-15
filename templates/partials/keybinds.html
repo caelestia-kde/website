@@ -28,10 +28,25 @@
             {% for bind in group.binds %}
             <li class="bind">
               <span class="bind-keys">
-                {% for key in bind.keys %}<kbd class="mono">{{ key }}</kbd>{% endfor %}
+                {% for key in bind.keys %}
+                {% if key == "arrows" %}
+                <kbd class="key-arrows" aria-hidden="true">
+                  <span class="icon">arrow_upward</span>
+                  <span class="icon">arrow_downward</span>
+                  <span class="icon">arrow_back</span>
+                  <span class="icon">arrow_forward</span>
+                </kbd>
+                <span class="sr-only">arrow keys</span>
+                {% else %}
+                <kbd class="mono">{{ key }}</kbd>
+                {% endif %}
+                {% endfor %}
               </span>
               <span class="bind-dots" aria-hidden="true"></span>
-              <span class="bind-action">{{ bind.action }}</span>
+              <span class="bind-action">
+                {{ bind.action }}
+                {% if bind.note %}<span class="bind-note">{{ bind.note }}</span>{% endif %}
+              </span>
             </li>
             {% endfor %}
           </ul>
