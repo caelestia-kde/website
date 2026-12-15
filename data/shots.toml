@@ -51,7 +51,7 @@ sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
 id = "weather"
 title = "Weather"
 note = "Current conditions and a seven-day forecast"
-alt = "The dashboard on its Weather tab over a rose mountain wallpaper, showing current conditions at 52°F with rain chance, humidity, wind and a seven-day forecast."
+alt = "The dashboard on its Weather tab over a rose mountain wallpaper, showing current conditions at 52?F with rain chance, humidity, wind and a seven-day forecast."
 widths = [480, 760, 1695]
 sizes = "(min-width: 900px) 280px, (min-width: 540px) 45vw, 92vw"
 
