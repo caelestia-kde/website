@@ -19,6 +19,10 @@
     </nav>
 
     <div class="nav-actions">
+      <a class="nav-icon" href="{{ site.links.discord }}" target="_blank" rel="noreferrer">
+        <span class="icon" aria-hidden="true">forum</span>
+        <span class="sr-only">Discord (opens in a new tab)</span>
+      </a>
       <a class="stars" href="{{ site.links.repo }}" target="_blank" rel="noreferrer">
         <span class="icon" aria-hidden="true">star</span>
         <span class="stars-count">{{ stars.stars }}</span>
@@ -42,6 +46,11 @@
       {{ item.label }}
     </a>
     {% endfor %}
+    <a class="sheet-link" href="{{ site.links.discord }}" target="_blank" rel="noreferrer">
+      <span class="icon" aria-hidden="true">forum</span>
+      Discord
+      <span class="icon sheet-out" aria-hidden="true">arrow_outward</span>
+    </a>
     <a class="sheet-link" href="{{ site.links.repo }}" target="_blank" rel="noreferrer">
       <span class="icon" aria-hidden="true">code</span>
       Source

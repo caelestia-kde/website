@@ -79,6 +79,7 @@
    with a state layer in its own colour, never with a new fill. */
 .brand,
 .nav-link,
+.nav-icon,
 .stars,
 .menu-toggle,
 .sheet-link {
@@ -89,6 +90,7 @@
 
 .brand::before,
 .nav-link::before,
+.nav-icon::before,
 .stars::before,
 .menu-toggle::before,
 .sheet-link::before {
@@ -105,6 +107,7 @@
 
 .brand:hover::before,
 .nav-link:hover::before,
+.nav-icon:hover::before,
 .stars:hover::before,
 .menu-toggle:hover::before,
 .sheet-link:hover::before {
@@ -113,6 +116,7 @@
 
 .brand:focus-visible::before,
 .nav-link:focus-visible::before,
+.nav-icon:focus-visible::before,
 .stars:focus-visible::before,
 .menu-toggle:focus-visible::before,
 .sheet-link:focus-visible::before {
@@ -210,6 +214,21 @@
   align-items: center;
   gap: 2px;
   margin-left: 0.5rem;
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
+  color: var(--on-surface-variant);
+  transition: color 200ms var(--ease-standard);
+}
+
+.nav-icon:hover,
+.nav-icon:focus-visible {
+  color: var(--on-surface);
 }
 
 .stars {
@@ -813,6 +832,11 @@ html.nav-sheet-open {
   .nav-link {
     height: 48px;
     padding-inline: 1rem;
+  }
+
+  .nav-icon {
+    width: 48px;
+    height: 48px;
   }
 
   .stars {
