@@ -1,4 +1,4 @@
-base_url = "/website"
+base_url = "https://caelestiakde.com"
 title = "Caelestia - a fluid, morphing interface for your Linux desktop"
 description = "Caelestia is a Quickshell desktop for KDE Plasma 6 on Wayland. Its bar, dock, dashboard, launcher, overview and lock screen take their colors from your wallpaper."
 default_language = "en"
@@ -10,7 +10,5 @@ compile_sass = false
 # .well-known/security.txt lives in static/.
 preserve_dotfiles_in_output = true
 
-# base_url is a path, so the sitemap and robots templates add site.origin to
-# produce absolute URLs. Both templates live in templates/.
 generate_sitemap = true
 generate_robots_txt = true

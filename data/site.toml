@@ -3,7 +3,7 @@ port = "KDE Plasma 6"
 title = "Caelestia - a fluid, morphing interface for your Linux desktop"
 description = "Caelestia is a Quickshell desktop for KDE Plasma 6 on Wayland. Its bar, dock, dashboard, launcher, overview and lock screen take their colors from your wallpaper."
 
-origin = "https://caelestia-kde.github.io"
+origin = "https://caelestiakde.com"
 
 install_command = "curl -fsSL https://raw.githubusercontent.com/caelestia-kde/caelestia/main/install.sh | sh"
 

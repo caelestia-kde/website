@@ -3,10 +3,9 @@
 {% set stars = load_data(path="data/stars.json") %}
 {% set release = load_data(path="data/release.json") %}
 {% set wallpaper = palettes.default %}
-{# Canonical and Open Graph need a host; links stay path-relative. In serve mode
-   base_url is already absolute, in build it is the '/website' path. #}
+{# Canonical and Open Graph need an absolute URL; base_url provides the site
+   origin in both build and serve modes. #}
 {% set absolute_base = config.base_url %}
-{% if config.base_url is starting_with(pat="/") %}{% set absolute_base = site.origin ~ config.base_url %}{% endif %}
 {% set canonical_path = current_path or "/" %}
 {% set og_asset = get_url(cachebust=true, path='og/caelestia.jpg') %}
 {% set og_url = og_asset %}
